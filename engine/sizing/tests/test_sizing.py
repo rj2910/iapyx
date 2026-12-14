@@ -218,3 +218,59 @@ def test_mujoco_matches_static_for_pendulum(tmp_path):
     m = sizing.build_model(s, CATALOG, ov)
     t = size.mujoco_torques(m, xml, [{"q_deg": {"pitch": 60}}], None)
     assert t["pitch"] == pytest.approx(0.981, rel=1e-4)
+
+
+# ---------------------------------------------------------------- stance balance
+
+
+def test_tf_inverse_round_trip():
+    T = sizing.rot_about(sizing.unit((1, 2, 3)), 0.7, (0.1, -0.2, 0.3)).then(sizing.Tf(sizing.I3, (1.0, 2.0, 3.0)))
+    p = (0.4, 0.5, -0.6)
+    assert T.inverse().apply(T.apply(p)) == pytest.approx(p)
+
+
+def stilt():
+    """Pelvis 10 kg, 1 m above an ankle pitch joint; foot 200 mm long centred under the ankle."""
+    s = spec([part("pelvis", 10000), part("foot_left", 0)],
+             [joint("ankle", "pelvis", "foot_left", (0, 0, 0), limits=(-30, 30), actuator="big")],
+             morphology="biped")
+    ov = {"parts": {"pelvis": {"com_mm": [0, 0, 1000]}},
+          "feet": {"foot_left": {"size_mm": [200, 100], "center_mm": [0, 0]}}}
+    return s, ov
+
+
+def test_stance_foot_stays_flat_and_body_tilts():
+    s, ov = stilt()
+    m = sizing.build_model(s, CATALOG, ov)
+    # +10 deg at the ankle with the foot held flat tilts the pelvis by -10 deg about +Y:
+    # its CoM moves to x = -sin(10 deg) m, so the ankle holds 10 * 9.81 * sin(10 deg)
+    tf = sizing.placed(m, {"ankle": math.radians(10)}, "foot_left")
+    assert tf["foot_left"].apply((0.05, 0, 0)) == pytest.approx((0.05, 0, 0))
+    c = sizing.centre_of_mass(m, tf)
+    assert c[0] == pytest.approx(-math.sin(math.radians(10)))
+    t = sizing.joint_loads(m, {"ankle": math.radians(10)}, "foot_left")["ankle"]["torque_nm"]
+    assert abs(t) == pytest.approx(10 * G * math.sin(math.radians(10)))
+
+
+def test_balance_filter_caps_ankle_torque_at_sole_edge():
+    s, ov = stilt()
+    m = sizing.build_model(s, CATALOG, ov)
+    # sweep +-30 deg: only |sin q| <= 0.1 keeps the CoM over the 100 mm half-sole
+    r = sizing.size(m, CATALOG, opts=sizing.Options(steps=601, overrides=ov))
+    row = r["joints"][0]
+    q_edge = math.asin(0.1)  # 5.74 deg
+    assert row["required_torque_nm"] <= 10 * G * 0.1 + 1e-9
+    assert row["required_torque_nm"] == pytest.approx(10 * G * 0.1, rel=0.02)
+    assert abs(row["worst_q_deg"]["ankle"]) <= math.degrees(q_edge) + 1e-9
+    # without the filter the 30 deg pose counts: 10 * 9.81 * sin 30
+    r2 = sizing.size(m, CATALOG, opts=sizing.Options(steps=601, overrides=ov, balance=False))
+    assert r2["joints"][0]["required_torque_nm"] == pytest.approx(10 * G * 0.5)
+
+
+def test_default_footprint_from_height_warns():
+    s, ov = stilt()
+    del ov["feet"]
+    s["requirements"]["height_mm"] = 800  # foot 200 x 100 mm
+    m = sizing.build_model(s, CATALOG, ov)
+    assert sizing.footprint(m, "foot_left") == pytest.approx((0, 0, 0.1, 0.05))
+    assert any("no footprint" in w for w in m.warnings)

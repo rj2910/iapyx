@@ -70,6 +70,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-sweep", action="store_true", help="only the zero pose and given poses, no sweep over joint limits")
     ap.add_argument("--steps", type=int, default=7, help="samples per joint in the limit sweep")
     ap.add_argument("--stance", action="append", help="part fixed to the ground (repeatable); default root, or feet for legged robots")
+    ap.add_argument("--no-balance", action="store_true", help="count stance poses even when the CoM is off the sole")
+    ap.add_argument("--max-poses", type=int, default=20000, help="cap on swept poses (random sample above it)")
     ap.add_argument("--verified-only", action="store_true", help="suggest only verified catalog entries")
     ap.add_argument("--mjcf", type=Path, help="use MuJoCo inverse dynamics on this MJCF (needs --with mujoco)")
     ap.add_argument("--strict", action="store_true", help="exit 1 if any joint fails its margin")
@@ -86,7 +88,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.mjcf:
         mj = mujoco_torques(model, a.mjcf, poses, traj)
     opts = sizing.Options(basis=a.basis, sweep=not a.no_sweep, steps=a.steps, stances=a.stance,
-                          verified_only=a.verified_only)
+                          verified_only=a.verified_only, balance=not a.no_balance,
+                          max_poses=a.max_poses, overrides=overrides)
     report = sizing.size(model, catalog, poses, traj, opts, mj)
 
     out = a.out.resolve()

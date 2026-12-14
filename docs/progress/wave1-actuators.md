@@ -13,6 +13,8 @@
 - [x] `engine/sizing/` (pure Python): static gravity + payload, limit sweep, pose files, trajectory inertia term, stance re-rooting for legs, pose-free bound, `--mjcf` MuJoCo inverse dynamics; writes a sized copy, never the spec
 - [x] 12 pytest cases (hand-computed), all passing, MuJoCo included
 - [x] Arm example sized: `engine/sizing/out/arm.*` (results below)
+- [x] Leg-stance fix: the stance foot stays flat and only poses with the CoM over the sole count (footprint from `engine/sizing/examples/biped.overrides.json`). 16 tests pass.
+- [x] Sized `bimanual` (wave1/bimanual-cad @3fc3f64) and `biped` (wave1/biped-cad @fadf0b4): `engine/sizing/out/` (results below)
 
 ## Arm results (rated basis, margin 1.5, 2745 poses)
 
@@ -24,10 +26,34 @@
 | wrist_pitch | 0.35 | 0.137 | 0.035 | 0.52 stall | 3.79 | pass |
 | finger slides | 0.3 | not sized | | | | |
 
+## Two-arm results (wave1/bimanual-cad @3fc3f64; same on both sides; 0.2 kg payload per hand)
+
+| joint | required | actuator | margin rated / stall | status |
+|---|---|---|---|---|
+| shoulder_yaw | 0 (vertical axis) | servo-30kgcm | | needs a trajectory |
+| shoulder_pitch | 1.111 | servo-30kgcm (0.98 / 2.94) | 0.88 / 2.65 | fail on rated |
+| elbow_pitch | 0.564 | servo-20kgcm (0.64 / 1.91) | 1.14 / 3.39 | fail on rated |
+| wrist_pitch | 0.199 | servo-6kgcm (0.52 stall) | 2.61 | pass |
+| wrist_roll | ~0 | servo-6kgcm | | pass |
+
+## Biped results (wave1/biped-cad @fadf0b4; 23.3 kg; single support on each foot, balanced, 100k poses per stance)
+
+Command: `uv run engine/sizing/size.py <biped.robot.json> --overrides engine/sizing/examples/biped.overrides.json --max-poses 100000`
+
+| joint (left; right within 4%) | required | actuator (rated) | margin rated / peak | status |
+|---|---|---|---|---|
+| hip_yaw | 39.7 | X8-120 (43) | 1.08 / 2.65 | fail on rated |
+| hip_roll | 43.4 (right 44.7) | X8-120 (43) | 0.99 / 2.42 | fail on rated |
+| hip_pitch | 40.2 | X12-320 (85, unverified) | 2.12 / 7.97 | pass |
+| knee | 46.1 | X12-320 (85, unverified) | 1.85 / 6.95 | pass |
+| ankle_pitch | 32.0 = 228.7 N x 140 mm to the toe edge | X8-120 (43) | 1.34 / 3.28 | fail on rated |
+| ankle_roll | 12.6 = 228.7 N x 55 mm (half the sole width) | X4-36-L (10.5) | 0.84 / 2.70 | fail on rated |
+
+These are static envelopes over any balanced single-support pose within the joint limits. The hip and knee worst cases are extreme poses (hip roll 45° with hip pitch -110°). Walking loads need a trajectory (from workstream E) or MuJoCo. The X12-320 used for hip pitch and knee is not on myactuator.com. Among verified actuators, only the RH-25 (108 N·m rated, 2.42 kg) passes the knee at 1.5.
+
 The demo values are 1.7-2.6x higher than the static worst case. They pass easily against stall torque, but shoulder and elbow fail against Feetech's rated (continuous) torque.
 
 ## Next
-- [ ] Run sizing on `bimanual` / `biped` specs once workstreams A and B push them
 - [ ] Wave 2: run the `--mjcf` path on real MJCFs; add RH-17 / RH-20 if the humanoid needs harmonic joints
 
 ## Decisions

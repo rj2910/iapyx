@@ -1,0 +1,716 @@
+{
+  "spec_version": "0.1",
+  "id": "biped",
+  "name": "Daedalus biped legs",
+  "morphology": "biped",
+  "description": "Pelvis and two 6-joint legs (hip yaw, hip roll, hip pitch, knee, ankle pitch, ankle roll) from cad/templates/biped.py, built standing straight (all joints 0). Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins are world positions in that pose. Actuators are proxy cylinders of the catalog size, cases fixed to the parent link. Pitch joints about +Y (knee + flexes, hip - swings forward, ankle - lifts the toe); roll about +X (+ moves the foot to +Y); yaw about +Z.",
+  "requirements": {
+    "task": "Stand, squat and walk on flat ground; lower body for the Wave 2 humanoid",
+    "height_mm": 837,
+    "mass_budget_kg": 30,
+    "torque_margin_target": 1.5
+  },
+  "parts": [
+    {
+      "label": "pelvis",
+      "name": "Pelvis",
+      "layer": "structure",
+      "side": "center",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 1725,
+        "hours": 95.8
+      }
+    },
+    {
+      "label": "hip_yaw_bracket_left",
+      "name": "Hip yaw bracket (left)",
+      "layer": "structure",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 95,
+        "hours": 5.3
+      }
+    },
+    {
+      "label": "hip_roll_bracket_left",
+      "name": "Hip roll bracket (left)",
+      "layer": "structure",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 152,
+        "hours": 8.4
+      }
+    },
+    {
+      "label": "link_thigh_left",
+      "name": "Thigh (left)",
+      "layer": "links",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 439,
+        "hours": 24.4
+      }
+    },
+    {
+      "label": "link_shank_left",
+      "name": "Shank (left)",
+      "layer": "links",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 486,
+        "hours": 27.0
+      }
+    },
+    {
+      "label": "ankle_bracket_left",
+      "name": "Ankle bracket (left)",
+      "layer": "structure",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 124,
+        "hours": 6.9
+      }
+    },
+    {
+      "label": "foot_left",
+      "name": "Foot (left)",
+      "layer": "links",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 197,
+        "hours": 10.9
+      }
+    },
+    {
+      "label": "actuator_hip_yaw_left",
+      "name": "Hip yaw actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "myactuator-x8-120",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_hip_roll_left",
+      "name": "Hip roll actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "myactuator-x8-120",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_hip_pitch_left",
+      "name": "Hip pitch actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "myactuator-x12-320",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_knee_left",
+      "name": "Knee actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "myactuator-x12-320",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_ankle_pitch_left",
+      "name": "Ankle pitch actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "myactuator-x8-120",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_ankle_roll_left",
+      "name": "Ankle roll actuator (left)",
+      "layer": "actuators",
+      "side": "left",
+      "actuator": "myactuator-x4-36-l",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "hip_yaw_bracket_right",
+      "name": "Hip yaw bracket (right)",
+      "layer": "structure",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 95,
+        "hours": 5.3
+      }
+    },
+    {
+      "label": "hip_roll_bracket_right",
+      "name": "Hip roll bracket (right)",
+      "layer": "structure",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 152,
+        "hours": 8.4
+      }
+    },
+    {
+      "label": "link_thigh_right",
+      "name": "Thigh (right)",
+      "layer": "links",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 439,
+        "hours": 24.4
+      }
+    },
+    {
+      "label": "link_shank_right",
+      "name": "Shank (right)",
+      "layer": "links",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 486,
+        "hours": 27.0
+      }
+    },
+    {
+      "label": "ankle_bracket_right",
+      "name": "Ankle bracket (right)",
+      "layer": "structure",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 124,
+        "hours": 6.9
+      }
+    },
+    {
+      "label": "foot_right",
+      "name": "Foot (right)",
+      "layer": "links",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 197,
+        "hours": 10.9
+      }
+    },
+    {
+      "label": "actuator_hip_yaw_right",
+      "name": "Hip yaw actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "myactuator-x8-120",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_hip_roll_right",
+      "name": "Hip roll actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "myactuator-x8-120",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_hip_pitch_right",
+      "name": "Hip pitch actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "myactuator-x12-320",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_knee_right",
+      "name": "Knee actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "myactuator-x12-320",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_ankle_pitch_right",
+      "name": "Ankle pitch actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "myactuator-x8-120",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "actuator_ankle_roll_right",
+      "name": "Ankle roll actuator (right)",
+      "layer": "actuators",
+      "side": "right",
+      "actuator": "myactuator-x4-36-l",
+      "cad_fidelity": "proxy"
+    }
+  ],
+  "joints": [
+    {
+      "name": "hip_yaw_left_mount",
+      "type": "fixed",
+      "parent": "pelvis",
+      "child": "actuator_hip_yaw_left",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        779.0
+      ]
+    },
+    {
+      "name": "hip_yaw_left",
+      "type": "revolute",
+      "parent": "pelvis",
+      "child": "hip_yaw_bracket_left",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        779.0
+      ],
+      "limits_deg": [
+        -40,
+        40
+      ],
+      "actuator": "myactuator-x8-120",
+      "required_torque_nm": 39.698
+    },
+    {
+      "name": "hip_roll_left_mount",
+      "type": "fixed",
+      "parent": "hip_yaw_bracket_left",
+      "child": "actuator_hip_roll_left",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        673.0
+      ]
+    },
+    {
+      "name": "hip_roll_left",
+      "type": "revolute",
+      "parent": "hip_yaw_bracket_left",
+      "child": "hip_roll_bracket_left",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        673.0
+      ],
+      "limits_deg": [
+        -25,
+        45
+      ],
+      "actuator": "myactuator-x8-120",
+      "required_torque_nm": 43.402
+    },
+    {
+      "name": "hip_pitch_left_mount",
+      "type": "fixed",
+      "parent": "hip_roll_bracket_left",
+      "child": "actuator_hip_pitch_left",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        548.0
+      ]
+    },
+    {
+      "name": "hip_pitch_left",
+      "type": "revolute",
+      "parent": "hip_roll_bracket_left",
+      "child": "link_thigh_left",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        548.0
+      ],
+      "limits_deg": [
+        -110,
+        30
+      ],
+      "actuator": "myactuator-x12-320",
+      "required_torque_nm": 40.16
+    },
+    {
+      "name": "knee_left_mount",
+      "type": "fixed",
+      "parent": "link_thigh_left",
+      "child": "actuator_knee_left",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        338.0
+      ]
+    },
+    {
+      "name": "knee_left",
+      "type": "revolute",
+      "parent": "link_thigh_left",
+      "child": "link_shank_left",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        338.0
+      ],
+      "limits_deg": [
+        0,
+        135
+      ],
+      "actuator": "myactuator-x12-320",
+      "required_torque_nm": 46.061
+    },
+    {
+      "name": "ankle_pitch_left_mount",
+      "type": "fixed",
+      "parent": "link_shank_left",
+      "child": "actuator_ankle_pitch_left",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        128.0
+      ]
+    },
+    {
+      "name": "ankle_pitch_left",
+      "type": "revolute",
+      "parent": "link_shank_left",
+      "child": "ankle_bracket_left",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        128.0
+      ],
+      "limits_deg": [
+        -40,
+        40
+      ],
+      "actuator": "myactuator-x8-120",
+      "required_torque_nm": 31.985
+    },
+    {
+      "name": "ankle_roll_left_mount",
+      "type": "fixed",
+      "parent": "ankle_bracket_left",
+      "child": "actuator_ankle_roll_left",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        42.5
+      ]
+    },
+    {
+      "name": "ankle_roll_left",
+      "type": "revolute",
+      "parent": "ankle_bracket_left",
+      "child": "foot_left",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        100.0,
+        42.5
+      ],
+      "limits_deg": [
+        -25,
+        25
+      ],
+      "actuator": "myactuator-x4-36-l",
+      "required_torque_nm": 12.577
+    },
+    {
+      "name": "hip_yaw_right_mount",
+      "type": "fixed",
+      "parent": "pelvis",
+      "child": "actuator_hip_yaw_right",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        779.0
+      ]
+    },
+    {
+      "name": "hip_yaw_right",
+      "type": "revolute",
+      "parent": "pelvis",
+      "child": "hip_yaw_bracket_right",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        779.0
+      ],
+      "limits_deg": [
+        -40,
+        40
+      ],
+      "actuator": "myactuator-x8-120",
+      "required_torque_nm": 40.393
+    },
+    {
+      "name": "hip_roll_right_mount",
+      "type": "fixed",
+      "parent": "hip_yaw_bracket_right",
+      "child": "actuator_hip_roll_right",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        673.0
+      ]
+    },
+    {
+      "name": "hip_roll_right",
+      "type": "revolute",
+      "parent": "hip_yaw_bracket_right",
+      "child": "hip_roll_bracket_right",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        673.0
+      ],
+      "limits_deg": [
+        -45,
+        25
+      ],
+      "actuator": "myactuator-x8-120",
+      "required_torque_nm": 44.665
+    },
+    {
+      "name": "hip_pitch_right_mount",
+      "type": "fixed",
+      "parent": "hip_roll_bracket_right",
+      "child": "actuator_hip_pitch_right",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        548.0
+      ]
+    },
+    {
+      "name": "hip_pitch_right",
+      "type": "revolute",
+      "parent": "hip_roll_bracket_right",
+      "child": "link_thigh_right",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        548.0
+      ],
+      "limits_deg": [
+        -110,
+        30
+      ],
+      "actuator": "myactuator-x12-320",
+      "required_torque_nm": 39.174
+    },
+    {
+      "name": "knee_right_mount",
+      "type": "fixed",
+      "parent": "link_thigh_right",
+      "child": "actuator_knee_right",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        338.0
+      ]
+    },
+    {
+      "name": "knee_right",
+      "type": "revolute",
+      "parent": "link_thigh_right",
+      "child": "link_shank_right",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        338.0
+      ],
+      "limits_deg": [
+        0,
+        135
+      ],
+      "actuator": "myactuator-x12-320",
+      "required_torque_nm": 45.508
+    },
+    {
+      "name": "ankle_pitch_right_mount",
+      "type": "fixed",
+      "parent": "link_shank_right",
+      "child": "actuator_ankle_pitch_right",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        128.0
+      ]
+    },
+    {
+      "name": "ankle_pitch_right",
+      "type": "revolute",
+      "parent": "link_shank_right",
+      "child": "ankle_bracket_right",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        128.0
+      ],
+      "limits_deg": [
+        -40,
+        40
+      ],
+      "actuator": "myactuator-x8-120",
+      "required_torque_nm": 31.894
+    },
+    {
+      "name": "ankle_roll_right_mount",
+      "type": "fixed",
+      "parent": "ankle_bracket_right",
+      "child": "actuator_ankle_roll_right",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        42.5
+      ]
+    },
+    {
+      "name": "ankle_roll_right",
+      "type": "revolute",
+      "parent": "ankle_bracket_right",
+      "child": "foot_right",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "origin_mm": [
+        0.0,
+        -100.0,
+        42.5
+      ],
+      "limits_deg": [
+        -25,
+        25
+      ],
+      "actuator": "myactuator-x4-36-l",
+      "required_torque_nm": 12.577
+    }
+  ],
+  "assets": {
+    "cad_module": "cad/templates/biped.py",
+    "glb": "portal/public/models/biped.glb"
+  }
+}

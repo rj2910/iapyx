@@ -1,0 +1,7 @@
+{
+  "_source": "cad/templates/biped.py on wave1/biped-cad: FOOT_L 220, FOOT_W 110, FOOT_X 30 (sole centre ahead of the ankle axis), legs at y = +-100",
+  "feet": {
+    "foot_left": {"size_mm": [220, 110], "center_mm": [30, 100]},
+    "foot_right": {"size_mm": [220, 110], "center_mm": [30, -100]}
+  }
+}

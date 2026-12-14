@@ -6,6 +6,7 @@
     "base_plate"
   ],
   "poses_evaluated": 2745,
+  "balanced_poses": null,
   "total_mass_kg": 0.528,
   "payload": [
     {

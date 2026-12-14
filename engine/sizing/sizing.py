@@ -93,6 +93,10 @@ class Tf:
         """self ∘ other: apply `other` first, then self."""
         return Tf(matmul(self.R, other.R), add(matvec(self.R, other.t), self.t))
 
+    def inverse(self) -> "Tf":
+        Rt: Mat = tuple(zip(*self.R))  # type: ignore[assignment]
+        return Tf(Rt, scale(matvec(Rt, self.t), -1.0))
+
 
 def rot_about(axis: Vec, angle: float, pivot: Vec) -> Tf:
     R = rot(axis, angle)
@@ -298,6 +302,42 @@ def forward(model: Model, q: dict[str, float]) -> dict[str, Tf]:
     return tf
 
 
+def placed(model: Model, q: dict[str, float], base: str) -> dict[str, Tf]:
+    """Part transforms with `base` held at its zero-pose placement (a stance foot stays flat on the
+    ground and everything else moves around it); gravity stays -Z."""
+    tf = forward(model, q)
+    if base == model.root:
+        return tf
+    inv = tf[base].inverse()
+    return {k: inv.then(v) for k, v in tf.items()}
+
+
+def centre_of_mass(model: Model, tf: dict[str, Tf]) -> Vec:
+    total = sum(m.kg for m in model.masses)
+    acc = (0.0, 0.0, 0.0)
+    for m in model.masses:
+        acc = add(acc, scale(tf[m.label].apply(m.com), m.kg))
+    return scale(acc, 1.0 / total) if total else acc
+
+
+def footprint(model: Model, label: str, overrides: dict | None = None) -> tuple[float, float, float, float]:
+    """(centre x, centre y, half length, half width) in m of a stance part's sole, zero pose.
+    From overrides {"feet": {label: {"size_mm": [L, W], "center_mm": [x, y]}}}; otherwise centred
+    under the part's joint origin with L = 0.25 x height_mm and W = L / 2 (warned)."""
+    f = (overrides or {}).get("feet", {}).get(label)
+    origin = model.child_joint[label].origin if label in model.child_joint else (0.0, 0.0, 0.0)
+    if f:
+        L, W = f["size_mm"]
+        c = mm(list(f["center_mm"]) + [0]) if "center_mm" in f else origin
+        return (c[0], c[1], L / 2000.0, W / 2000.0)
+    h = model.spec.get("requirements", {}).get("height_mm")
+    if not h:
+        raise ValueError(f"no footprint for stance part {label}: give overrides feet.{label}.size_mm or requirements.height_mm")
+    L = 0.25 * h
+    model.warnings.append(f"stance part {label}: no footprint given, assumed {L:.0f} x {L / 2:.0f} mm centred under its joint")
+    return (origin[0], origin[1], L / 2000.0, L / 4000.0)
+
+
 def load_side(model: Model, jt: Joint, base: str) -> set[str]:
     """Parts on the side of `jt` that does not contain `base` (the part fixed to the world)."""
     below = model.subtree(jt.child)
@@ -308,7 +348,7 @@ def joint_loads(model: Model, q: dict[str, float], base: str | None = None) -> d
     """Gravity torque (N·m, revolute) or force (N, prismatic) each joint holds at pose q, plus
     the point-mass inertia about its axis (kg·m^2) for the dynamic term."""
     base = base or model.root
-    tf = forward(model, q)
+    tf = placed(model, q, base)
     gvec = (0.0, 0.0, -G)
     out = {}
     for jt in model.joints.values():
@@ -456,6 +496,8 @@ class Options:
     max_poses: int = 20000
     stances: list[str] | None = None  # parts fixed to the ground; default: root (or feet for legged)
     verified_only: bool = False
+    balance: bool = True  # for a stance part other than the root, keep only poses with the CoM over its sole
+    overrides: dict | None = None  # for footprints
 
 
 def default_stances(model: Model) -> list[str]:
@@ -484,8 +526,19 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
 
     worst: dict[str, dict] = {}
     zero: dict[str, float] = {}
+    balanced: dict[str, int] = {}
     for base in stances:
+        check = opts.balance and base != model.root
+        fp = footprint(model, base, opts.overrides) if check else None
+        balanced[base] = 0
         for name, q, qdd in evaluated:
+            ok = True
+            if fp:
+                c = centre_of_mass(model, placed(model, q, base))
+                ok = abs(c[0] - fp[0]) <= fp[2] and abs(c[1] - fp[1]) <= fp[3]
+            balanced[base] += ok
+            if not ok and name != "zero":
+                continue
             loads = joint_loads(model, q, base)
             for jn, ld in loads.items():
                 if "torque_nm" in ld:
@@ -494,9 +547,14 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
                     val = abs(ld["force_n"])
                 if name == "zero":
                     zero[jn] = max(zero.get(jn, 0.0), val)
+                    if not ok:
+                        continue
                 if jn not in worst or val > worst[jn]["value"]:
                     worst[jn] = {"value": val, "pose": name, "stance": base,
                                  "q_deg": {k: round(math.degrees(v), 2) for k, v in q.items() if v}}
+    for base, n in balanced.items():
+        if opts.balance and base != model.root and n == 0:
+            model.warnings.append(f"stance {base}: no evaluated pose keeps the CoM over the sole; its loads are not counted")
     bounds: dict[str, float] = {}
     for base in stances:
         for k, v in static_bound(model, base).items():
@@ -548,6 +606,7 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
         "basis": opts.basis,
         "stances": stances,
         "poses_evaluated": len(evaluated) * len(stances),
+        "balanced_poses": balanced if opts.balance and any(b != model.root for b in stances) else None,
         "total_mass_kg": round(sum(m.kg for m in model.masses if m.what == "part"), 4),
         "payload": [{"part": m.label, "kg": m.kg, "at_mm": [round(c * 1000, 1) for c in m.com]}
                     for m in model.masses if m.what == "payload"],
@@ -569,7 +628,8 @@ def sized_spec(spec: dict, report: dict) -> dict:
 def markdown(report: dict) -> str:
     lines = [f"Sizing `{report['robot']}`: basis {report['basis']} torque, margin target "
              f"{report['torque_margin_target']}, {report['poses_evaluated']} poses, "
-             f"{report['total_mass_kg']} kg of parts, stance {', '.join(report['stances'])}",
+             f"{report['total_mass_kg']} kg of parts, stance {', '.join(report['stances'])}"
+             + (f", balanced poses {report['balanced_poses']}" if report.get("balanced_poses") else ""),
              "",
              "| joint | spec demo | required N·m | zero pose | bound | actuator | capacity | margin | status | lightest passing |",
              "|---|---|---|---|---|---|---|---|---|---|"]
