@@ -1,13 +1,32 @@
 {
+  "format": "daedalus-sizing",
+  "format_version": "1.0",
   "robot": "bimanual",
-  "torque_margin_target": 1.5,
-  "basis": "rated",
-  "stances": [
-    "torso_base"
-  ],
-  "poses_evaluated": 20001,
-  "balanced_poses": null,
-  "total_mass_kg": 1.243,
+  "spec_version": "0.2",
+  "inputs": {
+    "spec": "spec/examples/bimanual.robot.json",
+    "catalog": "actuators/catalog.json",
+    "overrides": null,
+    "pose_set": null,
+    "poses": null,
+    "trajectory": null,
+    "mjcf": null
+  },
+  "settings": {
+    "basis": "rated",
+    "torque_margin_target": 1.5,
+    "sweep": true,
+    "sweep_steps": 7,
+    "max_poses": 20000,
+    "balance": true,
+    "required_from": "envelope"
+  },
+  "mass": {
+    "parts_kg": 1.243,
+    "estimate_kg": null,
+    "used_kg": 1.243,
+    "non_actuator_scale": 1.0
+  },
   "payload": [
     {
       "part": "gripper_palm_left",
@@ -28,358 +47,574 @@
       ]
     }
   ],
-  "warnings": [],
+  "envelope": {
+    "stances": [
+      "torso_base"
+    ],
+    "poses_evaluated": 20001,
+    "balanced_poses": null
+  },
+  "poses": [],
   "joints": [
     {
       "joint": "shoulder_yaw_left",
       "type": "revolute",
       "actuator": "servo-30kgcm",
-      "demo_value_in_spec": null,
-      "worst_pose": "zero",
-      "worst_q_deg": {},
-      "stance": "torso_base",
-      "method": "static_point_mass",
+      "spec_required_torque_nm": null,
       "required_torque_nm": 0.0,
+      "required_source": "envelope",
+      "envelope": {
+        "torque_nm": 0.0,
+        "pose": "zero",
+        "stance": "torso_base",
+        "q_deg": {}
+      },
+      "realistic": null,
       "zero_pose_nm": 0.0,
       "bound_nm": 1.3806,
-      "capacity_nm": 0.98,
-      "capacity_basis": "rated",
+      "capacity": {
+        "rated_nm": 0.98,
+        "peak_nm": 2.94,
+        "basis": "rated",
+        "value_nm": 0.98,
+        "verified": true
+      },
       "margin": null,
-      "status": "pass",
       "peak_margin": null,
-      "note": "no gravity load in any pose (axis parallel to gravity?): size it from a trajectory or MuJoCo",
-      "suggestion": "servo-6kgcm"
+      "status": "pass",
+      "recommended": {
+        "id": "servo-30kgcm",
+        "reason": "no static load: keep the current choice and size it from a motion (trajectory or MuJoCo)",
+        "covers_envelope": null,
+        "envelope_option": null
+      },
+      "note": "no gravity load in any pose (axis parallel to gravity?): size it from a trajectory or MuJoCo"
     },
     {
       "joint": "shoulder_pitch_left",
       "type": "revolute",
       "actuator": "servo-30kgcm",
-      "demo_value_in_spec": null,
-      "worst_pose": "sweep",
-      "worst_q_deg": {
-        "shoulder_yaw_left": -30.0,
-        "shoulder_pitch_left": 35.0,
-        "elbow_pitch_left": -45.0,
-        "wrist_pitch_left": 80.0,
-        "wrist_roll_left": 120.0,
-        "shoulder_yaw_right": -90.0,
-        "shoulder_pitch_right": 120.0,
-        "elbow_pitch_right": 90.0,
-        "wrist_pitch_right": 120.0,
-        "wrist_roll_right": -60.0
-      },
-      "stance": "torso_base",
-      "method": "static_point_mass",
+      "spec_required_torque_nm": null,
       "required_torque_nm": 1.1107,
+      "required_source": "envelope",
+      "envelope": {
+        "torque_nm": 1.1107,
+        "pose": "sweep",
+        "stance": "torso_base",
+        "q_deg": {
+          "shoulder_yaw_left": -30.0,
+          "shoulder_pitch_left": 35.0,
+          "elbow_pitch_left": -45.0,
+          "wrist_pitch_left": 80.0,
+          "wrist_roll_left": 120.0,
+          "shoulder_yaw_right": -90.0,
+          "shoulder_pitch_right": 120.0,
+          "elbow_pitch_right": 90.0,
+          "wrist_pitch_right": 120.0,
+          "wrist_roll_right": -60.0
+        }
+      },
+      "realistic": null,
       "zero_pose_nm": 0.9277,
       "bound_nm": 1.1362,
-      "capacity_nm": 0.98,
-      "capacity_basis": "rated",
+      "capacity": {
+        "rated_nm": 0.98,
+        "peak_nm": 2.94,
+        "basis": "rated",
+        "value_nm": 0.98,
+        "verified": true
+      },
       "margin": 0.882,
-      "status": "fail",
       "peak_margin": 2.647,
-      "suggestion": "myactuator-x4-36-l"
+      "status": "fail",
+      "recommended": {
+        "id": "myactuator-x4-36-l",
+        "reason": "servo-30kgcm gives only 0.98 N·m rated (0.88x); needs 1.67 N·m rated at 1.5x; myactuator-x4-36-l gives 10.5 N·m (9.45x), 0.36 kg (+0.30 kg)",
+        "covers_envelope": true,
+        "envelope_option": "feetech-sts3250"
+      },
+      "note": null
     },
     {
       "joint": "elbow_pitch_left",
       "type": "revolute",
       "actuator": "servo-20kgcm",
-      "demo_value_in_spec": null,
-      "worst_pose": "sweep",
-      "worst_q_deg": {
-        "shoulder_yaw_left": -90.0,
-        "shoulder_pitch_left": 63.33,
-        "elbow_pitch_left": -45.0,
-        "wrist_pitch_left": 40.0,
-        "wrist_roll_left": -60.0,
-        "shoulder_yaw_right": -60.0,
-        "shoulder_pitch_right": 63.33,
-        "elbow_pitch_right": -45.0,
-        "wrist_pitch_right": 80.0,
-        "wrist_roll_right": 60.0
-      },
-      "stance": "torso_base",
-      "method": "static_point_mass",
+      "spec_required_torque_nm": null,
       "required_torque_nm": 0.5635,
+      "required_source": "envelope",
+      "envelope": {
+        "torque_nm": 0.5635,
+        "pose": "sweep",
+        "stance": "torso_base",
+        "q_deg": {
+          "shoulder_yaw_left": -90.0,
+          "shoulder_pitch_left": 63.33,
+          "elbow_pitch_left": -45.0,
+          "wrist_pitch_left": 40.0,
+          "wrist_roll_left": -60.0,
+          "shoulder_yaw_right": -60.0,
+          "shoulder_pitch_right": 63.33,
+          "elbow_pitch_right": -45.0,
+          "wrist_pitch_right": 80.0,
+          "wrist_roll_right": 60.0
+        }
+      },
+      "realistic": null,
       "zero_pose_nm": 0.4621,
       "bound_nm": 0.5679,
-      "capacity_nm": 0.64,
-      "capacity_basis": "rated",
+      "capacity": {
+        "rated_nm": 0.64,
+        "peak_nm": 1.91,
+        "basis": "rated",
+        "value_nm": 0.64,
+        "verified": true
+      },
       "margin": 1.136,
-      "status": "fail",
       "peak_margin": 3.39,
-      "suggestion": "servo-30kgcm"
+      "status": "fail",
+      "recommended": {
+        "id": "servo-30kgcm",
+        "reason": "servo-20kgcm gives only 0.64 N·m rated (1.14x); needs 0.85 N·m rated at 1.5x; servo-30kgcm gives 0.98 N·m (1.74x), 0.055 kg (+0.00 kg)",
+        "covers_envelope": true,
+        "envelope_option": "servo-20kgcm"
+      },
+      "note": null
     },
     {
       "joint": "wrist_pitch_left",
       "type": "revolute",
       "actuator": "servo-6kgcm",
-      "demo_value_in_spec": null,
-      "worst_pose": "sweep",
-      "worst_q_deg": {
-        "shoulder_yaw_left": 30.0,
-        "wrist_pitch_left": -120.0,
-        "wrist_roll_left": 120.0,
-        "shoulder_yaw_right": -30.0,
-        "shoulder_pitch_right": -21.67,
-        "elbow_pitch_right": -90.0,
-        "wrist_pitch_right": -40.0,
-        "wrist_roll_right": 120.0
-      },
-      "stance": "torso_base",
-      "method": "static_point_mass",
+      "spec_required_torque_nm": null,
       "required_torque_nm": 0.1994,
+      "required_source": "envelope",
+      "envelope": {
+        "torque_nm": 0.1994,
+        "pose": "sweep",
+        "stance": "torso_base",
+        "q_deg": {
+          "shoulder_yaw_left": 30.0,
+          "wrist_pitch_left": -120.0,
+          "wrist_roll_left": 120.0,
+          "shoulder_yaw_right": -30.0,
+          "shoulder_pitch_right": -21.67,
+          "elbow_pitch_right": -90.0,
+          "wrist_pitch_right": -40.0,
+          "wrist_roll_right": 120.0
+        }
+      },
+      "realistic": null,
       "zero_pose_nm": 0.0996,
       "bound_nm": 0.1998,
-      "capacity_nm": 0.52,
-      "capacity_basis": "peak",
+      "capacity": {
+        "rated_nm": null,
+        "peak_nm": 0.52,
+        "basis": "peak",
+        "value_nm": 0.52,
+        "verified": true
+      },
       "margin": 2.608,
+      "peak_margin": 2.608,
       "status": "pass",
-      "suggestion": "servo-6kgcm"
+      "recommended": {
+        "id": "servo-6kgcm",
+        "reason": "keep: 0.52 N·m peak gives 2.61x (needs 0.30 N·m at 1.5x)",
+        "covers_envelope": true,
+        "envelope_option": "servo-6kgcm"
+      },
+      "note": null
     },
     {
       "joint": "wrist_roll_left",
       "type": "revolute",
       "actuator": "servo-6kgcm",
-      "demo_value_in_spec": null,
-      "worst_pose": "sweep",
-      "worst_q_deg": {
-        "shoulder_yaw_left": -60.0,
-        "shoulder_pitch_left": 120.0,
-        "wrist_pitch_left": 120.0,
-        "wrist_roll_left": 60.0,
-        "shoulder_yaw_right": -30.0,
-        "shoulder_pitch_right": -50.0,
-        "elbow_pitch_right": 135.0,
-        "wrist_pitch_right": 40.0,
-        "wrist_roll_right": -180.0
-      },
-      "stance": "torso_base",
-      "method": "static_point_mass",
+      "spec_required_torque_nm": null,
       "required_torque_nm": 0.0001,
+      "required_source": "envelope",
+      "envelope": {
+        "torque_nm": 0.0001,
+        "pose": "sweep",
+        "stance": "torso_base",
+        "q_deg": {
+          "shoulder_yaw_left": -60.0,
+          "shoulder_pitch_left": 120.0,
+          "wrist_pitch_left": 120.0,
+          "wrist_roll_left": 60.0,
+          "shoulder_yaw_right": -30.0,
+          "shoulder_pitch_right": -50.0,
+          "elbow_pitch_right": 135.0,
+          "wrist_pitch_right": 40.0,
+          "wrist_roll_right": -180.0
+        }
+      },
+      "realistic": null,
       "zero_pose_nm": 0.0001,
       "bound_nm": 0.0249,
-      "capacity_nm": 0.52,
-      "capacity_basis": "peak",
-      "margin": 4265.085,
+      "capacity": {
+        "rated_nm": null,
+        "peak_nm": 0.52,
+        "basis": "peak",
+        "value_nm": 0.52,
+        "verified": true
+      },
+      "margin": 5200.0,
+      "peak_margin": 5200.0,
       "status": "pass",
-      "suggestion": "servo-6kgcm"
+      "recommended": {
+        "id": "servo-6kgcm",
+        "reason": "keep: 0.52 N·m peak gives 5200.00x (needs 0.00 N·m at 1.5x)",
+        "covers_envelope": true,
+        "envelope_option": "servo-6kgcm"
+      },
+      "note": null
     },
     {
       "joint": "finger_left_slide_left",
       "type": "prismatic",
       "actuator": "servo-6kgcm",
-      "demo_value_in_spec": null,
-      "worst_pose": "sweep",
-      "worst_q_deg": {
-        "shoulder_yaw_left": -60.0,
-        "wrist_pitch_left": -120.0,
-        "wrist_roll_left": -60.0,
-        "shoulder_pitch_right": 91.67,
-        "elbow_pitch_right": -90.0,
-        "wrist_pitch_right": 40.0,
-        "wrist_roll_right": 120.0
+      "spec_required_torque_nm": null,
+      "required_torque_nm": null,
+      "required_source": null,
+      "envelope": {
+        "axial_force_n": 0.017,
+        "pose": "sweep",
+        "stance": "torso_base",
+        "q_deg": {
+          "shoulder_yaw_left": -60.0,
+          "wrist_pitch_left": -120.0,
+          "wrist_roll_left": -60.0,
+          "shoulder_pitch_right": 91.67,
+          "elbow_pitch_right": -90.0,
+          "wrist_pitch_right": 40.0,
+          "wrist_roll_right": 120.0
+        }
       },
-      "stance": "torso_base",
-      "axial_force_n": 0.017,
+      "realistic": null,
+      "zero_pose_nm": null,
+      "bound_nm": null,
+      "capacity": null,
+      "margin": null,
+      "peak_margin": null,
       "status": "not_sized",
-      "note": "prismatic: gravity load along the axis only; grip force and transmission are not modelled"
+      "recommended": null,
+      "note": "prismatic: gravity load along the axis only; grip force and transmission are not in the spec"
     },
     {
       "joint": "finger_right_slide_left",
       "type": "prismatic",
       "actuator": null,
-      "demo_value_in_spec": null,
-      "worst_pose": "sweep",
-      "worst_q_deg": {
-        "shoulder_yaw_left": -60.0,
-        "wrist_pitch_left": -120.0,
-        "wrist_roll_left": -60.0,
-        "shoulder_pitch_right": 91.67,
-        "elbow_pitch_right": -90.0,
-        "wrist_pitch_right": 40.0,
-        "wrist_roll_right": 120.0
+      "spec_required_torque_nm": null,
+      "required_torque_nm": null,
+      "required_source": null,
+      "envelope": {
+        "axial_force_n": 0.017,
+        "pose": "sweep",
+        "stance": "torso_base",
+        "q_deg": {
+          "shoulder_yaw_left": -60.0,
+          "wrist_pitch_left": -120.0,
+          "wrist_roll_left": -60.0,
+          "shoulder_pitch_right": 91.67,
+          "elbow_pitch_right": -90.0,
+          "wrist_pitch_right": 40.0,
+          "wrist_roll_right": 120.0
+        }
       },
-      "stance": "torso_base",
-      "axial_force_n": 0.017,
+      "realistic": null,
+      "zero_pose_nm": null,
+      "bound_nm": null,
+      "capacity": null,
+      "margin": null,
+      "peak_margin": null,
       "status": "not_sized",
-      "note": "prismatic: gravity load along the axis only; grip force and transmission are not modelled"
+      "recommended": null,
+      "note": "prismatic: gravity load along the axis only; grip force and transmission are not in the spec"
     },
     {
       "joint": "shoulder_yaw_right",
       "type": "revolute",
       "actuator": "servo-30kgcm",
-      "demo_value_in_spec": null,
-      "worst_pose": "zero",
-      "worst_q_deg": {},
-      "stance": "torso_base",
-      "method": "static_point_mass",
+      "spec_required_torque_nm": null,
       "required_torque_nm": 0.0,
+      "required_source": "envelope",
+      "envelope": {
+        "torque_nm": 0.0,
+        "pose": "zero",
+        "stance": "torso_base",
+        "q_deg": {}
+      },
+      "realistic": null,
       "zero_pose_nm": 0.0,
       "bound_nm": 1.3806,
-      "capacity_nm": 0.98,
-      "capacity_basis": "rated",
+      "capacity": {
+        "rated_nm": 0.98,
+        "peak_nm": 2.94,
+        "basis": "rated",
+        "value_nm": 0.98,
+        "verified": true
+      },
       "margin": null,
-      "status": "pass",
       "peak_margin": null,
-      "note": "no gravity load in any pose (axis parallel to gravity?): size it from a trajectory or MuJoCo",
-      "suggestion": "servo-6kgcm"
+      "status": "pass",
+      "recommended": {
+        "id": "servo-30kgcm",
+        "reason": "no static load: keep the current choice and size it from a motion (trajectory or MuJoCo)",
+        "covers_envelope": null,
+        "envelope_option": null
+      },
+      "note": "no gravity load in any pose (axis parallel to gravity?): size it from a trajectory or MuJoCo"
     },
     {
       "joint": "shoulder_pitch_right",
       "type": "revolute",
       "actuator": "servo-30kgcm",
-      "demo_value_in_spec": null,
-      "worst_pose": "sweep",
-      "worst_q_deg": {
-        "shoulder_yaw_left": -60.0,
-        "shoulder_pitch_left": 6.67,
-        "elbow_pitch_left": -45.0,
-        "wrist_pitch_left": 80.0,
-        "wrist_roll_left": 60.0,
-        "shoulder_yaw_right": -90.0,
-        "shoulder_pitch_right": 35.0,
-        "elbow_pitch_right": -45.0,
-        "wrist_pitch_right": 80.0,
-        "wrist_roll_right": -120.0
-      },
-      "stance": "torso_base",
-      "method": "static_point_mass",
+      "spec_required_torque_nm": null,
       "required_torque_nm": 1.1107,
+      "required_source": "envelope",
+      "envelope": {
+        "torque_nm": 1.1107,
+        "pose": "sweep",
+        "stance": "torso_base",
+        "q_deg": {
+          "shoulder_yaw_left": -60.0,
+          "shoulder_pitch_left": 6.67,
+          "elbow_pitch_left": -45.0,
+          "wrist_pitch_left": 80.0,
+          "wrist_roll_left": 60.0,
+          "shoulder_yaw_right": -90.0,
+          "shoulder_pitch_right": 35.0,
+          "elbow_pitch_right": -45.0,
+          "wrist_pitch_right": 80.0,
+          "wrist_roll_right": -120.0
+        }
+      },
+      "realistic": null,
       "zero_pose_nm": 0.9277,
       "bound_nm": 1.1362,
-      "capacity_nm": 0.98,
-      "capacity_basis": "rated",
+      "capacity": {
+        "rated_nm": 0.98,
+        "peak_nm": 2.94,
+        "basis": "rated",
+        "value_nm": 0.98,
+        "verified": true
+      },
       "margin": 0.882,
-      "status": "fail",
       "peak_margin": 2.647,
-      "suggestion": "myactuator-x4-36-l"
+      "status": "fail",
+      "recommended": {
+        "id": "myactuator-x4-36-l",
+        "reason": "servo-30kgcm gives only 0.98 N·m rated (0.88x); needs 1.67 N·m rated at 1.5x; myactuator-x4-36-l gives 10.5 N·m (9.45x), 0.36 kg (+0.30 kg)",
+        "covers_envelope": true,
+        "envelope_option": "feetech-sts3250"
+      },
+      "note": null
     },
     {
       "joint": "elbow_pitch_right",
       "type": "revolute",
       "actuator": "servo-20kgcm",
-      "demo_value_in_spec": null,
-      "worst_pose": "sweep",
-      "worst_q_deg": {
-        "shoulder_yaw_left": 30.0,
-        "shoulder_pitch_left": 120.0,
-        "elbow_pitch_left": 45.0,
-        "wrist_pitch_left": 120.0,
-        "wrist_roll_left": 120.0,
-        "shoulder_yaw_right": 90.0,
-        "shoulder_pitch_right": 63.33,
-        "elbow_pitch_right": -45.0,
-        "wrist_pitch_right": 40.0,
-        "wrist_roll_right": 60.0
-      },
-      "stance": "torso_base",
-      "method": "static_point_mass",
+      "spec_required_torque_nm": null,
       "required_torque_nm": 0.5635,
+      "required_source": "envelope",
+      "envelope": {
+        "torque_nm": 0.5635,
+        "pose": "sweep",
+        "stance": "torso_base",
+        "q_deg": {
+          "shoulder_yaw_left": 30.0,
+          "shoulder_pitch_left": 120.0,
+          "elbow_pitch_left": 45.0,
+          "wrist_pitch_left": 120.0,
+          "wrist_roll_left": 120.0,
+          "shoulder_yaw_right": 90.0,
+          "shoulder_pitch_right": 63.33,
+          "elbow_pitch_right": -45.0,
+          "wrist_pitch_right": 40.0,
+          "wrist_roll_right": 60.0
+        }
+      },
+      "realistic": null,
       "zero_pose_nm": 0.4621,
       "bound_nm": 0.5679,
-      "capacity_nm": 0.64,
-      "capacity_basis": "rated",
+      "capacity": {
+        "rated_nm": 0.64,
+        "peak_nm": 1.91,
+        "basis": "rated",
+        "value_nm": 0.64,
+        "verified": true
+      },
       "margin": 1.136,
-      "status": "fail",
       "peak_margin": 3.39,
-      "suggestion": "servo-30kgcm"
+      "status": "fail",
+      "recommended": {
+        "id": "servo-30kgcm",
+        "reason": "servo-20kgcm gives only 0.64 N·m rated (1.14x); needs 0.85 N·m rated at 1.5x; servo-30kgcm gives 0.98 N·m (1.74x), 0.055 kg (+0.00 kg)",
+        "covers_envelope": true,
+        "envelope_option": "servo-20kgcm"
+      },
+      "note": null
     },
     {
       "joint": "wrist_pitch_right",
       "type": "revolute",
       "actuator": "servo-6kgcm",
-      "demo_value_in_spec": null,
-      "worst_pose": "sweep",
-      "worst_q_deg": {
-        "shoulder_yaw_left": -90.0,
-        "shoulder_pitch_left": -50.0,
-        "elbow_pitch_left": -135.0,
-        "wrist_roll_left": 180.0,
-        "shoulder_yaw_right": 60.0,
-        "wrist_pitch_right": -120.0,
-        "wrist_roll_right": -120.0
-      },
-      "stance": "torso_base",
-      "method": "static_point_mass",
+      "spec_required_torque_nm": null,
       "required_torque_nm": 0.1994,
+      "required_source": "envelope",
+      "envelope": {
+        "torque_nm": 0.1994,
+        "pose": "sweep",
+        "stance": "torso_base",
+        "q_deg": {
+          "shoulder_yaw_left": -90.0,
+          "shoulder_pitch_left": -50.0,
+          "elbow_pitch_left": -135.0,
+          "wrist_roll_left": 180.0,
+          "shoulder_yaw_right": 60.0,
+          "wrist_pitch_right": -120.0,
+          "wrist_roll_right": -120.0
+        }
+      },
+      "realistic": null,
       "zero_pose_nm": 0.0996,
       "bound_nm": 0.1998,
-      "capacity_nm": 0.52,
-      "capacity_basis": "peak",
+      "capacity": {
+        "rated_nm": null,
+        "peak_nm": 0.52,
+        "basis": "peak",
+        "value_nm": 0.52,
+        "verified": true
+      },
       "margin": 2.608,
+      "peak_margin": 2.608,
       "status": "pass",
-      "suggestion": "servo-6kgcm"
+      "recommended": {
+        "id": "servo-6kgcm",
+        "reason": "keep: 0.52 N·m peak gives 2.61x (needs 0.30 N·m at 1.5x)",
+        "covers_envelope": true,
+        "envelope_option": "servo-6kgcm"
+      },
+      "note": null
     },
     {
       "joint": "wrist_roll_right",
       "type": "revolute",
       "actuator": "servo-6kgcm",
-      "demo_value_in_spec": null,
-      "worst_pose": "sweep",
-      "worst_q_deg": {
-        "shoulder_yaw_left": -60.0,
-        "shoulder_pitch_left": -21.67,
-        "elbow_pitch_left": -90.0,
-        "wrist_pitch_left": -40.0,
-        "wrist_roll_left": 180.0,
-        "shoulder_yaw_right": 60.0,
-        "shoulder_pitch_right": 120.0,
-        "wrist_pitch_right": 120.0,
-        "wrist_roll_right": 120.0
-      },
-      "stance": "torso_base",
-      "method": "static_point_mass",
+      "spec_required_torque_nm": null,
       "required_torque_nm": 0.0001,
+      "required_source": "envelope",
+      "envelope": {
+        "torque_nm": 0.0001,
+        "pose": "sweep",
+        "stance": "torso_base",
+        "q_deg": {
+          "shoulder_yaw_left": -60.0,
+          "shoulder_pitch_left": -21.67,
+          "elbow_pitch_left": -90.0,
+          "wrist_pitch_left": -40.0,
+          "wrist_roll_left": 180.0,
+          "shoulder_yaw_right": 60.0,
+          "shoulder_pitch_right": 120.0,
+          "wrist_pitch_right": 120.0,
+          "wrist_roll_right": 120.0
+        }
+      },
+      "realistic": null,
       "zero_pose_nm": 0.0001,
       "bound_nm": 0.0249,
-      "capacity_nm": 0.52,
-      "capacity_basis": "peak",
-      "margin": 4265.085,
+      "capacity": {
+        "rated_nm": null,
+        "peak_nm": 0.52,
+        "basis": "peak",
+        "value_nm": 0.52,
+        "verified": true
+      },
+      "margin": 5200.0,
+      "peak_margin": 5200.0,
       "status": "pass",
-      "suggestion": "servo-6kgcm"
+      "recommended": {
+        "id": "servo-6kgcm",
+        "reason": "keep: 0.52 N·m peak gives 5200.00x (needs 0.00 N·m at 1.5x)",
+        "covers_envelope": true,
+        "envelope_option": "servo-6kgcm"
+      },
+      "note": null
     },
     {
       "joint": "finger_left_slide_right",
       "type": "prismatic",
       "actuator": "servo-6kgcm",
-      "demo_value_in_spec": null,
-      "worst_pose": "sweep",
-      "worst_q_deg": {
-        "shoulder_yaw_left": 60.0,
-        "shoulder_pitch_left": 91.67,
-        "elbow_pitch_left": 135.0,
-        "wrist_pitch_left": 80.0,
-        "wrist_roll_left": 120.0,
-        "shoulder_yaw_right": -90.0,
-        "wrist_pitch_right": -120.0,
-        "wrist_roll_right": -60.0
+      "spec_required_torque_nm": null,
+      "required_torque_nm": null,
+      "required_source": null,
+      "envelope": {
+        "axial_force_n": 0.017,
+        "pose": "sweep",
+        "stance": "torso_base",
+        "q_deg": {
+          "shoulder_yaw_left": 60.0,
+          "shoulder_pitch_left": 91.67,
+          "elbow_pitch_left": 135.0,
+          "wrist_pitch_left": 80.0,
+          "wrist_roll_left": 120.0,
+          "shoulder_yaw_right": -90.0,
+          "wrist_pitch_right": -120.0,
+          "wrist_roll_right": -60.0
+        }
       },
-      "stance": "torso_base",
-      "axial_force_n": 0.017,
+      "realistic": null,
+      "zero_pose_nm": null,
+      "bound_nm": null,
+      "capacity": null,
+      "margin": null,
+      "peak_margin": null,
       "status": "not_sized",
-      "note": "prismatic: gravity load along the axis only; grip force and transmission are not modelled"
+      "recommended": null,
+      "note": "prismatic: gravity load along the axis only; grip force and transmission are not in the spec"
     },
     {
       "joint": "finger_right_slide_right",
       "type": "prismatic",
       "actuator": null,
-      "demo_value_in_spec": null,
-      "worst_pose": "sweep",
-      "worst_q_deg": {
-        "shoulder_yaw_left": 60.0,
-        "shoulder_pitch_left": 91.67,
-        "elbow_pitch_left": 135.0,
-        "wrist_pitch_left": 80.0,
-        "wrist_roll_left": 120.0,
-        "shoulder_yaw_right": -90.0,
-        "wrist_pitch_right": -120.0,
-        "wrist_roll_right": -60.0
+      "spec_required_torque_nm": null,
+      "required_torque_nm": null,
+      "required_source": null,
+      "envelope": {
+        "axial_force_n": 0.017,
+        "pose": "sweep",
+        "stance": "torso_base",
+        "q_deg": {
+          "shoulder_yaw_left": 60.0,
+          "shoulder_pitch_left": 91.67,
+          "elbow_pitch_left": 135.0,
+          "wrist_pitch_left": 80.0,
+          "wrist_roll_left": 120.0,
+          "shoulder_yaw_right": -90.0,
+          "wrist_pitch_right": -120.0,
+          "wrist_roll_right": -60.0
+        }
       },
-      "stance": "torso_base",
-      "axial_force_n": 0.017,
+      "realistic": null,
+      "zero_pose_nm": null,
+      "bound_nm": null,
+      "capacity": null,
+      "margin": null,
+      "peak_margin": null,
       "status": "not_sized",
-      "note": "prismatic: gravity load along the axis only; grip force and transmission are not modelled"
+      "recommended": null,
+      "note": "prismatic: gravity load along the axis only; grip force and transmission are not in the spec"
     }
-  ]
+  ],
+  "summary": {
+    "joints_sized": 10,
+    "pass": 6,
+    "fail": 4,
+    "not_sized": 4,
+    "failing_joints": [
+      "shoulder_pitch_left",
+      "elbow_pitch_left",
+      "shoulder_pitch_right",
+      "elbow_pitch_right"
+    ]
+  },
+  "warnings": []
 }

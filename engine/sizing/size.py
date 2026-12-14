@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -61,6 +60,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("spec", type=Path)
     ap.add_argument("--catalog", type=Path, default=ROOT / "actuators" / "catalog.json")
     ap.add_argument("--poses", type=Path, help='JSON: {"poses": [{"name": .., "q_deg": {joint: deg}}]}')
+    ap.add_argument("--pose-set", type=Path, help='realistic contact poses: {"poses": [{"name", "contact": [feet], "q_deg", "balance": "auto"}]}; see poses/')
+    ap.add_argument("--required", choices=["auto", "envelope", "realistic"], default="auto",
+                    help="which result becomes required_torque_nm (auto: realistic when --pose-set is given)")
+    ap.add_argument("--mass", choices=["auto", "parts"], default="auto",
+                    help="auto: scale printed parts up to estimates.total_mass_kg when that is larger")
     ap.add_argument("--trajectory", type=Path, help='JSON: {"dt_s": .., "frames": [{joint: deg}, ...]}')
     ap.add_argument("--overrides", type=Path, help='JSON: {"parts": {label: {"mass_kg", "com_mm"}}, "payload_kg", "payload": {"part", "at_mm"}}')
     ap.add_argument("--origins", choices=["world", "relative"], default="world",
@@ -81,7 +85,8 @@ def main(argv: list[str] | None = None) -> int:
     spec = json.loads(a.spec.read_text())
     catalog = sizing.load_catalog(a.catalog)
     overrides = json.loads(a.overrides.read_text()) if a.overrides else None
-    model = sizing.build_model(spec, catalog, overrides, a.origins)
+    model = sizing.build_model(spec, catalog, overrides, a.origins, a.mass)
+    pose_set = json.loads(a.pose_set.read_text())["poses"] if a.pose_set else None
     poses = json.loads(a.poses.read_text())["poses"] if a.poses else []
     traj = json.loads(a.trajectory.read_text()) if a.trajectory else None
     mj = None
@@ -89,16 +94,23 @@ def main(argv: list[str] | None = None) -> int:
         mj = mujoco_torques(model, a.mjcf, poses, traj)
     opts = sizing.Options(basis=a.basis, sweep=not a.no_sweep, steps=a.steps, stances=a.stance,
                           verified_only=a.verified_only, balance=not a.no_balance,
-                          max_poses=a.max_poses, overrides=overrides)
-    report = sizing.size(model, catalog, poses, traj, opts, mj)
+                          max_poses=a.max_poses, overrides=overrides, required_from=a.required)
+
+    def rel(p):
+        if p is None:
+            return None
+        p = Path(p).resolve()
+        return str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else p.name
+    inputs = {"spec": rel(a.spec), "catalog": rel(a.catalog), "overrides": rel(a.overrides),
+              "pose_set": rel(a.pose_set), "poses": rel(a.poses), "trajectory": rel(a.trajectory), "mjcf": rel(a.mjcf)}
+    report = sizing.size(model, catalog, poses, traj, opts, mj, pose_set, inputs)
 
     out = a.out.resolve()
     if out.is_relative_to(ROOT / "spec") or out.is_relative_to(ROOT / "actuators"):
         sys.exit("refusing to write into spec/ or actuators/: those are contract files")
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{spec['id']}.sized.robot.json").write_text(json.dumps(sizing.sized_spec(spec, report), indent=2) + "\n")
-    (out / f"{spec['id']}.sizing.json").write_text(
-        json.dumps(report, indent=2, default=lambda x: None if x == math.inf else x) + "\n")
+    (out / f"{spec['id']}.sizing.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print(sizing.markdown(report))
     print(f"\nwrote {out / (spec['id'] + '.sized.robot.json')} and {spec['id']}.sizing.json")
     return 1 if a.strict and any(r.get("status") == "fail" for r in report["joints"]) else 0

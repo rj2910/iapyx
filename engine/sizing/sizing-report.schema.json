@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mkchoithani/Daedalus/engine/sizing/sizing-report.schema.json",
+  "title": "Daedalus sizing report (engine/sizing/out/<id>.sizing.json)",
+  "description": "Written by engine/sizing/size.py. Units: N·m, N, kg, mm, deg. Additive changes keep format_version 1.x; renaming or removing a field bumps the major version.",
+  "type": "object",
+  "required": ["format", "format_version", "robot", "spec_version", "inputs", "settings", "mass", "payload", "envelope", "poses", "joints", "summary", "warnings"],
+  "properties": {
+    "format": { "const": "daedalus-sizing" },
+    "format_version": { "type": "string", "pattern": "^1\\.[0-9]+$" },
+    "robot": { "type": "string", "description": "Spec id" },
+    "spec_version": { "type": ["string", "null"] },
+    "inputs": {
+      "type": "object",
+      "description": "Repo-relative paths of the files used (null when not used)",
+      "properties": {
+        "spec": { "type": ["string", "null"] },
+        "catalog": { "type": ["string", "null"] },
+        "overrides": { "type": ["string", "null"] },
+        "pose_set": { "type": ["string", "null"] },
+        "poses": { "type": ["string", "null"] },
+        "trajectory": { "type": ["string", "null"] },
+        "mjcf": { "type": ["string", "null"] }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "required": ["basis", "torque_margin_target", "required_from"],
+      "properties": {
+        "basis": { "enum": ["rated", "peak"], "description": "Actuator torque the margin is computed against" },
+        "torque_margin_target": { "type": "number" },
+        "sweep": { "type": "boolean" },
+        "sweep_steps": { "type": "integer" },
+        "max_poses": { "type": "integer" },
+        "balance": { "type": "boolean" },
+        "required_from": { "enum": ["envelope", "realistic"], "description": "Which result fills required_torque_nm (MuJoCo, when used, is marked per joint)" }
+      }
+    },
+    "mass": {
+      "type": "object",
+      "properties": {
+        "parts_kg": { "type": "number", "description": "Sum of part masses from the spec and catalog" },
+        "estimate_kg": { "type": ["number", "null"], "description": "spec.estimates.total_mass_kg" },
+        "used_kg": { "type": "number", "description": "Total mass used for sizing" },
+        "non_actuator_scale": { "type": "number", "description": "Factor applied to printed-part masses to reach used_kg" }
+      }
+    },
+    "payload": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["part", "kg", "at_mm"],
+        "properties": { "part": { "type": "string" }, "kg": { "type": "number" }, "at_mm": { "$ref": "#/$defs/vec3" } }
+      }
+    },
+    "envelope": {
+      "type": "object",
+      "description": "Worst case over the zero pose, given poses and the sweep over joint limits",
+      "properties": {
+        "stances": { "type": "array", "items": { "type": "string" } },
+        "poses_evaluated": { "type": "integer" },
+        "balanced_poses": { "type": ["object", "null"], "additionalProperties": { "type": "integer" } }
+      }
+    },
+    "poses": {
+      "type": "array",
+      "description": "Realistic named poses (empty when no pose set was given)",
+      "items": {
+        "type": "object",
+        "required": ["name", "contact", "valid", "q_deg"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "contact": { "type": "array", "items": { "type": "string" } },
+          "valid": { "type": "boolean", "description": "Within limits, CoP inside the soles, feet flat and level; invalid poses are not counted" },
+          "q_deg": { "type": "object", "additionalProperties": { "type": "number" }, "description": "Pose actually evaluated (after automatic balancing); degrees, mm for prismatic" },
+          "balance_residual_mm": { "type": "number" },
+          "outside_limits": { "type": "array", "items": { "type": "string" } },
+          "forces_n": { "type": "object", "additionalProperties": { "type": "number" } },
+          "cop_inside": { "type": "boolean" },
+          "foot_tilt_deg": { "type": "object", "additionalProperties": { "type": "number" } },
+          "tilted_feet": { "type": "array", "items": { "type": "string" } },
+          "sole_height_spread_mm": { "type": "number" },
+          "com_mm": { "$ref": "#/$defs/vec3" },
+          "torques_nm": { "type": "object", "additionalProperties": { "type": "number" }, "description": "Signed torque per revolute joint" }
+        }
+      }
+    },
+    "joints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["joint", "type", "actuator", "required_torque_nm", "required_source", "envelope", "realistic", "capacity", "margin", "peak_margin", "status", "recommended", "note"],
+        "properties": {
+          "joint": { "type": "string" },
+          "type": { "enum": ["revolute", "prismatic"] },
+          "actuator": { "type": ["string", "null"], "description": "Catalog id from the spec (joint.actuator, else the part that drives it)" },
+          "spec_required_torque_nm": { "type": ["number", "null"], "description": "Value already in the spec, for comparison" },
+          "required_torque_nm": { "type": ["number", "null"], "description": "Null for prismatic joints" },
+          "required_source": { "enum": ["envelope", "realistic", "mujoco", null] },
+          "envelope": {
+            "type": ["object", "null"],
+            "properties": {
+              "torque_nm": { "type": "number" },
+              "axial_force_n": { "type": "number" },
+              "pose": { "type": "string" },
+              "stance": { "type": "string" },
+              "q_deg": { "type": "object", "additionalProperties": { "type": "number" } }
+            }
+          },
+          "realistic": {
+            "type": ["object", "null"],
+            "properties": { "torque_nm": { "type": "number" }, "pose": { "type": ["string", "null"] } }
+          },
+          "zero_pose_nm": { "type": ["number", "null"] },
+          "bound_nm": { "type": ["number", "null"], "description": "Pose-free upper bound (ignores balance)" },
+          "capacity": {
+            "type": ["object", "null"],
+            "properties": {
+              "rated_nm": { "type": ["number", "null"] },
+              "peak_nm": { "type": "number" },
+              "basis": { "enum": ["rated", "peak"], "description": "Basis actually used (peak when no rated value exists)" },
+              "value_nm": { "type": "number" },
+              "verified": { "type": "boolean" }
+            }
+          },
+          "margin": { "type": ["number", "null"], "description": "capacity.value_nm / required_torque_nm; null when nothing is required" },
+          "peak_margin": { "type": ["number", "null"] },
+          "status": { "enum": ["pass", "fail", "no_actuator", "not_sized"] },
+          "recommended": {
+            "type": ["object", "null"],
+            "properties": {
+              "id": { "type": ["string", "null"] },
+              "reason": { "type": "string" },
+              "covers_envelope": { "type": ["boolean", "null"] },
+              "envelope_option": { "type": ["string", "null"], "description": "Lightest verified actuator whose capacity covers the envelope torque" }
+            }
+          },
+          "note": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["joints_sized", "pass", "fail", "not_sized", "failing_joints"],
+      "properties": {
+        "joints_sized": { "type": "integer" },
+        "pass": { "type": "integer" },
+        "fail": { "type": "integer" },
+        "not_sized": { "type": "integer" },
+        "failing_joints": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+  }
+}

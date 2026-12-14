@@ -118,15 +118,15 @@ def test_margin_pass_fail_and_suggestion():
     assert rows["shoulder"]["margin"] == pytest.approx(10 / 2.943, abs=1e-3)
     assert rows["shoulder"]["status"] == "pass"
     # elbow needs 0.4905; small rated 1.0 -> 2.039 pass; lightest passing is small
-    assert rows["elbow"]["status"] == "pass" and rows["elbow"]["suggestion"] == "small"
+    assert rows["elbow"]["status"] == "pass" and rows["elbow"]["recommended"]["id"] == "small"
     # with a 3x target the elbow fails (2.04 < 3) and big becomes the suggestion
     s3 = copy.deepcopy(s)
     s3["requirements"]["torque_margin_target"] = 3.0
     m3 = sizing.build_model(s3, CATALOG, {"parts": {"hand": {"mass_kg": 0.0}}})
     rows3 = {x["joint"]: x for x in sizing.size(m3, CATALOG, opts=vo)["joints"]}
-    assert rows3["elbow"]["status"] == "fail" and rows3["elbow"]["suggestion"] == "big"
+    assert rows3["elbow"]["status"] == "fail" and rows3["elbow"]["recommended"]["id"] == "big"
     # shoulder at 3x needs 8.83 N·m rated: only big (10) passes
-    assert rows3["shoulder"]["suggestion"] == "big"
+    assert rows3["shoulder"]["recommended"]["id"] == "big"
 
 
 def test_peak_basis_and_unverified_filter():
@@ -186,7 +186,7 @@ def test_bound_is_never_exceeded_on_arm_example():
     m = sizing.build_model(sp, cat)
     r = sizing.size(m, cat)
     for row in r["joints"]:
-        if "bound_nm" in row:
+        if row["bound_nm"] is not None:
             assert row["required_torque_nm"] <= row["bound_nm"] + 1e-9
 
 
@@ -198,7 +198,7 @@ def test_cli_writes_copy_and_leaves_spec_alone(tmp_path):
     assert src.read_bytes() == before
     sized = json.loads((tmp_path / "arm.sized.robot.json").read_text())
     report = json.loads((tmp_path / "arm.sizing.json").read_text())
-    req = {r["joint"]: r["required_torque_nm"] for r in report["joints"] if "required_torque_nm" in r}
+    req = {r["joint"]: r["required_torque_nm"] for r in report["joints"] if r["required_torque_nm"] is not None}
     for j in sized["joints"]:
         if j["name"] in req:
             assert j["required_torque_nm"] == pytest.approx(req[j["name"]], abs=1e-3)
@@ -261,7 +261,7 @@ def test_balance_filter_caps_ankle_torque_at_sole_edge():
     q_edge = math.asin(0.1)  # 5.74 deg
     assert row["required_torque_nm"] <= 10 * G * 0.1 + 1e-9
     assert row["required_torque_nm"] == pytest.approx(10 * G * 0.1, rel=0.02)
-    assert abs(row["worst_q_deg"]["ankle"]) <= math.degrees(q_edge) + 1e-9
+    assert abs(row["envelope"]["q_deg"]["ankle"]) <= math.degrees(q_edge) + 1e-9
     # without the filter the 30 deg pose counts: 10 * 9.81 * sin 30
     r2 = sizing.size(m, CATALOG, opts=sizing.Options(steps=601, overrides=ov, balance=False))
     assert r2["joints"][0]["required_torque_nm"] == pytest.approx(10 * G * 0.5)
@@ -274,3 +274,104 @@ def test_default_footprint_from_height_warns():
     m = sizing.build_model(s, CATALOG, ov)
     assert sizing.footprint(m, "foot_left") == pytest.approx((0, 0, 0.1, 0.05))
     assert any("no footprint" in w for w in m.warnings)
+
+
+# ---------------------------------------------------------------- contact poses
+
+
+def legs():
+    """Pelvis 10 kg on two 3-segment legs with hip/ankle roll+pitch (as the biped)."""
+    parts = [part("pelvis", 10000)]
+    joints = []
+    for side, y in (("left", 100), ("right", -100)):
+        parts += [part(f"hr_{side}", 0), part(f"thigh_{side}", 2000), part(f"shank_{side}", 1000),
+                  part(f"ap_{side}", 0), part(f"foot_{side}", 500)]
+        joints += [joint(f"hip_roll_{side}", "pelvis", f"hr_{side}", (0, y, 600), (1, 0, 0), limits=(-45, 45)),
+                   joint(f"hip_pitch_{side}", f"hr_{side}", f"thigh_{side}", (0, y, 550), limits=(-110, 30)),
+                   joint(f"knee_{side}", f"thigh_{side}", f"shank_{side}", (0, y, 300), limits=(0, 135)),
+                   joint(f"ankle_pitch_{side}", f"shank_{side}", f"ap_{side}", (0, y, 50), limits=(-40, 40)),
+                   joint(f"ankle_roll_{side}", f"ap_{side}", f"foot_{side}", (0, y, 40), (1, 0, 0), limits=(-30, 30))]
+    s = spec(parts, joints, morphology="biped")
+    ov = {"parts": {"pelvis": {"com_mm": [0, 0, 650]}},
+          "feet": {f"foot_{sd}": {"size_mm": [200, 100], "center_mm": [20, y]} for sd, y in (("left", 100), ("right", -100))}}
+    return s, ov
+
+
+def soles_of(m, ov):
+    return {f: sizing.footprint(m, f, ov) for f in ("foot_left", "foot_right")}
+
+
+def test_double_support_standing_splits_weight():
+    s, ov = legs()
+    m = sizing.build_model(s, CATALOG, ov)
+    loads, diag = sizing.contact_loads(m, {}, ["foot_left", "foot_right"], soles_of(m, ov))
+    W = (10 + 2 * 3.5) * G
+    assert diag["forces_n"]["foot_left"] == pytest.approx(W / 2, abs=0.01)
+    # symmetric, CoM over the ankle line in x and between the feet: GRF straight up under each
+    # ankle (CoP x = CoM x = 0) and all masses on the vertical through the joints -> no torque
+    for k, v in loads.items():
+        assert v["torque_nm"] == pytest.approx(0.0, abs=1e-9), k
+
+
+def test_double_support_knee_hand_computed():
+    """Half squat (knee 60 deg): knee torque equals the moment of the foot-side forces."""
+    s, ov = legs()
+    m = sizing.build_model(s, CATALOG, ov)
+    q = sizing.deg_pose(m, {f"{j}_{sd}": v for sd in ("left", "right")
+                            for j, v in (("hip_pitch", -30), ("knee", 60), ("ankle_pitch", -30))})
+    loads, diag = sizing.contact_loads(m, q, ["foot_left", "foot_right"], soles_of(m, ov))
+    tf = sizing.forward(m, q)
+    com = sizing.centre_of_mass(m, tf)
+    knee = tf["thigh_left"].apply(m.joints["knee_left"].origin)
+    W = (10 + 2 * 3.5) * G
+    # foot side of the left knee: GRF W/2 at x = com_x, minus shank (1 kg) and foot (0.5 kg)
+    below = [x for x in m.masses if x.label in ("shank_left", "foot_left")]
+    expected = (com[0] - knee[0]) * (W / 2) - sum((tf[x.label].apply(x.com)[0] - knee[0]) * x.kg * G for x in below)
+    # torque about +Y from a vertical force F at horizontal offset dx is -dx * F
+    assert loads["knee_left"]["torque_nm"] == pytest.approx(-expected, rel=1e-9)
+    assert diag["cop_inside"] and diag["sole_height_spread_mm"] == pytest.approx(0.0, abs=1e-6)
+
+
+def test_single_support_matches_stance_formula_and_balances():
+    s, ov = legs()
+    m = sizing.build_model(s, CATALOG, ov)
+    sol = soles_of(m, ov)
+    q0 = sizing.deg_pose(m, {"hip_pitch_right": -20, "knee_right": 40, "ankle_pitch_right": -20})
+    q, resid = sizing.auto_balance(m, q0, "foot_left", sol["foot_left"])
+    assert resid < 1e-6
+    tf = sizing.forward(m, q)
+    assert sizing.foot_tilt_deg(tf, "foot_left") == pytest.approx(0.0, abs=1e-6)  # pelvis upright, foot flat
+    a, diag = sizing.contact_loads(m, q, ["foot_left"], sol)
+    b = sizing.joint_loads(m, q, "foot_left")
+    for k in a:
+        assert abs(a[k]["torque_nm"]) == pytest.approx(abs(b[k]["torque_nm"]), abs=1e-9), k
+    assert diag["cop_inside"]
+
+
+def test_pose_set_rejects_unbalanced_and_uneven():
+    s, ov = legs()
+    m = sizing.build_model(s, CATALOG, ov)
+    sol = soles_of(m, ov)
+    res = sizing.run_pose_set(m, [
+        {"name": "lean_off", "contact": ["foot_left"], "balance": "none", "q_deg": {}},  # CoM between the feet
+        {"name": "one_knee", "contact": ["foot_left", "foot_right"], "q_deg": {"knee_left": 30, "hip_pitch_left": -15, "ankle_pitch_left": -15}},
+        {"name": "stand", "contact": ["foot_left", "foot_right"], "q_deg": {}},
+    ], sol)
+    v = {r["name"]: r["valid"] for r in res}
+    assert v == {"lean_off": False, "one_knee": False, "stand": True}
+
+
+def test_report_matches_schema():
+    jsonschema = pytest.importorskip("jsonschema")
+    schema = json.loads((HERE.parent / "sizing-report.schema.json").read_text())
+    s, ov = legs()
+    for j in s["joints"]:
+        j["actuator"] = "big"
+    m = sizing.build_model(s, CATALOG, ov)
+    r = sizing.size(m, CATALOG, opts=sizing.Options(steps=3, overrides=ov),
+                    pose_set=[{"name": "stand", "contact": ["foot_left", "foot_right"], "q_deg": {}}])
+    jsonschema.validate(json.loads(json.dumps(r)), schema)
+    sp = json.loads((ROOT / "spec/examples/arm.robot.json").read_text())
+    cat = sizing.load_catalog(ROOT / "actuators/catalog.json")
+    r = sizing.size(sizing.build_model(sp, cat), cat, opts=sizing.Options(steps=3))
+    jsonschema.validate(json.loads(json.dumps(r)), schema)

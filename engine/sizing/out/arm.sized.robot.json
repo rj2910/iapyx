@@ -1,7 +1,8 @@
 {
-  "spec_version": "0.1",
+  "spec_version": "0.2",
   "id": "arm",
   "name": "Bench sorting arm",
+  "summary": "A 4-joint tabletop arm with a 2-finger gripper that sorts small parts on a bench.",
   "morphology": "arm",
   "description": "4-joint tabletop arm with a 2-finger gripper (cad/arm.py), in its demo pose.",
   "requirements": {
@@ -35,11 +36,12 @@
       }
     },
     {
-      "label": "motor_base",
+      "label": "actuator_base_yaw",
       "name": "Base yaw servo",
       "layer": "actuators",
       "actuator": "servo-20kgcm",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "base_yaw"
     },
     {
       "label": "shoulder_bracket",
@@ -52,11 +54,12 @@
       }
     },
     {
-      "label": "motor_shoulder",
+      "label": "actuator_shoulder_pitch",
       "name": "Shoulder servo",
       "layer": "actuators",
       "actuator": "servo-30kgcm",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "shoulder_pitch"
     },
     {
       "label": "link_upper",
@@ -69,11 +72,12 @@
       }
     },
     {
-      "label": "motor_elbow",
+      "label": "actuator_elbow_pitch",
       "name": "Elbow servo",
       "layer": "actuators",
       "actuator": "servo-20kgcm",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "elbow_pitch"
     },
     {
       "label": "link_forearm",
@@ -86,11 +90,12 @@
       }
     },
     {
-      "label": "motor_wrist",
+      "label": "actuator_wrist_pitch",
       "name": "Wrist servo",
       "layer": "actuators",
       "actuator": "servo-6kgcm",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "wrist_pitch"
     },
     {
       "label": "link_wrist",
@@ -162,7 +167,7 @@
       "name": "base_motor_mount",
       "type": "fixed",
       "parent": "base_plate",
-      "child": "motor_base",
+      "child": "actuator_base_yaw",
       "axis": [
         0,
         0,
@@ -194,7 +199,7 @@
       "name": "shoulder_motor_mount",
       "type": "fixed",
       "parent": "shoulder_bracket",
-      "child": "motor_shoulder",
+      "child": "actuator_shoulder_pitch",
       "axis": [
         0,
         1,
@@ -232,7 +237,7 @@
       "name": "elbow_motor_mount",
       "type": "fixed",
       "parent": "link_upper",
-      "child": "motor_elbow",
+      "child": "actuator_elbow_pitch",
       "axis": [
         0,
         1,
@@ -270,7 +275,7 @@
       "name": "wrist_motor_mount",
       "type": "fixed",
       "parent": "link_forearm",
-      "child": "motor_wrist",
+      "child": "actuator_wrist_pitch",
       "axis": [
         0,
         1,
@@ -335,12 +340,12 @@
         18,
         150.5
       ],
-      "limits_deg": [
+      "actuator": "servo-6kgcm",
+      "required_torque_nm": 0.3,
+      "limits_mm": [
         0,
         15
-      ],
-      "actuator": "servo-6kgcm",
-      "required_torque_nm": 0.3
+      ]
     },
     {
       "name": "finger_right_slide",
@@ -357,7 +362,7 @@
         -18,
         150.5
       ],
-      "limits_deg": [
+      "limits_mm": [
         0,
         15
       ]

@@ -1,7 +1,8 @@
 {
-  "spec_version": "0.1",
+  "spec_version": "0.2",
   "id": "biped",
   "name": "Daedalus biped legs",
+  "summary": "A pelvis and two 6-joint legs, about 0.84 m tall: the lower half of the humanoid.",
   "morphology": "biped",
   "description": "Pelvis and two 6-joint legs (hip yaw, hip roll, hip pitch, knee, ankle pitch, ankle roll) from cad/templates/biped.py, built standing straight (all joints 0). Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins are world positions in that pose. Actuators are proxy cylinders of the catalog size, cases fixed to the parent link. Pitch joints about +Y (knee + flexes, hip - swings forward, ankle - lifts the toe); roll about +X (+ moves the foot to +Y); yaw about +Z.",
   "requirements": {
@@ -94,7 +95,8 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "myactuator-x8-120",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "hip_yaw_left"
     },
     {
       "label": "actuator_hip_roll_left",
@@ -102,7 +104,8 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "myactuator-x8-120",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "hip_roll_left"
     },
     {
       "label": "actuator_hip_pitch_left",
@@ -110,7 +113,8 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "myactuator-x12-320",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "hip_pitch_left"
     },
     {
       "label": "actuator_knee_left",
@@ -118,7 +122,8 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "myactuator-x12-320",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "knee_left"
     },
     {
       "label": "actuator_ankle_pitch_left",
@@ -126,7 +131,8 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "myactuator-x8-120",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "ankle_pitch_left"
     },
     {
       "label": "actuator_ankle_roll_left",
@@ -134,7 +140,8 @@
       "layer": "actuators",
       "side": "left",
       "actuator": "myactuator-x4-36-l",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "ankle_roll_left"
     },
     {
       "label": "hip_yaw_bracket_right",
@@ -208,7 +215,8 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "myactuator-x8-120",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "hip_yaw_right"
     },
     {
       "label": "actuator_hip_roll_right",
@@ -216,7 +224,8 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "myactuator-x8-120",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "hip_roll_right"
     },
     {
       "label": "actuator_hip_pitch_right",
@@ -224,7 +233,8 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "myactuator-x12-320",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "hip_pitch_right"
     },
     {
       "label": "actuator_knee_right",
@@ -232,7 +242,8 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "myactuator-x12-320",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "knee_right"
     },
     {
       "label": "actuator_ankle_pitch_right",
@@ -240,7 +251,8 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "myactuator-x8-120",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "ankle_pitch_right"
     },
     {
       "label": "actuator_ankle_roll_right",
@@ -248,7 +260,8 @@
       "layer": "actuators",
       "side": "right",
       "actuator": "myactuator-x4-36-l",
-      "cad_fidelity": "proxy"
+      "cad_fidelity": "proxy",
+      "drives": "ankle_roll_right"
     }
   ],
   "joints": [
@@ -288,7 +301,7 @@
         40
       ],
       "actuator": "myactuator-x8-120",
-      "required_torque_nm": 39.698
+      "required_torque_nm": 0.0
     },
     {
       "name": "hip_roll_left_mount",
@@ -326,7 +339,7 @@
         45
       ],
       "actuator": "myactuator-x8-120",
-      "required_torque_nm": 43.402
+      "required_torque_nm": 25.114
     },
     {
       "name": "hip_pitch_left_mount",
@@ -364,7 +377,7 @@
         30
       ],
       "actuator": "myactuator-x12-320",
-      "required_torque_nm": 40.16
+      "required_torque_nm": 6.019
     },
     {
       "name": "knee_left_mount",
@@ -402,7 +415,7 @@
         135
       ],
       "actuator": "myactuator-x12-320",
-      "required_torque_nm": 46.061
+      "required_torque_nm": 11.275
     },
     {
       "name": "ankle_pitch_left_mount",
@@ -440,7 +453,7 @@
         40
       ],
       "actuator": "myactuator-x8-120",
-      "required_torque_nm": 31.985
+      "required_torque_nm": 7.393
     },
     {
       "name": "ankle_roll_left_mount",
@@ -478,7 +491,7 @@
         25
       ],
       "actuator": "myactuator-x4-36-l",
-      "required_torque_nm": 12.577
+      "required_torque_nm": 2.05
     },
     {
       "name": "hip_yaw_right_mount",
@@ -516,7 +529,7 @@
         40
       ],
       "actuator": "myactuator-x8-120",
-      "required_torque_nm": 40.393
+      "required_torque_nm": 0.0
     },
     {
       "name": "hip_roll_right_mount",
@@ -554,7 +567,7 @@
         25
       ],
       "actuator": "myactuator-x8-120",
-      "required_torque_nm": 44.665
+      "required_torque_nm": 25.114
     },
     {
       "name": "hip_pitch_right_mount",
@@ -592,7 +605,7 @@
         30
       ],
       "actuator": "myactuator-x12-320",
-      "required_torque_nm": 39.174
+      "required_torque_nm": 6.019
     },
     {
       "name": "knee_right_mount",
@@ -630,7 +643,7 @@
         135
       ],
       "actuator": "myactuator-x12-320",
-      "required_torque_nm": 45.508
+      "required_torque_nm": 11.275
     },
     {
       "name": "ankle_pitch_right_mount",
@@ -668,7 +681,7 @@
         40
       ],
       "actuator": "myactuator-x8-120",
-      "required_torque_nm": 31.894
+      "required_torque_nm": 7.393
     },
     {
       "name": "ankle_roll_right_mount",
@@ -706,11 +719,16 @@
         25
       ],
       "actuator": "myactuator-x4-36-l",
-      "required_torque_nm": 12.577
+      "required_torque_nm": 2.05
     }
   ],
   "assets": {
     "cad_module": "cad/templates/biped.py",
     "glb": "portal/public/models/biped.glb"
+  },
+  "estimates": {
+    "total_mass_kg": 25.6,
+    "actuator_mass_kg": 18.6,
+    "notes": "Workstream B estimate: catalog actuator masses + PA12-CF printed parts at ~50% solid + 10% for fasteners, bearings and wiring"
   }
 }

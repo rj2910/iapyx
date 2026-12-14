@@ -136,6 +136,7 @@ class Model:
     children: dict[str, list[Joint]]  # part label -> joints whose parent it is
     masses: list[Mass]
     warnings: list[str] = field(default_factory=list)
+    mass_info: dict = field(default_factory=dict)
 
     def ancestors_joints(self, label: str) -> list[Joint]:
         """Joints from the root down to `label` (root first)."""
@@ -171,7 +172,9 @@ def load_catalog(path: Path) -> dict[str, dict]:
 
 
 def build_model(spec: dict, catalog: dict[str, dict], overrides: dict | None = None,
-                origins: str = "world") -> Model:
+                origins: str = "world", mass_source: str = "auto") -> Model:
+    """mass_source: "parts" uses part masses only; "auto" (default) scales the non-actuator parts up
+    so the total matches spec.estimates.total_mass_kg when that estimate is larger."""
     overrides = overrides or {}
     parts = {p["label"]: p for p in spec["parts"]}
     joints: dict[str, Joint] = {}
@@ -179,12 +182,23 @@ def build_model(spec: dict, catalog: dict[str, dict], overrides: dict | None = N
     children: dict[str, list[Joint]] = {label: [] for label in parts}
     warnings: list[str] = []
 
+    drives = {p["drives"]: p for p in spec["parts"] if p.get("drives")}
     for j in spec.get("joints", []):
-        lim = j.get("limits_deg")
-        if lim is not None:
-            lim = (math.radians(lim[0]), math.radians(lim[1])) if j["type"] == "revolute" else (lim[0] / 1000, lim[1] / 1000)
+        if j["type"] == "revolute":
+            lim = j.get("limits_deg")
+            lim = (math.radians(lim[0]), math.radians(lim[1])) if lim else None
+        else:  # spec 0.2: limits_mm; 0.1 specs put prismatic travel in limits_deg
+            lim = j.get("limits_mm", j.get("limits_deg"))
+            lim = (lim[0] / 1000, lim[1] / 1000) if lim else None
+        act_id = j.get("actuator")
+        drv = drives.get(j["name"])
+        if drv and drv.get("actuator"):
+            if act_id is None:
+                act_id = drv["actuator"]
+            elif act_id != drv["actuator"]:
+                warnings.append(f"joint {j['name']} names actuator {act_id} but part {drv['label']} (drives it) is {drv['actuator']}: using the joint's")
         jt = Joint(j["name"], j["type"], j["parent"], j["child"], unit(tuple(j["axis"])), mm(j["origin_mm"]),
-                   lim, j.get("actuator"), j)
+                   lim, act_id, j)
         if jt.child in child_joint:
             raise ValueError(f"part {jt.child} is the child of two joints (loops are not supported)")
         joints[jt.name] = jt
@@ -215,6 +229,8 @@ def build_model(spec: dict, catalog: dict[str, dict], overrides: dict | None = N
         o = part_over.get(label, {})
         if "mass_kg" in o:
             kg = o["mass_kg"]
+        elif p.get("mass_kg") is not None:
+            kg = p["mass_kg"]
         elif p.get("actuator"):
             act = catalog.get(p["actuator"])
             if act is None:
@@ -225,7 +241,7 @@ def build_model(spec: dict, catalog: dict[str, dict], overrides: dict | None = N
         else:
             kg = 0.0
             if label != root:
-                warnings.append(f"part {label} has no mass (no printed.grams, actuator or override): counted as 0 kg")
+                warnings.append(f"part {label} has no mass (no mass_kg, printed.grams, actuator or override): counted as 0 kg")
         if "com_mm" in o:
             com = mm(o["com_mm"])
         else:
@@ -240,6 +256,24 @@ def build_model(spec: dict, catalog: dict[str, dict], overrides: dict | None = N
             masses.append(Mass(label, kg, com, "part"))
 
     model = Model(spec, root, joints, child_joint, children, masses, warnings)
+    parts_kg = sum(m.kg for m in masses)
+    est = (spec.get("estimates") or {}).get("total_mass_kg")
+    model.mass_info = {"parts_kg": round(parts_kg, 4), "estimate_kg": est, "used_kg": round(parts_kg, 4),
+                       "non_actuator_scale": 1.0}
+    if est and mass_source == "auto":
+        fixed = {lb for lb, p in parts.items() if p.get("actuator") or "mass_kg" in part_over.get(lb, {})
+                 or p.get("mass_kg") is not None}
+        free = sum(m.kg for m in masses if m.label not in fixed)
+        if est > parts_kg * 1.01 and free > 0:
+            k = (est - (parts_kg - free)) / free
+            for m in masses:
+                if m.label not in fixed:
+                    m.kg *= k
+            model.mass_info.update(used_kg=round(est, 4), non_actuator_scale=round(k, 4))
+            warnings.append(f"part masses add up to {parts_kg:.2f} kg but estimates.total_mass_kg is {est} kg: "
+                            f"printed parts scaled x{k:.3f} to match (use --mass parts to turn off)")
+        elif est < parts_kg * 0.99:
+            warnings.append(f"estimates.total_mass_kg ({est} kg) is below the part masses ({parts_kg:.2f} kg): using part masses")
     payload_kg = overrides.get("payload_kg", spec.get("requirements", {}).get("payload_kg", 0.0)) or 0.0
     if payload_kg > 0:
         for label, com in payload_points(model, spec, overrides):
@@ -467,7 +501,174 @@ def trajectory_frames(model: Model, traj: dict) -> list[tuple[dict[str, float], 
     return out
 
 
+# ---------------------------------------------------------------- contact poses (realistic set)
+#
+# A contact pose keeps the root (pelvis) upright and fixed, with one or both feet flat on the
+# ground. Ground reactions are vertical forces at a centre of pressure (CoP) under each foot in
+# contact. Joints between the root and a foot in contact are loaded from the foot side (ground
+# reaction minus the masses below the joint); every other joint holds what hangs from it.
+
+
+def leg_chain(model: Model, foot: str) -> list[Joint]:
+    return model.ancestors_joints(foot)
+
+
+def lean_joints(model: Model, foot: str) -> dict[str, Joint]:
+    """The stance leg's hip and ankle roll/pitch joints (axes along X and Y), used to lean the body
+    over the foot while keeping the pelvis upright and the foot flat."""
+    chain = [j for j in leg_chain(model, foot) if j.type == "revolute"]
+    rolls = [j for j in chain if abs(j.axis[0]) > 0.9]
+    pitches = [j for j in chain if abs(j.axis[1]) > 0.9]
+    if len(rolls) < 2 or len(pitches) < 2:
+        raise ValueError(f"leg to {foot} needs two roll and two pitch joints to lean (found {len(rolls)} / {len(pitches)})")
+    return {"hip_roll": rolls[0], "ankle_roll": rolls[-1], "hip_pitch": pitches[0], "ankle_pitch": pitches[-1]}
+
+
+def sole_centre_world(model: Model, tf: dict[str, Tf], foot: str, fp: tuple) -> Vec:
+    z = tf[foot].apply((fp[0], fp[1], 0.0))
+    return z
+
+
+def foot_tilt_deg(tf: dict[str, Tf], foot: str) -> float:
+    """Angle between the foot's up axis and world +Z."""
+    up = matvec(tf[foot].R, (0.0, 0.0, 1.0))
+    return math.degrees(math.acos(max(-1.0, min(1.0, up[2]))))
+
+
+def auto_balance(model: Model, q: dict[str, float], foot: str, fp: tuple, iters: int = 30) -> tuple[dict[str, float], float]:
+    """Lean the stance leg (ankle roll/pitch by (a, b), hip roll/pitch by (-a, -b)) until the CoM is
+    over the sole centre. Returns the new pose and the remaining horizontal offset (m)."""
+    lj = lean_joints(model, foot)
+
+    def apply(ab):
+        a, b = ab
+        qq = dict(q)
+        qq[lj["ankle_roll"].name] = qq.get(lj["ankle_roll"].name, 0.0) + a
+        qq[lj["hip_roll"].name] = qq.get(lj["hip_roll"].name, 0.0) - a
+        qq[lj["ankle_pitch"].name] = qq.get(lj["ankle_pitch"].name, 0.0) + b
+        qq[lj["hip_pitch"].name] = qq.get(lj["hip_pitch"].name, 0.0) - b
+        return qq
+
+    def err(ab):
+        qq = apply(ab)
+        tf = forward(model, qq)
+        c = centre_of_mass(model, tf)
+        s = sole_centre_world(model, tf, foot, fp)
+        return (c[0] - s[0], c[1] - s[1])
+
+    ab = [0.0, 0.0]
+    e = err(ab)
+    h = 1e-4
+    for _ in range(iters):
+        if math.hypot(*e) < 1e-6:
+            break
+        ea, eb = err((ab[0] + h, ab[1])), err((ab[0], ab[1] + h))
+        J = ((ea[0] - e[0]) / h, (eb[0] - e[0]) / h), ((ea[1] - e[1]) / h, (eb[1] - e[1]) / h)
+        det = J[0][0] * J[1][1] - J[0][1] * J[1][0]
+        if abs(det) < 1e-12:
+            break
+        da = (J[1][1] * e[0] - J[0][1] * e[1]) / det
+        db = (-J[1][0] * e[0] + J[0][0] * e[1]) / det
+        ab = [ab[0] - da, ab[1] - db]
+        e = err(ab)
+    return apply(ab), math.hypot(*e)
+
+
+def contact_loads(model: Model, q: dict[str, float], feet: list[str], soles: dict[str, tuple]) -> tuple[dict[str, dict], dict]:
+    """Joint loads for a contact pose, plus diagnostics (forces, CoP inside the soles, foot tilt)."""
+    tf = forward(model, q)
+    W = sum(m.kg for m in model.masses) * G
+    com = centre_of_mass(model, tf)
+    centres = {f: sole_centre_world(model, tf, f, soles[f]) for f in feet}
+    if len(feet) == 1:
+        lam = {feet[0]: 1.0}
+        cop = {feet[0]: (com[0], com[1], centres[feet[0]][2])}
+    elif len(feet) == 2:
+        f1, f2 = feet
+        c1, c2 = centres[f1], centres[f2]
+        d = sub(c1, c2)
+        dd = d[0] ** 2 + d[1] ** 2
+        t = 0.5 if dd == 0 else ((com[0] - c2[0]) * d[0] + (com[1] - c2[1]) * d[1]) / dd
+        t = max(0.0, min(1.0, t))
+        lam = {f1: t, f2: 1 - t}
+        avg = add(scale(c1, t), scale(c2, 1 - t))
+        shift = (com[0] - avg[0], com[1] - avg[1], 0.0)
+        cop = {f: add(centres[f], shift) for f in feet}
+    else:
+        raise ValueError("contact poses support one or two feet")
+    diag = {"forces_n": {f: round(lam[f] * W, 2) for f in feet}, "cop_inside": True,
+            "foot_tilt_deg": {f: round(foot_tilt_deg(tf, f), 2) for f in feet},
+            "com_mm": [round(c * 1000, 1) for c in com]}
+    zs = [centres[f][2] for f in feet]
+    diag["sole_height_spread_mm"] = round((max(zs) - min(zs)) * 1000, 2)
+    for f in feet:
+        local = tf[f].inverse().apply(cop[f])
+        fp = soles[f]
+        inside = abs(local[0] - fp[0]) <= fp[2] + 1e-9 and abs(local[1] - fp[1]) <= fp[3] + 1e-9
+        if lam[f] > 1e-9 and not inside:
+            diag["cop_inside"] = False
+    leg_of: dict[str, str] = {}
+    for f in feet:
+        for j in leg_chain(model, f):
+            leg_of[j.name] = f
+    gvec = (0.0, 0.0, -G)
+    out = {}
+    for jt in model.joints.values():
+        if jt.type == "fixed":
+            continue
+        T = tf[jt.parent]
+        axis_w = matvec(T.R, jt.axis)
+        pivot = T.apply(jt.origin)
+        f = leg_of.get(jt.name)
+        side = model.subtree(jt.child)  # parts below the joint (root is the upper body)
+        moment = (0.0, 0.0, 0.0)
+        if f:
+            moment = cross(sub(cop[f], pivot), (0.0, 0.0, lam[f] * W))
+        for m in model.masses:
+            if m.label in side:
+                moment = add(moment, cross(sub(tf[m.label].apply(m.com), pivot), scale(gvec, m.kg)))
+        if jt.type == "revolute":
+            out[jt.name] = {"torque_nm": dot(moment, axis_w), "inertia_kgm2": 0.0}
+        else:
+            out[jt.name] = {"force_n": 0.0}
+    return out, diag
+
+
+def run_pose_set(model: Model, pose_set: list[dict], soles: dict[str, tuple]) -> list[dict]:
+    """Evaluate named contact poses: {"name", "contact": [feet], "q_deg", "balance": "auto"|"none"}.
+    A pose with no contact is evaluated hanging from the root."""
+    results = []
+    for p in pose_set:
+        q = deg_pose(model, p.get("q_deg", {}))
+        feet = p.get("contact", [])
+        info: dict = {"name": p["name"], "contact": feet, "description": p.get("description", "")}
+        if len(feet) == 1 and p.get("balance", "auto") == "auto":
+            q, resid = auto_balance(model, q, feet[0], soles[feet[0]])
+            info["balance_residual_mm"] = round(resid * 1000, 3)
+        info["q_deg"] = {k: round(math.degrees(v), 2) for k, v in q.items() if abs(v) > 1e-9}
+        over = []
+        for name, v in q.items():
+            jt = model.joints[name]
+            if jt.limits and not (jt.limits[0] - 1e-9 <= v <= jt.limits[1] + 1e-9):
+                over.append(name)
+        info["outside_limits"] = over
+        if feet:
+            loads, diag = contact_loads(model, q, feet, soles)
+            info.update(diag)
+            info["tilted_feet"] = [f for f, t in diag["foot_tilt_deg"].items() if t > 1.0]
+        else:
+            loads = joint_loads(model, q, model.root)
+        info["valid"] = bool(not over and info.get("cop_inside", True) and not info.get("tilted_feet")
+                             and info.get("sole_height_spread_mm", 0.0) <= 3.0)
+        info["loads"] = loads
+        results.append(info)
+    return results
+
+
 # ---------------------------------------------------------------- sizing
+
+FORMAT = "daedalus-sizing"
+FORMAT_VERSION = "1.0"
 
 
 def capacity(act: dict, basis: str) -> tuple[float, str]:
@@ -476,16 +677,58 @@ def capacity(act: dict, basis: str) -> tuple[float, str]:
     return act["peak_torque_nm"], "peak"
 
 
-def suggest(catalog: dict[str, dict], required: float, target: float, basis: str,
-            verified_only: bool = False) -> str | None:
+def passing(catalog: dict[str, dict], required: float, target: float, basis: str,
+            verified_only: bool = False) -> list[dict]:
+    """Catalog actuators that pass, lightest first."""
     ok = []
     for a in catalog.values():
         if verified_only and not a.get("verified"):
             continue
         cap, _ = capacity(a, basis)
         if cap >= required * target:
-            ok.append((a["mass_kg"], cap, a["id"]))
-    return min(ok)[2] if ok else None
+            ok.append(a)
+    return sorted(ok, key=lambda a: (a["mass_kg"], capacity(a, basis)[0]))
+
+
+def suggest(catalog: dict[str, dict], required: float, target: float, basis: str,
+            verified_only: bool = False) -> str | None:
+    ok = passing(catalog, required, target, basis, verified_only)
+    return ok[0]["id"] if ok else None
+
+
+def recommend(catalog: dict[str, dict], current: str | None, required: float, target: float, basis: str) -> dict:
+    """Pick an actuator for a joint and say why. Prefers keeping the current one when it passes,
+    then the lightest verified one that passes, then the lightest unverified one."""
+    need = required * target
+    if required < 1e-9:
+        return {"id": current, "reason": "no static load: keep the current choice and size it from a motion (trajectory or MuJoCo)"}
+    cur = catalog.get(current) if current else None
+    ver = passing(catalog, required, target, basis, verified_only=True)
+    anyp = passing(catalog, required, target, basis)
+    if cur:
+        cap, used = capacity(cur, basis)
+        if cap >= need:
+            lighter = [a for a in ver if a["mass_kg"] < cur["mass_kg"] and a["id"] != cur["id"]]
+            why = f"keep: {cap} N·m {used} gives {cap / required:.2f}x (needs {need:.2f} N·m at {target}x)"
+            if not cur.get("verified"):
+                alt = ver[0] if ver else None
+                why += "; not verified against an official datasheet" + (f", verified alternative {alt['id']}" if alt else "")
+            elif lighter:
+                why += f"; lighter {lighter[0]['id']} ({lighter[0]['mass_kg']} kg) would also pass"
+            return {"id": cur["id"], "reason": why}
+    pick = ver[0] if ver else (anyp[0] if anyp else None)
+    if pick is None:
+        return {"id": None, "reason": f"nothing in the catalog gives {need:.2f} N·m {basis}"}
+    cap, used = capacity(pick, basis)
+    why = f"needs {need:.2f} N·m {basis} at {target}x; {pick['id']} gives {cap} N·m ({cap / required:.2f}x), {pick['mass_kg']} kg"
+    if cur:
+        ccap, cused = capacity(cur, basis)
+        why = f"{cur['id']} gives only {ccap} N·m {cused} ({ccap / required:.2f}x); " + why
+        dm = pick["mass_kg"] - cur["mass_kg"]
+        why += f" ({'+' if dm >= 0 else ''}{dm:.2f} kg)"
+    if not pick.get("verified"):
+        why += "; only unverified catalog entries pass"
+    return {"id": pick["id"], "reason": why}
 
 
 @dataclass
@@ -498,6 +741,7 @@ class Options:
     verified_only: bool = False
     balance: bool = True  # for a stance part other than the root, keep only poses with the CoM over its sole
     overrides: dict | None = None  # for footprints
+    required_from: str = "auto"  # "auto": realistic set when given, else envelope; or "envelope" / "realistic"
 
 
 def default_stances(model: Model) -> list[str]:
@@ -510,12 +754,14 @@ def default_stances(model: Model) -> list[str]:
 
 def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None,
          trajectory: dict | None = None, opts: Options | None = None,
-         mujoco_torques: dict[str, float] | None = None) -> dict:
-    """Run the sizing. Returns a report dict (see README for fields)."""
+         mujoco_torques: dict[str, float] | None = None, pose_set: list[dict] | None = None,
+         inputs: dict | None = None) -> dict:
+    """Run the sizing. Returns a report in the daedalus-sizing 1.0 format (sizing-report.schema.json)."""
     opts = opts or Options()
     target = model.spec.get("requirements", {}).get("torque_margin_target", 1.5)
     stances = opts.stances or default_stances(model)
 
+    # --- envelope: zero pose, given poses, limit sweep, trajectory, for every stance
     evaluated: list[tuple[str, dict[str, float], dict[str, float]]] = [("zero", {}, {})]
     for i, p in enumerate(poses or []):
         evaluated.append((p.get("name", f"pose{i}"), deg_pose(model, p.get("q_deg", {})), {}))
@@ -560,26 +806,61 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
         for k, v in static_bound(model, base).items():
             bounds[k] = max(bounds.get(k, 0.0), v)
 
+    # --- realistic set: named contact poses
+    real_worst: dict[str, dict] = {}
+    pose_reports: list[dict] = []
+    if pose_set:
+        feet = sorted({f for p in pose_set for f in p.get("contact", [])})
+        soles = {f: footprint(model, f, opts.overrides) for f in feet}
+        for r in run_pose_set(model, pose_set, soles):
+            loads = r.pop("loads")
+            pose_reports.append(r)
+            if not r["valid"]:
+                model.warnings.append(f"pose {r['name']} is not valid (limits {r['outside_limits']}, CoP inside "
+                                      f"{r.get('cop_inside', True)}, tilted feet {r.get('tilted_feet', [])}): not counted")
+                continue
+            for jn, ld in loads.items():
+                if "torque_nm" not in ld:
+                    continue
+                v = abs(ld["torque_nm"])
+                if jn not in real_worst or v > real_worst[jn]["torque_nm"]:
+                    real_worst[jn] = {"torque_nm": round(v, 4), "pose": r["name"]}
+            r["torques_nm"] = {jn: round(ld["torque_nm"], 4) for jn, ld in loads.items() if "torque_nm" in ld}
+
+    source = opts.required_from
+    if source == "auto":
+        source = "realistic" if real_worst else "envelope"
+    if source == "realistic" and not real_worst:
+        raise ValueError("required_from=realistic needs a pose set")
+
     rows = []
     for jt in model.joints.values():
         if jt.type == "fixed":
             continue
         w = worst.get(jt.name, {"value": 0.0, "pose": "zero", "stance": stances[0], "q_deg": {}})
         row = {"joint": jt.name, "type": jt.type, "actuator": jt.actuator,
-               "demo_value_in_spec": jt.raw.get("required_torque_nm"),
-               "worst_pose": w["pose"], "worst_q_deg": w["q_deg"], "stance": w["stance"]}
+               "spec_required_torque_nm": jt.raw.get("required_torque_nm"),
+               "required_torque_nm": None, "required_source": None,
+               "envelope": None, "realistic": None, "zero_pose_nm": None, "bound_nm": None,
+               "capacity": None, "margin": None, "peak_margin": None,
+               "status": None, "recommended": None, "note": None}
         if jt.type == "prismatic":
-            row.update({"axial_force_n": round(w["value"], 3), "status": "not_sized",
-                        "note": "prismatic: gravity load along the axis only; grip force and transmission are not modelled"})
+            row.update({"envelope": {"axial_force_n": round(w["value"], 4), "pose": w["pose"],
+                                     "stance": w["stance"], "q_deg": w["q_deg"]},
+                        "status": "not_sized",
+                        "note": "prismatic: gravity load along the axis only; grip force and transmission are not in the spec"})
             rows.append(row)
             continue
-        req = w["value"]
+        env = round(w["value"], 4)
+        row["envelope"] = {"torque_nm": env, "pose": w["pose"], "stance": w["stance"], "q_deg": w["q_deg"]}
+        row["realistic"] = real_worst.get(jt.name) if pose_set else None
+        if pose_set and row["realistic"] is None:
+            row["realistic"] = {"torque_nm": 0.0, "pose": None}
+        req = row["realistic"]["torque_nm"] if source == "realistic" else env
+        row["required_source"] = source
         if mujoco_torques and jt.name in mujoco_torques:
-            row["static_required_nm"] = round(req, 4)
             req = mujoco_torques[jt.name]
-            row["method"] = "mujoco_inverse"
-        else:
-            row["method"] = "static_point_mass" + ("+inertia" if trajectory else "")
+            row["required_source"] = "mujoco"
         row.update({"required_torque_nm": round(req, 4), "zero_pose_nm": round(zero.get(jt.name, 0.0), 4),
                     "bound_nm": round(bounds.get(jt.name, 0.0), 4)})
         if jt.actuator:
@@ -587,38 +868,59 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
             if act is None:
                 raise ValueError(f"joint {jt.name}: unknown actuator {jt.actuator}")
             cap, used = capacity(act, opts.basis)
-            margin = math.inf if req == 0 else cap / req
-            row.update({"capacity_nm": cap, "capacity_basis": used,
-                        "margin": None if margin == math.inf else round(margin, 3),
-                        "status": "pass" if margin >= target else "fail"})
-            if act.get("rated_torque_nm") is not None:
-                row["peak_margin"] = None if req == 0 else round(act["peak_torque_nm"] / req, 3)
+            row["capacity"] = {"rated_nm": act.get("rated_torque_nm"), "peak_nm": act["peak_torque_nm"],
+                               "basis": used, "value_nm": cap, "verified": bool(act.get("verified"))}
+            if req > 1e-9:
+                row["margin"] = round(cap / req, 3)
+                row["peak_margin"] = round(act["peak_torque_nm"] / req, 3)
+            row["status"] = "pass" if req <= 1e-9 or cap / req >= target else "fail"
         else:
             row["status"] = "no_actuator"
         if req < 1e-9:
             row["note"] = "no gravity load in any pose (axis parallel to gravity?): size it from a trajectory or MuJoCo"
-        row["suggestion"] = suggest(catalog, req, target, opts.basis, opts.verified_only)
+        rec = recommend(catalog, jt.actuator, req, target, opts.basis)
+        if rec["id"] and env > 1e-9:
+            rc, _ = capacity(catalog[rec["id"]], opts.basis)
+            rec["covers_envelope"] = rc >= env
+            ev = passing(catalog, env, 1.0, opts.basis, verified_only=True)
+            rec["envelope_option"] = ev[0]["id"] if ev else None
+        else:
+            rec["covers_envelope"] = None
+            rec["envelope_option"] = None
+        row["recommended"] = rec
         rows.append(row)
 
     return {
+        "format": FORMAT,
+        "format_version": FORMAT_VERSION,
         "robot": model.spec["id"],
-        "torque_margin_target": target,
-        "basis": opts.basis,
-        "stances": stances,
-        "poses_evaluated": len(evaluated) * len(stances),
-        "balanced_poses": balanced if opts.balance and any(b != model.root for b in stances) else None,
-        "total_mass_kg": round(sum(m.kg for m in model.masses if m.what == "part"), 4),
+        "spec_version": model.spec.get("spec_version"),
+        "inputs": inputs or {},
+        "settings": {"basis": opts.basis, "torque_margin_target": target, "sweep": opts.sweep,
+                     "sweep_steps": opts.steps, "max_poses": opts.max_poses, "balance": opts.balance,
+                     "required_from": source},
+        "mass": model.mass_info,
         "payload": [{"part": m.label, "kg": m.kg, "at_mm": [round(c * 1000, 1) for c in m.com]}
                     for m in model.masses if m.what == "payload"],
-        "warnings": model.warnings,
+        "envelope": {"stances": stances, "poses_evaluated": len(evaluated) * len(stances),
+                     "balanced_poses": balanced if opts.balance and any(b != model.root for b in stances) else None},
+        "poses": pose_reports,
         "joints": rows,
+        "summary": {
+            "joints_sized": sum(1 for r in rows if r["required_torque_nm"] is not None),
+            "pass": sum(1 for r in rows if r["status"] == "pass"),
+            "fail": sum(1 for r in rows if r["status"] == "fail"),
+            "not_sized": sum(1 for r in rows if r["status"] == "not_sized"),
+            "failing_joints": [r["joint"] for r in rows if r["status"] == "fail"],
+        },
+        "warnings": list(dict.fromkeys(model.warnings)),
     }
 
 
 def sized_spec(spec: dict, report: dict) -> dict:
     """A copy of the spec with required_torque_nm filled in for revolute joints."""
     out = json.loads(json.dumps(spec))
-    req = {r["joint"]: r["required_torque_nm"] for r in report["joints"] if "required_torque_nm" in r}
+    req = {r["joint"]: r["required_torque_nm"] for r in report["joints"] if r["required_torque_nm"] is not None}
     for j in out.get("joints", []):
         if j["name"] in req:
             j["required_torque_nm"] = round(req[j["name"]], 3)
@@ -626,21 +928,30 @@ def sized_spec(spec: dict, report: dict) -> dict:
 
 
 def markdown(report: dict) -> str:
-    lines = [f"Sizing `{report['robot']}`: basis {report['basis']} torque, margin target "
-             f"{report['torque_margin_target']}, {report['poses_evaluated']} poses, "
-             f"{report['total_mass_kg']} kg of parts, stance {', '.join(report['stances'])}"
-             + (f", balanced poses {report['balanced_poses']}" if report.get("balanced_poses") else ""),
+    s = report["settings"]
+    env = report["envelope"]
+    lines = [f"Sizing `{report['robot']}`: {s['basis']} torque, margin target {s['torque_margin_target']}, "
+             f"required from {s['required_from']}, {report['mass']['used_kg']} kg, "
+             f"{env['poses_evaluated']} envelope poses (stance {', '.join(env['stances'])})"
+             + (f", balanced {env['balanced_poses']}" if env.get("balanced_poses") else ""),
              "",
-             "| joint | spec demo | required N·m | zero pose | bound | actuator | capacity | margin | status | lightest passing |",
+             "| joint | spec | envelope | realistic (pose) | required | actuator | capacity | margin | status | recommended |",
              "|---|---|---|---|---|---|---|---|---|---|"]
     for r in report["joints"]:
         if r["type"] == "prismatic":
-            lines.append(f"| {r['joint']} | {r['demo_value_in_spec']} | {r['axial_force_n']} N axial | | | {r['actuator'] or ''} | | | not sized | |")
+            lines.append(f"| {r['joint']} | {r['spec_required_torque_nm']} | {r['envelope']['axial_force_n']} N axial | | | "
+                         f"{r['actuator'] or ''} | | | not sized | |")
             continue
-        lines.append(
-            f"| {r['joint']} | {r['demo_value_in_spec']} | {r['required_torque_nm']:.3f} | {r['zero_pose_nm']:.3f} | "
-            f"{r['bound_nm']:.3f} | {r['actuator'] or ''} | {r.get('capacity_nm', '')} {r.get('capacity_basis', '')} | "
-            f"{'inf' if r.get('margin', '') is None else r.get('margin', '')} | {r['status']} | {r['suggestion'] or 'none'} |")
+        real = r["realistic"]
+        rs = f"{real['torque_nm']:.2f} ({real['pose']})" if real else ""
+        cap = f"{r['capacity']['value_nm']} {r['capacity']['basis']}" if r["capacity"] else ""
+        m = "inf" if r["margin"] is None and r["capacity"] else (r["margin"] or "")
+        rec = r["recommended"]["id"] if r["recommended"] else ""
+        lines.append(f"| {r['joint']} | {r['spec_required_torque_nm']} | {r['envelope']['torque_nm']:.2f} | {rs} | "
+                     f"{r['required_torque_nm']:.2f} | {r['actuator'] or ''} | {cap} | {m} | {r['status']} | {rec} |")
+    for p in report["poses"]:
+        if not p["valid"]:
+            lines.append(f"\npose {p['name']}: not valid (limits {p['outside_limits']}, CoP inside {p.get('cop_inside')})")
     for w in report["warnings"]:
         lines.append(f"\nwarning: {w}")
     return "\n".join(lines)
