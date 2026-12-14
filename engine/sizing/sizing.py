@@ -574,15 +574,27 @@ def auto_balance(model: Model, q: dict[str, float], foot: str, fp: tuple, iters:
     return apply(ab), math.hypot(*e)
 
 
-def contact_loads(model: Model, q: dict[str, float], feet: list[str], soles: dict[str, tuple]) -> tuple[dict[str, dict], dict]:
-    """Joint loads for a contact pose, plus diagnostics (forces, CoP inside the soles, foot tilt)."""
+def contact_loads(model: Model, q: dict[str, float], feet: list[str], soles: dict[str, tuple],
+                  cop_offset: tuple[float, float] | None = None) -> tuple[dict[str, dict], dict]:
+    """Joint loads for a contact pose, plus diagnostics (forces, CoP inside the soles, foot tilt).
+
+    cop_offset (single support only): put the CoP at the sole centre + (dx, dy) m instead of under
+    the CoM. The ground force then gets the horizontal part of a linear inverted pendulum,
+    F_h = W (c - p) / z_c, which is what a balancing robot feels when it shifts its CoP."""
     tf = forward(model, q)
     W = sum(m.kg for m in model.masses) * G
     com = centre_of_mass(model, tf)
     centres = {f: sole_centre_world(model, tf, f, soles[f]) for f in feet}
+    grf_h = (0.0, 0.0)
     if len(feet) == 1:
         lam = {feet[0]: 1.0}
         cop = {feet[0]: (com[0], com[1], centres[feet[0]][2])}
+        if cop_offset:
+            c0 = centres[feet[0]]
+            p = (c0[0] + cop_offset[0], c0[1] + cop_offset[1], c0[2])
+            zc = com[2] - c0[2]
+            grf_h = (W * (com[0] - p[0]) / zc, W * (com[1] - p[1]) / zc)
+            cop = {feet[0]: p}
     elif len(feet) == 2:
         f1, f2 = feet
         c1, c2 = centres[f1], centres[f2]
@@ -623,7 +635,7 @@ def contact_loads(model: Model, q: dict[str, float], feet: list[str], soles: dic
         side = model.subtree(jt.child)  # parts below the joint (root is the upper body)
         moment = (0.0, 0.0, 0.0)
         if f:
-            moment = cross(sub(cop[f], pivot), (0.0, 0.0, lam[f] * W))
+            moment = cross(sub(cop[f], pivot), (grf_h[0], grf_h[1], lam[f] * W))
         for m in model.masses:
             if m.label in side:
                 moment = add(moment, cross(sub(tf[m.label].apply(m.com), pivot), scale(gvec, m.kg)))
@@ -634,9 +646,11 @@ def contact_loads(model: Model, q: dict[str, float], feet: list[str], soles: dic
     return out, diag
 
 
-def run_pose_set(model: Model, pose_set: list[dict], soles: dict[str, tuple]) -> list[dict]:
+def run_pose_set(model: Model, pose_set: list[dict], soles: dict[str, tuple], cop_excursion: float = 0.0) -> list[dict]:
     """Evaluate named contact poses: {"name", "contact": [feet], "q_deg", "balance": "auto"|"none"}.
-    A pose with no contact is evaluated hanging from the root."""
+    A pose with no contact is evaluated hanging from the root. With cop_excursion > 0, every
+    single-support pose is also evaluated with its CoP moved to that fraction of the sole's
+    half-length (toe, heel) and half-width (outer, inner edge): poses named "<name>@cop_toe" etc."""
     results = []
     for p in pose_set:
         q = deg_pose(model, p.get("q_deg", {}))
@@ -662,6 +676,21 @@ def run_pose_set(model: Model, pose_set: list[dict], soles: dict[str, tuple]) ->
                              and info.get("sole_height_spread_mm", 0.0) <= 3.0)
         info["loads"] = loads
         results.append(info)
+        if feet and len(feet) == 1 and cop_excursion > 0 and info["valid"]:
+            f = feet[0]
+            fp = soles[f]
+            tf = forward(model, q)
+            fx = matvec(tf[f].R, (1.0, 0.0, 0.0))
+            fy = matvec(tf[f].R, (0.0, 1.0, 0.0))
+            for tag, (ax, ay) in (("toe", (1, 0)), ("heel", (-1, 0)), ("left_edge", (0, 1)), ("right_edge", (0, -1))):
+                dx = ax * cop_excursion * fp[2]
+                dy = ay * cop_excursion * fp[3]
+                off = (fx[0] * dx + fy[0] * dy, fx[1] * dx + fy[1] * dy)
+                l2, d2 = contact_loads(model, q, feet, soles, off)
+                results.append({**{k: v for k, v in info.items() if k not in ("loads", "name", "description")},
+                                "name": f"{p['name']}@cop_{tag}",
+                                "description": f"{p['name']} with the CoP at {cop_excursion:.0%} towards the {tag.replace('_', ' ')}",
+                                **d2, "loads": l2})
     return results
 
 
@@ -742,6 +771,7 @@ class Options:
     balance: bool = True  # for a stance part other than the root, keep only poses with the CoM over its sole
     overrides: dict | None = None  # for footprints
     required_from: str = "auto"  # "auto": realistic set when given, else envelope; or "envelope" / "realistic"
+    cop_excursion: float = 0.0  # single-support CoP shift as a fraction of the half-sole (pose sets)
 
 
 def default_stances(model: Model) -> list[str]:
@@ -812,7 +842,7 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
     if pose_set:
         feet = sorted({f for p in pose_set for f in p.get("contact", [])})
         soles = {f: footprint(model, f, opts.overrides) for f in feet}
-        for r in run_pose_set(model, pose_set, soles):
+        for r in run_pose_set(model, pose_set, soles, opts.cop_excursion):
             loads = r.pop("loads")
             pose_reports.append(r)
             if not r["valid"]:
@@ -898,7 +928,7 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
         "inputs": inputs or {},
         "settings": {"basis": opts.basis, "torque_margin_target": target, "sweep": opts.sweep,
                      "sweep_steps": opts.steps, "max_poses": opts.max_poses, "balance": opts.balance,
-                     "required_from": source},
+                     "required_from": source, "cop_excursion": opts.cop_excursion},
         "mass": model.mass_info,
         "payload": [{"part": m.label, "kg": m.kg, "at_mm": [round(c * 1000, 1) for c in m.com]}
                     for m in model.masses if m.what == "payload"],

@@ -33,6 +33,7 @@
         "sweep_steps": { "type": "integer" },
         "max_poses": { "type": "integer" },
         "balance": { "type": "boolean" },
+        "cop_excursion": { "type": "number", "description": "Single-support CoP shift used in the pose set, fraction of the half-sole" },
         "required_from": { "enum": ["envelope", "realistic"], "description": "Which result fills required_torque_nm (MuJoCo, when used, is marked per joint)" }
       }
     },

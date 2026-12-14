@@ -1,0 +1,58 @@
+# Sizing report (Wave 2, spec 0.2)
+
+All loads are **static**: gravity, payload and balance, with no acceleration or impact. Margins are against the actuator's **rated (continuous)** torque, with a target of 1.5×. Results are in `engine/sizing/out/<id>.sizing.json` ([format](README.md#report-format)). Regenerate them with the commands at the end.
+
+## Biped (spec `biped`, 25.6 kg)
+
+**Mass.** The parts in the spec add up to 23.3 kg. The engine scales the printed parts ×1.49 to reach the spec's `estimates.total_mass_kg` of 25.6 kg.
+
+**Integration's numbers.** Integration measured the knee at 1.23×, ankle pitch at 0.39× and ankle roll at 0.09×. Those came from the Wave 1 engine before the balance fix, which counted poses with the whole body cantilevered outside the standing foot (for example ankle roll at 118 N·m). The foot-planted sweep now keeps the foot flat and counts a pose only if the centre of mass is over the sole. Even so, its worst cases are poses a walking robot never holds: single-leg stance with the knee at 135° and the ankle at −40°, or the body hinged −110° at the hip.
+
+**Realistic set.** [`poses/biped.realistic.json`](poses/biped.realistic.json) has 13 poses:
+- standing
+- squats with the knee at 60° and 90°
+- single-leg stance on each side, with the stance knee straight and at 30°
+- walking keyframes: heel strike (double support), mid-stance and terminal stance, for each side
+
+The pelvis stays upright and the feet stay flat. In double support the weight is split between the feet by moment balance. Single-support poses are balanced automatically: the stance ankle and hip roll and pitch lean the body by about 11° so the centre of mass is over the sole.
+
+Each single-support pose is also checked with the centre of pressure (CoP) moved to 80% of the half-sole towards the toe, heel and both edges. The ground force then includes the horizontal force of an inverted pendulum. This is the ankle and hip effort a robot needs to balance itself. All 45 poses are valid: within joint limits, CoP inside the soles, feet flat and level.
+
+| Joint | Envelope N·m (pose) | Realistic N·m (pose) | Current: rated N·m, margin | Recommended | Why |
+|---|---|---|---|---|---|
+| hip_yaw | 43.6–44.3 (sweep) | 6.5 (single leg, CoP at toe) | X8-120: 43, 6.6× | **X6-60** | 20 N·m rated is 3.1× the realistic load and saves 0.58 kg per leg. The yaw axis carries almost no gravity load; turning torque needs a trajectory. |
+| hip_roll | 48.5–49.9 | 31.3 (single leg, knee 30°, CoP at outer edge) | X8-120: 43, **1.38× fail** | **X10-200** | 60 N·m gives 1.92× and also covers the envelope (1.2×), for +0.24 kg. |
+| hip_pitch | 42.5–43.1 | 11.5 (terminal stance, CoP at heel) | X12-320: 85, 7.4× (unverified) | **X10-200** | Verified, 5.2× realistic, 1.4× envelope, saves 0.73 kg. Keeps headroom for the humanoid torso (workstream H), which adds hip-pitch load. |
+| knee | 49.9–50.0 | 11.3 (squat, knee 90°) | X12-320: 85, 7.5× (unverified) | **X10-200** | Verified, 5.3× realistic, 1.2× envelope, saves 0.73 kg. The X6-60 (1.8×) is too close for walking dynamics and the added torso. |
+| ankle_pitch | 35.1 | 22.5 (single leg, CoP at toe) | X8-120: 43, 1.91× | **keep X8-120** | Passes. The X6-60 would give only 0.89×. |
+| ankle_roll | 13.8 | 9.9 (single leg, CoP at outer edge) | X4-36-L: 10.5, **1.06× fail** | **X6-60** | 20 N·m gives 2.0× and covers the envelope, for +0.46 kg per foot. The X4-36-L only works if the controller keeps the CoP within about 55% of the half-width. |
+
+Net effect of the recommendations: every leg actuator is verified (no X12-320), the robot is about **2.7 kg lighter** (−1.34 kg per leg), and every joint has at least 1.9× on rated torque in the realistic set. The engine's own `recommended` field in the JSON uses a simpler rule (keep the current actuator if it passes, otherwise the lightest verified one that passes). This table adds judgement for walking dynamics and the coming torso. The loads were computed with the current actuators. The recommended set is lighter overall, so most loads drop when re-sized; check again once B2 updates the spec.
+
+## Two arms (spec `bimanual`, 1.24 kg, 0.2 kg per hand) and the single arm (spec `arm`, 0.53 kg, 0.25 kg payload)
+
+These arms have fixed bases, so the sweep over joint limits is the realistic case. The worst case is the arm stretched out horizontally with its payload.
+
+| Joint | Two arms N·m | Arm N·m | Current: rated N·m, margin (two arms / arm) | Recommended | Why |
+|---|---|---|---|---|---|
+| shoulder_pitch | 1.11 | 1.22 | STS3215 12 V: 0.98, **0.88× / 0.81× fail** | **Feetech STS3250** | Rated 1.57 N·m gives 1.41× / 1.29× (4.4× / 4.0× on stall), with the same body and bus as the STS3215. It is just under the 1.5× target; reaching it needs about 6% (two arms) or 14% (arm) less reach × payload, or a 1.2:1 belt (1.70× / 1.55×). The engine's automatic pick (X4-36-L) works but means a different bus and 24 V. |
+| elbow_pitch | 0.56 | 0.57 | STS3215 7.4 V: 0.64, **1.14× / 1.12× fail** | **STS3215 12 V** (`servo-30kgcm`) | 0.98 N·m gives 1.74× / 1.71× at the same weight, and puts the whole arm on one 12 V bus. |
+| wrist_pitch | 0.20 | 0.14 | XL330-M288: 0.52 stall, 2.6× / 3.8× | keep | ROBOTIS publishes stall torque only. It is a 5 V servo: it needs its own supply next to the 12 V Feetech bus. |
+| shoulder_yaw, base_yaw, wrist_roll | ≈0 | ≈0 | | keep | Vertical or roll axes carry no gravity load. Size them from a motion (trajectory or MuJoCo). |
+| finger slides | not sized | not sized | | | Grip force is not in the spec. |
+
+## Not covered yet
+
+- **Dynamics:** joint accelerations, foot impacts and the motor's torque-speed curve. Run `--trajectory` with workstream E2's gait, or `--mjcf` once workstream S exports MJCFs. The 1.5× static target is a placeholder until then.
+- **Humanoid:** a torso and arms on the pelvis will raise hip and knee loads. Re-run with `spec/examples/humanoid.robot.json` and a humanoid pose set when workstream H delivers.
+- **Unverified entries:** the X12-320 and RH-32 are still not on myactuator.com.
+
+## Commands
+
+```bash
+uv run engine/sizing/size.py spec/examples/arm.robot.json
+uv run engine/sizing/size.py spec/examples/bimanual.robot.json
+uv run engine/sizing/size.py spec/examples/biped.robot.json --overrides engine/sizing/examples/biped.overrides.json \
+    --pose-set engine/sizing/poses/biped.realistic.json --max-poses 100000
+uv run --with pytest --with mujoco --with jsonschema pytest engine/sizing/tests   # 22 tests
+```

@@ -19,7 +19,8 @@
     "sweep_steps": 7,
     "max_poses": 100000,
     "balance": true,
-    "required_from": "realistic"
+    "required_from": "realistic",
+    "cop_excursion": 0.8
   },
   "mass": {
     "parts_kg": 23.311,
@@ -225,6 +226,194 @@
       }
     },
     {
+      "contact": [
+        "foot_left"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_right": -20.0,
+        "knee_right": 40.0,
+        "ankle_pitch_right": -20.0,
+        "ankle_roll_left": 11.12,
+        "hip_roll_left": -11.12,
+        "ankle_pitch_left": -3.49,
+        "hip_pitch_left": 3.49
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_left": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_left": 0.0
+      },
+      "com_mm": [
+        4.5,
+        -21.5,
+        440.1
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "single_leg_left@cop_toe",
+      "description": "single_leg_left with the CoP at 80% towards the toe",
+      "torques_nm": {
+        "hip_yaw_left": -6.2814,
+        "hip_roll_left": -25.1136,
+        "hip_pitch_left": 4.453,
+        "knee_left": -8.8359,
+        "ankle_pitch_left": -22.5007,
+        "ankle_roll_left": -0.0,
+        "hip_yaw_right": 0.0,
+        "hip_roll_right": 0.0,
+        "hip_pitch_right": 2.1541,
+        "knee_right": -1.8306,
+        "ankle_pitch_right": 0.0,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_left"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_right": -20.0,
+        "knee_right": 40.0,
+        "ankle_pitch_right": -20.0,
+        "ankle_roll_left": 11.12,
+        "hip_roll_left": -11.12,
+        "ankle_pitch_left": -3.49,
+        "hip_pitch_left": 3.49
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_left": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_left": 0.0
+      },
+      "com_mm": [
+        4.5,
+        -21.5,
+        440.1
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "single_leg_left@cop_heel",
+      "description": "single_leg_left with the CoP at 80% towards the heel",
+      "torques_nm": {
+        "hip_yaw_left": 6.2814,
+        "hip_roll_left": -25.1136,
+        "hip_pitch_left": -8.6803,
+        "knee_left": -0.2944,
+        "ankle_pitch_left": 7.7156,
+        "ankle_roll_left": -0.0,
+        "hip_yaw_right": 0.0,
+        "hip_roll_right": 0.0,
+        "hip_pitch_right": 2.1541,
+        "knee_right": -1.8306,
+        "ankle_pitch_right": 0.0,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_left"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_right": -20.0,
+        "knee_right": 40.0,
+        "ankle_pitch_right": -20.0,
+        "ankle_roll_left": 11.12,
+        "hip_roll_left": -11.12,
+        "ankle_pitch_left": -3.49,
+        "hip_pitch_left": 3.49
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_left": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_left": 0.0
+      },
+      "com_mm": [
+        4.5,
+        -21.5,
+        440.1
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "single_leg_left@cop_left_edge",
+      "description": "single_leg_left with the CoP at 80% towards the left edge",
+      "torques_nm": {
+        "hip_yaw_left": -0.1153,
+        "hip_roll_left": -31.1355,
+        "hip_pitch_left": -2.0914,
+        "knee_left": -4.4793,
+        "ankle_pitch_left": -7.2429,
+        "ankle_roll_left": 9.9513,
+        "hip_yaw_right": 0.0,
+        "hip_roll_right": 0.0,
+        "hip_pitch_right": 2.1541,
+        "knee_right": -1.8306,
+        "ankle_pitch_right": 0.0,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_left"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_right": -20.0,
+        "knee_right": 40.0,
+        "ankle_pitch_right": -20.0,
+        "ankle_roll_left": 11.12,
+        "hip_roll_left": -11.12,
+        "ankle_pitch_left": -3.49,
+        "hip_pitch_left": 3.49
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_left": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_left": 0.0
+      },
+      "com_mm": [
+        4.5,
+        -21.5,
+        440.1
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "single_leg_left@cop_right_edge",
+      "description": "single_leg_left with the CoP at 80% towards the right edge",
+      "torques_nm": {
+        "hip_yaw_left": 0.1153,
+        "hip_roll_left": -19.0917,
+        "hip_pitch_left": -2.1359,
+        "knee_left": -4.6511,
+        "ankle_pitch_left": -7.5422,
+        "ankle_roll_left": -9.9513,
+        "hip_yaw_right": 0.0,
+        "hip_roll_right": 0.0,
+        "hip_pitch_right": 2.1541,
+        "knee_right": -1.8306,
+        "ankle_pitch_right": 0.0,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
       "name": "single_leg_right",
       "contact": [
         "foot_right"
@@ -272,6 +461,194 @@
       }
     },
     {
+      "contact": [
+        "foot_right"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_left": -20.0,
+        "knee_left": 40.0,
+        "ankle_pitch_left": -20.0,
+        "ankle_roll_right": -11.12,
+        "hip_roll_right": 11.12,
+        "ankle_pitch_right": -3.49,
+        "hip_pitch_right": 3.49
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_right": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_right": 0.0
+      },
+      "com_mm": [
+        4.5,
+        21.5,
+        440.1
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "single_leg_right@cop_toe",
+      "description": "single_leg_right with the CoP at 80% towards the toe",
+      "torques_nm": {
+        "hip_yaw_left": 0.0,
+        "hip_roll_left": 0.0,
+        "hip_pitch_left": 2.1541,
+        "knee_left": -1.8306,
+        "ankle_pitch_left": 0.0,
+        "ankle_roll_left": 0.0,
+        "hip_yaw_right": 6.2814,
+        "hip_roll_right": 25.1136,
+        "hip_pitch_right": 4.453,
+        "knee_right": -8.8359,
+        "ankle_pitch_right": -22.5007,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_right"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_left": -20.0,
+        "knee_left": 40.0,
+        "ankle_pitch_left": -20.0,
+        "ankle_roll_right": -11.12,
+        "hip_roll_right": 11.12,
+        "ankle_pitch_right": -3.49,
+        "hip_pitch_right": 3.49
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_right": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_right": 0.0
+      },
+      "com_mm": [
+        4.5,
+        21.5,
+        440.1
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "single_leg_right@cop_heel",
+      "description": "single_leg_right with the CoP at 80% towards the heel",
+      "torques_nm": {
+        "hip_yaw_left": 0.0,
+        "hip_roll_left": 0.0,
+        "hip_pitch_left": 2.1541,
+        "knee_left": -1.8306,
+        "ankle_pitch_left": 0.0,
+        "ankle_roll_left": 0.0,
+        "hip_yaw_right": -6.2814,
+        "hip_roll_right": 25.1136,
+        "hip_pitch_right": -8.6803,
+        "knee_right": -0.2944,
+        "ankle_pitch_right": 7.7156,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_right"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_left": -20.0,
+        "knee_left": 40.0,
+        "ankle_pitch_left": -20.0,
+        "ankle_roll_right": -11.12,
+        "hip_roll_right": 11.12,
+        "ankle_pitch_right": -3.49,
+        "hip_pitch_right": 3.49
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_right": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_right": 0.0
+      },
+      "com_mm": [
+        4.5,
+        21.5,
+        440.1
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "single_leg_right@cop_left_edge",
+      "description": "single_leg_right with the CoP at 80% towards the left edge",
+      "torques_nm": {
+        "hip_yaw_left": 0.0,
+        "hip_roll_left": 0.0,
+        "hip_pitch_left": 2.1541,
+        "knee_left": -1.8306,
+        "ankle_pitch_left": 0.0,
+        "ankle_roll_left": 0.0,
+        "hip_yaw_right": -0.1153,
+        "hip_roll_right": 19.0917,
+        "hip_pitch_right": -2.1359,
+        "knee_right": -4.6511,
+        "ankle_pitch_right": -7.5422,
+        "ankle_roll_right": 9.9513
+      }
+    },
+    {
+      "contact": [
+        "foot_right"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_left": -20.0,
+        "knee_left": 40.0,
+        "ankle_pitch_left": -20.0,
+        "ankle_roll_right": -11.12,
+        "hip_roll_right": 11.12,
+        "ankle_pitch_right": -3.49,
+        "hip_pitch_right": 3.49
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_right": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_right": 0.0
+      },
+      "com_mm": [
+        4.5,
+        21.5,
+        440.1
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "single_leg_right@cop_right_edge",
+      "description": "single_leg_right with the CoP at 80% towards the right edge",
+      "torques_nm": {
+        "hip_yaw_left": 0.0,
+        "hip_roll_left": 0.0,
+        "hip_pitch_left": 2.1541,
+        "knee_left": -1.8306,
+        "ankle_pitch_left": 0.0,
+        "ankle_roll_left": 0.0,
+        "hip_yaw_right": 0.1153,
+        "hip_roll_right": 31.1355,
+        "hip_pitch_right": -2.0914,
+        "knee_right": -4.4793,
+        "ankle_pitch_right": -7.2429,
+        "ankle_roll_right": -9.9513
+      }
+    },
+    {
       "name": "single_leg_knee30_left",
       "contact": [
         "foot_left"
@@ -311,6 +688,198 @@
         "knee_left": 6.5953,
         "ankle_pitch_left": -7.3857,
         "ankle_roll_left": -0.0,
+        "hip_yaw_right": 0.0,
+        "hip_roll_right": 0.0,
+        "hip_pitch_right": 2.1541,
+        "knee_right": -1.8306,
+        "ankle_pitch_right": 0.0,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_left"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_left": -12.48,
+        "knee_left": 30.0,
+        "ankle_pitch_left": -17.52,
+        "hip_pitch_right": -20.0,
+        "knee_right": 40.0,
+        "ankle_pitch_right": -20.0,
+        "ankle_roll_left": 11.39,
+        "hip_roll_left": -11.39
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_left": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_left": 0.0
+      },
+      "com_mm": [
+        12.2,
+        -21.6,
+        442.1
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "single_leg_knee30_left@cop_toe",
+      "description": "single_leg_knee30_left with the CoP at 80% towards the toe",
+      "torques_nm": {
+        "hip_yaw_left": -6.4724,
+        "hip_roll_left": -25.1136,
+        "hip_pitch_left": 4.5619,
+        "knee_left": 2.3567,
+        "ankle_pitch_left": -22.2826,
+        "ankle_roll_left": -0.0,
+        "hip_yaw_right": 0.0,
+        "hip_roll_right": 0.0,
+        "hip_pitch_right": 2.1541,
+        "knee_right": -1.8306,
+        "ankle_pitch_right": 0.0,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_left"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_left": -12.48,
+        "knee_left": 30.0,
+        "ankle_pitch_left": -17.52,
+        "hip_pitch_right": -20.0,
+        "knee_right": 40.0,
+        "ankle_pitch_right": -20.0,
+        "ankle_roll_left": 11.39,
+        "hip_roll_left": -11.39
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_left": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_left": 0.0
+      },
+      "com_mm": [
+        12.2,
+        -21.6,
+        442.1
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "single_leg_knee30_left@cop_heel",
+      "description": "single_leg_knee30_left with the CoP at 80% towards the heel",
+      "torques_nm": {
+        "hip_yaw_left": 6.4724,
+        "hip_roll_left": -25.1136,
+        "hip_pitch_left": -8.7853,
+        "knee_left": 10.834,
+        "ankle_pitch_left": 7.5112,
+        "ankle_roll_left": -0.0,
+        "hip_yaw_right": 0.0,
+        "hip_roll_right": 0.0,
+        "hip_pitch_right": 2.1541,
+        "knee_right": -1.8306,
+        "ankle_pitch_right": 0.0,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_left"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_left": -12.48,
+        "knee_left": 30.0,
+        "ankle_pitch_left": -17.52,
+        "hip_pitch_right": -20.0,
+        "knee_right": 40.0,
+        "ankle_pitch_right": -20.0,
+        "ankle_roll_left": 11.39,
+        "hip_roll_left": -11.39
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_left": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_left": 0.0
+      },
+      "com_mm": [
+        12.2,
+        -21.6,
+        442.1
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "single_leg_knee30_left@cop_left_edge",
+      "description": "single_leg_knee30_left with the CoP at 80% towards the left edge",
+      "torques_nm": {
+        "hip_yaw_left": -0.3244,
+        "hip_roll_left": -31.2587,
+        "hip_pitch_left": -2.0476,
+        "knee_left": 6.4208,
+        "ankle_pitch_left": -7.228,
+        "ankle_roll_left": 9.919,
+        "hip_yaw_right": 0.0,
+        "hip_roll_right": 0.0,
+        "hip_pitch_right": 2.1541,
+        "knee_right": -1.8306,
+        "ankle_pitch_right": 0.0,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_left"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_left": -12.48,
+        "knee_left": 30.0,
+        "ankle_pitch_left": -17.52,
+        "hip_pitch_right": -20.0,
+        "knee_right": 40.0,
+        "ankle_pitch_right": -20.0,
+        "ankle_roll_left": 11.39,
+        "hip_roll_left": -11.39
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_left": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_left": 0.0
+      },
+      "com_mm": [
+        12.2,
+        -21.6,
+        442.1
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "single_leg_knee30_left@cop_right_edge",
+      "description": "single_leg_knee30_left with the CoP at 80% towards the right edge",
+      "torques_nm": {
+        "hip_yaw_left": 0.3244,
+        "hip_roll_left": -18.9686,
+        "hip_pitch_left": -2.1757,
+        "knee_left": 6.7698,
+        "ankle_pitch_left": -7.5434,
+        "ankle_roll_left": -9.919,
         "hip_yaw_right": 0.0,
         "hip_roll_right": 0.0,
         "hip_pitch_right": 2.1541,
@@ -365,6 +934,198 @@
         "knee_right": 6.5953,
         "ankle_pitch_right": -7.3857,
         "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_right"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_right": -12.48,
+        "knee_right": 30.0,
+        "ankle_pitch_right": -17.52,
+        "hip_pitch_left": -20.0,
+        "knee_left": 40.0,
+        "ankle_pitch_left": -20.0,
+        "ankle_roll_right": -11.39,
+        "hip_roll_right": 11.39
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_right": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_right": 0.0
+      },
+      "com_mm": [
+        12.2,
+        21.6,
+        442.1
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "single_leg_knee30_right@cop_toe",
+      "description": "single_leg_knee30_right with the CoP at 80% towards the toe",
+      "torques_nm": {
+        "hip_yaw_left": 0.0,
+        "hip_roll_left": 0.0,
+        "hip_pitch_left": 2.1541,
+        "knee_left": -1.8306,
+        "ankle_pitch_left": 0.0,
+        "ankle_roll_left": 0.0,
+        "hip_yaw_right": 6.4724,
+        "hip_roll_right": 25.1136,
+        "hip_pitch_right": 4.5619,
+        "knee_right": 2.3567,
+        "ankle_pitch_right": -22.2826,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_right"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_right": -12.48,
+        "knee_right": 30.0,
+        "ankle_pitch_right": -17.52,
+        "hip_pitch_left": -20.0,
+        "knee_left": 40.0,
+        "ankle_pitch_left": -20.0,
+        "ankle_roll_right": -11.39,
+        "hip_roll_right": 11.39
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_right": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_right": 0.0
+      },
+      "com_mm": [
+        12.2,
+        21.6,
+        442.1
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "single_leg_knee30_right@cop_heel",
+      "description": "single_leg_knee30_right with the CoP at 80% towards the heel",
+      "torques_nm": {
+        "hip_yaw_left": 0.0,
+        "hip_roll_left": 0.0,
+        "hip_pitch_left": 2.1541,
+        "knee_left": -1.8306,
+        "ankle_pitch_left": 0.0,
+        "ankle_roll_left": 0.0,
+        "hip_yaw_right": -6.4724,
+        "hip_roll_right": 25.1136,
+        "hip_pitch_right": -8.7853,
+        "knee_right": 10.834,
+        "ankle_pitch_right": 7.5112,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_right"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_right": -12.48,
+        "knee_right": 30.0,
+        "ankle_pitch_right": -17.52,
+        "hip_pitch_left": -20.0,
+        "knee_left": 40.0,
+        "ankle_pitch_left": -20.0,
+        "ankle_roll_right": -11.39,
+        "hip_roll_right": 11.39
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_right": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_right": 0.0
+      },
+      "com_mm": [
+        12.2,
+        21.6,
+        442.1
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "single_leg_knee30_right@cop_left_edge",
+      "description": "single_leg_knee30_right with the CoP at 80% towards the left edge",
+      "torques_nm": {
+        "hip_yaw_left": 0.0,
+        "hip_roll_left": 0.0,
+        "hip_pitch_left": 2.1541,
+        "knee_left": -1.8306,
+        "ankle_pitch_left": 0.0,
+        "ankle_roll_left": 0.0,
+        "hip_yaw_right": -0.3244,
+        "hip_roll_right": 18.9686,
+        "hip_pitch_right": -2.1757,
+        "knee_right": 6.7698,
+        "ankle_pitch_right": -7.5434,
+        "ankle_roll_right": 9.919
+      }
+    },
+    {
+      "contact": [
+        "foot_right"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_right": -12.48,
+        "knee_right": 30.0,
+        "ankle_pitch_right": -17.52,
+        "hip_pitch_left": -20.0,
+        "knee_left": 40.0,
+        "ankle_pitch_left": -20.0,
+        "ankle_roll_right": -11.39,
+        "hip_roll_right": 11.39
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_right": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_right": 0.0
+      },
+      "com_mm": [
+        12.2,
+        21.6,
+        442.1
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "single_leg_knee30_right@cop_right_edge",
+      "description": "single_leg_knee30_right with the CoP at 80% towards the right edge",
+      "torques_nm": {
+        "hip_yaw_left": 0.0,
+        "hip_roll_left": 0.0,
+        "hip_pitch_left": 2.1541,
+        "knee_left": -1.8306,
+        "ankle_pitch_left": 0.0,
+        "ankle_roll_left": 0.0,
+        "hip_yaw_right": 0.3244,
+        "hip_roll_right": 31.2587,
+        "hip_pitch_right": -2.0476,
+        "knee_right": 6.4208,
+        "ankle_pitch_right": -7.228,
+        "ankle_roll_right": -9.919
       }
     },
     {
@@ -462,6 +1223,198 @@
       }
     },
     {
+      "contact": [
+        "foot_left"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_left": -3.97,
+        "knee_left": 15.0,
+        "ankle_pitch_left": -11.03,
+        "hip_pitch_right": -20.0,
+        "knee_right": 50.0,
+        "ankle_pitch_right": -30.0,
+        "ankle_roll_left": 11.19,
+        "hip_roll_left": -11.19
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_left": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_left": 0.0
+      },
+      "com_mm": [
+        4.3,
+        -21.6,
+        442.0
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "gait_mid_stance_left@cop_toe",
+      "description": "gait_mid_stance_left with the CoP at 80% towards the toe",
+      "torques_nm": {
+        "hip_yaw_left": -6.3099,
+        "hip_roll_left": -25.1136,
+        "hip_pitch_left": 5.2146,
+        "knee_left": -2.8719,
+        "ankle_pitch_left": -22.4676,
+        "ankle_roll_left": -0.0,
+        "hip_yaw_right": 0.0,
+        "hip_roll_right": 0.0,
+        "hip_pitch_right": 1.3086,
+        "knee_right": -2.6761,
+        "ankle_pitch_right": -0.0,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_left"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_left": -3.97,
+        "knee_left": 15.0,
+        "ankle_pitch_left": -11.03,
+        "hip_pitch_right": -20.0,
+        "knee_right": 50.0,
+        "ankle_pitch_right": -30.0,
+        "ankle_roll_left": 11.19,
+        "hip_roll_left": -11.19
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_left": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_left": 0.0
+      },
+      "com_mm": [
+        4.3,
+        -21.6,
+        442.0
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "gait_mid_stance_left@cop_heel",
+      "description": "gait_mid_stance_left with the CoP at 80% towards the heel",
+      "torques_nm": {
+        "hip_yaw_left": 6.3099,
+        "hip_roll_left": -25.1136,
+        "hip_pitch_left": -7.7819,
+        "knee_left": 5.882,
+        "ankle_pitch_left": 7.6861,
+        "ankle_roll_left": -0.0,
+        "hip_yaw_right": 0.0,
+        "hip_roll_right": 0.0,
+        "hip_pitch_right": 1.3086,
+        "knee_right": -2.6761,
+        "ankle_pitch_right": -0.0,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_left"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_left": -3.97,
+        "knee_left": 15.0,
+        "ankle_pitch_left": -11.03,
+        "hip_pitch_right": -20.0,
+        "knee_right": 50.0,
+        "ankle_pitch_right": -30.0,
+        "ankle_roll_left": 11.19,
+        "hip_roll_left": -11.19
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_left": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_left": 0.0
+      },
+      "com_mm": [
+        4.3,
+        -21.6,
+        442.0
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "gait_mid_stance_left@cop_left_edge",
+      "description": "gait_mid_stance_left with the CoP at 80% towards the left edge",
+      "torques_nm": {
+        "hip_yaw_left": -0.1127,
+        "hip_roll_left": -31.1088,
+        "hip_pitch_left": -1.2618,
+        "knee_left": 1.4537,
+        "ankle_pitch_left": -7.2396,
+        "ankle_roll_left": 9.9469,
+        "hip_yaw_right": 0.0,
+        "hip_roll_right": 0.0,
+        "hip_pitch_right": 1.3086,
+        "knee_right": -2.6761,
+        "ankle_pitch_right": -0.0,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_left"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_left": -3.97,
+        "knee_left": 15.0,
+        "ankle_pitch_left": -11.03,
+        "hip_pitch_right": -20.0,
+        "knee_right": 50.0,
+        "ankle_pitch_right": -30.0,
+        "ankle_roll_left": 11.19,
+        "hip_roll_left": -11.19
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_left": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_left": 0.0
+      },
+      "com_mm": [
+        4.3,
+        -21.6,
+        442.0
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "gait_mid_stance_left@cop_right_edge",
+      "description": "gait_mid_stance_left with the CoP at 80% towards the right edge",
+      "torques_nm": {
+        "hip_yaw_left": 0.1127,
+        "hip_roll_left": -19.1185,
+        "hip_pitch_left": -1.3055,
+        "knee_left": 1.5564,
+        "ankle_pitch_left": -7.5419,
+        "ankle_roll_left": -9.9469,
+        "hip_yaw_right": 0.0,
+        "hip_roll_right": 0.0,
+        "hip_pitch_right": 1.3086,
+        "knee_right": -2.6761,
+        "ankle_pitch_right": -0.0,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
       "name": "gait_terminal_stance_left",
       "contact": [
         "foot_left"
@@ -501,6 +1454,198 @@
         "knee_left": -4.1326,
         "ankle_pitch_left": -7.3926,
         "ankle_roll_left": -0.0001,
+        "hip_yaw_right": 0.0,
+        "hip_roll_right": 0.0,
+        "hip_pitch_right": 4.9141,
+        "knee_right": 0.9294,
+        "ankle_pitch_right": 0.0,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_left"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_left": -0.98,
+        "knee_left": 5.0,
+        "ankle_pitch_left": -4.02,
+        "hip_pitch_right": -20.0,
+        "knee_right": 10.0,
+        "ankle_pitch_right": 10.0,
+        "ankle_roll_left": 11.12,
+        "hip_roll_left": -11.12
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_left": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_left": 0.0
+      },
+      "com_mm": [
+        18.9,
+        -21.5,
+        439.0
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "gait_terminal_stance_left@cop_toe",
+      "description": "gait_terminal_stance_left with the CoP at 80% towards the toe",
+      "torques_nm": {
+        "hip_yaw_left": -6.2934,
+        "hip_roll_left": -25.1137,
+        "hip_pitch_left": 1.8091,
+        "knee_left": -8.3778,
+        "ankle_pitch_left": -22.4888,
+        "ankle_roll_left": -0.0,
+        "hip_yaw_right": 0.0,
+        "hip_roll_right": 0.0,
+        "hip_pitch_right": 4.9141,
+        "knee_right": 0.9294,
+        "ankle_pitch_right": 0.0,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_left"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_left": -0.98,
+        "knee_left": 5.0,
+        "ankle_pitch_left": -4.02,
+        "hip_pitch_right": -20.0,
+        "knee_right": 10.0,
+        "ankle_pitch_right": 10.0,
+        "ankle_roll_left": 11.12,
+        "hip_roll_left": -11.12
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_left": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_left": 0.0
+      },
+      "com_mm": [
+        18.9,
+        -21.5,
+        439.0
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "gait_terminal_stance_left@cop_heel",
+      "description": "gait_terminal_stance_left with the CoP at 80% towards the heel",
+      "torques_nm": {
+        "hip_yaw_left": 6.2934,
+        "hip_roll_left": -25.1137,
+        "hip_pitch_left": -11.4527,
+        "knee_left": 0.1126,
+        "ankle_pitch_left": 7.7035,
+        "ankle_roll_left": -0.0,
+        "hip_yaw_right": 0.0,
+        "hip_roll_right": 0.0,
+        "hip_pitch_right": 4.9141,
+        "knee_right": 0.9294,
+        "ankle_pitch_right": 0.0,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_left"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_left": -0.98,
+        "knee_left": 5.0,
+        "ankle_pitch_left": -4.02,
+        "hip_pitch_right": -20.0,
+        "knee_right": 10.0,
+        "ankle_pitch_right": 10.0,
+        "ankle_roll_left": 11.12,
+        "hip_roll_left": -11.12
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_left": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_left": 0.0
+      },
+      "com_mm": [
+        18.9,
+        -21.5,
+        439.0
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "gait_terminal_stance_left@cop_left_edge",
+      "description": "gait_terminal_stance_left with the CoP at 80% towards the left edge",
+      "torques_nm": {
+        "hip_yaw_left": -0.4886,
+        "hip_roll_left": -31.1734,
+        "hip_pitch_left": -4.7276,
+        "knee_left": -4.0563,
+        "ankle_pitch_left": -7.2428,
+        "ankle_roll_left": 9.9493,
+        "hip_yaw_right": 0.0,
+        "hip_roll_right": 0.0,
+        "hip_pitch_right": 4.9141,
+        "knee_right": 0.9294,
+        "ankle_pitch_right": 0.0,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_left"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_left": -0.98,
+        "knee_left": 5.0,
+        "ankle_pitch_left": -4.02,
+        "hip_pitch_right": -20.0,
+        "knee_right": 10.0,
+        "ankle_pitch_right": 10.0,
+        "ankle_roll_left": 11.12,
+        "hip_roll_left": -11.12
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_left": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_left": 0.0
+      },
+      "com_mm": [
+        18.9,
+        -21.5,
+        439.0
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "gait_terminal_stance_left@cop_right_edge",
+      "description": "gait_terminal_stance_left with the CoP at 80% towards the right edge",
+      "torques_nm": {
+        "hip_yaw_left": 0.4886,
+        "hip_roll_left": -19.0539,
+        "hip_pitch_left": -4.916,
+        "knee_left": -4.2089,
+        "ankle_pitch_left": -7.5425,
+        "ankle_roll_left": -9.9493,
         "hip_yaw_right": 0.0,
         "hip_roll_right": 0.0,
         "hip_pitch_right": 4.9141,
@@ -604,6 +1749,198 @@
       }
     },
     {
+      "contact": [
+        "foot_right"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_right": -3.97,
+        "knee_right": 15.0,
+        "ankle_pitch_right": -11.03,
+        "hip_pitch_left": -20.0,
+        "knee_left": 50.0,
+        "ankle_pitch_left": -30.0,
+        "ankle_roll_right": -11.19,
+        "hip_roll_right": 11.19
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_right": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_right": 0.0
+      },
+      "com_mm": [
+        4.3,
+        21.6,
+        442.0
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "gait_mid_stance_right@cop_toe",
+      "description": "gait_mid_stance_right with the CoP at 80% towards the toe",
+      "torques_nm": {
+        "hip_yaw_left": 0.0,
+        "hip_roll_left": 0.0,
+        "hip_pitch_left": 1.3086,
+        "knee_left": -2.6761,
+        "ankle_pitch_left": -0.0,
+        "ankle_roll_left": 0.0,
+        "hip_yaw_right": 6.3099,
+        "hip_roll_right": 25.1136,
+        "hip_pitch_right": 5.2146,
+        "knee_right": -2.8719,
+        "ankle_pitch_right": -22.4676,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_right"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_right": -3.97,
+        "knee_right": 15.0,
+        "ankle_pitch_right": -11.03,
+        "hip_pitch_left": -20.0,
+        "knee_left": 50.0,
+        "ankle_pitch_left": -30.0,
+        "ankle_roll_right": -11.19,
+        "hip_roll_right": 11.19
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_right": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_right": 0.0
+      },
+      "com_mm": [
+        4.3,
+        21.6,
+        442.0
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "gait_mid_stance_right@cop_heel",
+      "description": "gait_mid_stance_right with the CoP at 80% towards the heel",
+      "torques_nm": {
+        "hip_yaw_left": 0.0,
+        "hip_roll_left": 0.0,
+        "hip_pitch_left": 1.3086,
+        "knee_left": -2.6761,
+        "ankle_pitch_left": -0.0,
+        "ankle_roll_left": 0.0,
+        "hip_yaw_right": -6.3099,
+        "hip_roll_right": 25.1136,
+        "hip_pitch_right": -7.7819,
+        "knee_right": 5.882,
+        "ankle_pitch_right": 7.6861,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_right"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_right": -3.97,
+        "knee_right": 15.0,
+        "ankle_pitch_right": -11.03,
+        "hip_pitch_left": -20.0,
+        "knee_left": 50.0,
+        "ankle_pitch_left": -30.0,
+        "ankle_roll_right": -11.19,
+        "hip_roll_right": 11.19
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_right": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_right": 0.0
+      },
+      "com_mm": [
+        4.3,
+        21.6,
+        442.0
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "gait_mid_stance_right@cop_left_edge",
+      "description": "gait_mid_stance_right with the CoP at 80% towards the left edge",
+      "torques_nm": {
+        "hip_yaw_left": 0.0,
+        "hip_roll_left": 0.0,
+        "hip_pitch_left": 1.3086,
+        "knee_left": -2.6761,
+        "ankle_pitch_left": -0.0,
+        "ankle_roll_left": 0.0,
+        "hip_yaw_right": -0.1127,
+        "hip_roll_right": 19.1185,
+        "hip_pitch_right": -1.3055,
+        "knee_right": 1.5564,
+        "ankle_pitch_right": -7.5419,
+        "ankle_roll_right": 9.9469
+      }
+    },
+    {
+      "contact": [
+        "foot_right"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_right": -3.97,
+        "knee_right": 15.0,
+        "ankle_pitch_right": -11.03,
+        "hip_pitch_left": -20.0,
+        "knee_left": 50.0,
+        "ankle_pitch_left": -30.0,
+        "ankle_roll_right": -11.19,
+        "hip_roll_right": 11.19
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_right": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_right": 0.0
+      },
+      "com_mm": [
+        4.3,
+        21.6,
+        442.0
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "gait_mid_stance_right@cop_right_edge",
+      "description": "gait_mid_stance_right with the CoP at 80% towards the right edge",
+      "torques_nm": {
+        "hip_yaw_left": 0.0,
+        "hip_roll_left": 0.0,
+        "hip_pitch_left": 1.3086,
+        "knee_left": -2.6761,
+        "ankle_pitch_left": -0.0,
+        "ankle_roll_left": 0.0,
+        "hip_yaw_right": 0.1127,
+        "hip_roll_right": 31.1088,
+        "hip_pitch_right": -1.2618,
+        "knee_right": 1.4537,
+        "ankle_pitch_right": -7.2396,
+        "ankle_roll_right": -9.9469
+      }
+    },
+    {
       "name": "gait_terminal_stance_right",
       "contact": [
         "foot_right"
@@ -650,6 +1987,198 @@
         "ankle_pitch_right": -7.3926,
         "ankle_roll_right": 0.0001
       }
+    },
+    {
+      "contact": [
+        "foot_right"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_right": -0.98,
+        "knee_right": 5.0,
+        "ankle_pitch_right": -4.02,
+        "hip_pitch_left": -20.0,
+        "knee_left": 10.0,
+        "ankle_pitch_left": 10.0,
+        "ankle_roll_right": -11.12,
+        "hip_roll_right": 11.12
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_right": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_right": 0.0
+      },
+      "com_mm": [
+        18.9,
+        21.5,
+        439.0
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "gait_terminal_stance_right@cop_toe",
+      "description": "gait_terminal_stance_right with the CoP at 80% towards the toe",
+      "torques_nm": {
+        "hip_yaw_left": 0.0,
+        "hip_roll_left": 0.0,
+        "hip_pitch_left": 4.9141,
+        "knee_left": 0.9294,
+        "ankle_pitch_left": 0.0,
+        "ankle_roll_left": 0.0,
+        "hip_yaw_right": 6.2934,
+        "hip_roll_right": 25.1137,
+        "hip_pitch_right": 1.8091,
+        "knee_right": -8.3778,
+        "ankle_pitch_right": -22.4888,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_right"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_right": -0.98,
+        "knee_right": 5.0,
+        "ankle_pitch_right": -4.02,
+        "hip_pitch_left": -20.0,
+        "knee_left": 10.0,
+        "ankle_pitch_left": 10.0,
+        "ankle_roll_right": -11.12,
+        "hip_roll_right": 11.12
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_right": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_right": 0.0
+      },
+      "com_mm": [
+        18.9,
+        21.5,
+        439.0
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "gait_terminal_stance_right@cop_heel",
+      "description": "gait_terminal_stance_right with the CoP at 80% towards the heel",
+      "torques_nm": {
+        "hip_yaw_left": 0.0,
+        "hip_roll_left": 0.0,
+        "hip_pitch_left": 4.9141,
+        "knee_left": 0.9294,
+        "ankle_pitch_left": 0.0,
+        "ankle_roll_left": 0.0,
+        "hip_yaw_right": -6.2934,
+        "hip_roll_right": 25.1137,
+        "hip_pitch_right": -11.4527,
+        "knee_right": 0.1126,
+        "ankle_pitch_right": 7.7035,
+        "ankle_roll_right": 0.0
+      }
+    },
+    {
+      "contact": [
+        "foot_right"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_right": -0.98,
+        "knee_right": 5.0,
+        "ankle_pitch_right": -4.02,
+        "hip_pitch_left": -20.0,
+        "knee_left": 10.0,
+        "ankle_pitch_left": 10.0,
+        "ankle_roll_right": -11.12,
+        "hip_roll_right": 11.12
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_right": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_right": 0.0
+      },
+      "com_mm": [
+        18.9,
+        21.5,
+        439.0
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "gait_terminal_stance_right@cop_left_edge",
+      "description": "gait_terminal_stance_right with the CoP at 80% towards the left edge",
+      "torques_nm": {
+        "hip_yaw_left": 0.0,
+        "hip_roll_left": 0.0,
+        "hip_pitch_left": 4.9141,
+        "knee_left": 0.9294,
+        "ankle_pitch_left": 0.0,
+        "ankle_roll_left": 0.0,
+        "hip_yaw_right": -0.4886,
+        "hip_roll_right": 19.0539,
+        "hip_pitch_right": -4.916,
+        "knee_right": -4.2089,
+        "ankle_pitch_right": -7.5425,
+        "ankle_roll_right": 9.9493
+      }
+    },
+    {
+      "contact": [
+        "foot_right"
+      ],
+      "balance_residual_mm": 0.0,
+      "q_deg": {
+        "hip_pitch_right": -0.98,
+        "knee_right": 5.0,
+        "ankle_pitch_right": -4.02,
+        "hip_pitch_left": -20.0,
+        "knee_left": 10.0,
+        "ankle_pitch_left": 10.0,
+        "ankle_roll_right": -11.12,
+        "hip_roll_right": 11.12
+      },
+      "outside_limits": [],
+      "forces_n": {
+        "foot_right": 251.14
+      },
+      "cop_inside": true,
+      "foot_tilt_deg": {
+        "foot_right": 0.0
+      },
+      "com_mm": [
+        18.9,
+        21.5,
+        439.0
+      ],
+      "sole_height_spread_mm": 0.0,
+      "tilted_feet": [],
+      "valid": true,
+      "name": "gait_terminal_stance_right@cop_right_edge",
+      "description": "gait_terminal_stance_right with the CoP at 80% towards the right edge",
+      "torques_nm": {
+        "hip_yaw_left": 0.0,
+        "hip_roll_left": 0.0,
+        "hip_pitch_left": 4.9141,
+        "knee_left": 0.9294,
+        "ankle_pitch_left": 0.0,
+        "ankle_roll_left": 0.0,
+        "hip_yaw_right": 0.4886,
+        "hip_roll_right": 31.1734,
+        "hip_pitch_right": -4.7276,
+        "knee_right": -4.0563,
+        "ankle_pitch_right": -7.2428,
+        "ankle_roll_right": -9.9493
+      }
     }
   ],
   "joints": [
@@ -658,7 +2187,7 @@
       "type": "revolute",
       "actuator": "myactuator-x8-120",
       "spec_required_torque_nm": null,
-      "required_torque_nm": 0.0,
+      "required_torque_nm": 6.4724,
       "required_source": "realistic",
       "envelope": {
         "torque_nm": 43.5962,
@@ -679,8 +2208,8 @@
         }
       },
       "realistic": {
-        "torque_nm": 0.0,
-        "pose": "stand"
+        "torque_nm": 6.4724,
+        "pose": "single_leg_knee30_left@cop_toe"
       },
       "zero_pose_nm": 0.0,
       "bound_nm": 71.1657,
@@ -691,23 +2220,23 @@
         "value_nm": 43,
         "verified": true
       },
-      "margin": null,
-      "peak_margin": null,
+      "margin": 6.644,
+      "peak_margin": 16.223,
       "status": "pass",
       "recommended": {
         "id": "myactuator-x8-120",
-        "reason": "no static load: keep the current choice and size it from a motion (trajectory or MuJoCo)",
+        "reason": "keep: 43 N·m rated gives 6.64x (needs 9.71 N·m at 1.5x); lighter myactuator-x4-36-l (0.36 kg) would also pass",
         "covers_envelope": false,
         "envelope_option": "myactuator-x10-200"
       },
-      "note": "no gravity load in any pose (axis parallel to gravity?): size it from a trajectory or MuJoCo"
+      "note": null
     },
     {
       "joint": "hip_roll_left",
       "type": "revolute",
       "actuator": "myactuator-x8-120",
       "spec_required_torque_nm": null,
-      "required_torque_nm": 25.1136,
+      "required_torque_nm": 31.2587,
       "required_source": "realistic",
       "envelope": {
         "torque_nm": 48.5125,
@@ -726,8 +2255,8 @@
         }
       },
       "realistic": {
-        "torque_nm": 25.1136,
-        "pose": "gait_terminal_stance_left"
+        "torque_nm": 31.2587,
+        "pose": "single_leg_knee30_left@cop_left_edge"
       },
       "zero_pose_nm": 25.1136,
       "bound_nm": 87.3377,
@@ -738,13 +2267,13 @@
         "value_nm": 43,
         "verified": true
       },
-      "margin": 1.712,
-      "peak_margin": 4.181,
-      "status": "pass",
+      "margin": 1.376,
+      "peak_margin": 3.359,
+      "status": "fail",
       "recommended": {
-        "id": "myactuator-x8-120",
-        "reason": "keep: 43 N·m rated gives 1.71x (needs 37.67 N·m at 1.5x)",
-        "covers_envelope": false,
+        "id": "myactuator-x10-200",
+        "reason": "myactuator-x8-120 gives only 43 N·m rated (1.38x); needs 46.89 N·m rated at 1.5x; myactuator-x10-200 gives 60 N·m (1.92x), 1.64 kg (+0.24 kg)",
+        "covers_envelope": true,
         "envelope_option": "myactuator-x10-200"
       },
       "note": null
@@ -754,7 +2283,7 @@
       "type": "revolute",
       "actuator": "myactuator-x12-320",
       "spec_required_torque_nm": null,
-      "required_torque_nm": 6.0187,
+      "required_torque_nm": 11.4527,
       "required_source": "realistic",
       "envelope": {
         "torque_nm": 43.074,
@@ -775,8 +2304,8 @@
         }
       },
       "realistic": {
-        "torque_nm": 6.0187,
-        "pose": "gait_heel_strike_left"
+        "torque_nm": 11.4527,
+        "pose": "gait_terminal_stance_left@cop_heel"
       },
       "zero_pose_nm": 0.0,
       "bound_nm": 108.3503,
@@ -787,12 +2316,12 @@
         "value_nm": 85,
         "verified": false
       },
-      "margin": 14.123,
-      "peak_margin": 53.168,
+      "margin": 7.422,
+      "peak_margin": 27.941,
       "status": "pass",
       "recommended": {
         "id": "myactuator-x12-320",
-        "reason": "keep: 85 N·m rated gives 14.12x (needs 9.03 N·m at 1.5x); not verified against an official datasheet, verified alternative myactuator-x4-36-l",
+        "reason": "keep: 85 N·m rated gives 7.42x (needs 17.18 N·m at 1.5x); not verified against an official datasheet, verified alternative myactuator-x6-60",
         "covers_envelope": true,
         "envelope_option": "myactuator-x10-200"
       },
@@ -853,7 +2382,7 @@
       "type": "revolute",
       "actuator": "myactuator-x8-120",
       "spec_required_torque_nm": null,
-      "required_torque_nm": 7.3926,
+      "required_torque_nm": 22.5007,
       "required_source": "realistic",
       "envelope": {
         "torque_nm": 35.0561,
@@ -873,8 +2402,8 @@
         }
       },
       "realistic": {
-        "torque_nm": 7.3926,
-        "pose": "gait_terminal_stance_left"
+        "torque_nm": 22.5007,
+        "pose": "single_leg_left@cop_toe"
       },
       "zero_pose_nm": 0.0,
       "bound_nm": 196.8248,
@@ -885,12 +2414,12 @@
         "value_nm": 43,
         "verified": true
       },
-      "margin": 5.817,
-      "peak_margin": 14.203,
+      "margin": 1.911,
+      "peak_margin": 4.667,
       "status": "pass",
       "recommended": {
         "id": "myactuator-x8-120",
-        "reason": "keep: 43 N·m rated gives 5.82x (needs 11.09 N·m at 1.5x); lighter myactuator-x6-60 (0.82 kg) would also pass",
+        "reason": "keep: 43 N·m rated gives 1.91x (needs 33.75 N·m at 1.5x)",
         "covers_envelope": true,
         "envelope_option": "myactuator-x8-120"
       },
@@ -901,7 +2430,7 @@
       "type": "revolute",
       "actuator": "myactuator-x4-36-l",
       "spec_required_torque_nm": null,
-      "required_torque_nm": 2.0496,
+      "required_torque_nm": 9.9513,
       "required_source": "realistic",
       "envelope": {
         "torque_nm": 13.811,
@@ -923,8 +2452,8 @@
         }
       },
       "realistic": {
-        "torque_nm": 2.0496,
-        "pose": "gait_heel_strike_right"
+        "torque_nm": 9.9513,
+        "pose": "single_leg_left@cop_right_edge"
       },
       "zero_pose_nm": 25.1136,
       "bound_nm": 217.6722,
@@ -935,13 +2464,13 @@
         "value_nm": 10.5,
         "verified": true
       },
-      "margin": 5.123,
-      "peak_margin": 16.589,
-      "status": "pass",
+      "margin": 1.055,
+      "peak_margin": 3.417,
+      "status": "fail",
       "recommended": {
-        "id": "myactuator-x4-36-l",
-        "reason": "keep: 10.5 N·m rated gives 5.12x (needs 3.07 N·m at 1.5x)",
-        "covers_envelope": false,
+        "id": "myactuator-x6-60",
+        "reason": "myactuator-x4-36-l gives only 10.5 N·m rated (1.06x); needs 14.93 N·m rated at 1.5x; myactuator-x6-60 gives 20 N·m (2.01x), 0.82 kg (+0.46 kg)",
+        "covers_envelope": true,
         "envelope_option": "myactuator-x6-60"
       },
       "note": null
@@ -951,7 +2480,7 @@
       "type": "revolute",
       "actuator": "myactuator-x8-120",
       "spec_required_torque_nm": null,
-      "required_torque_nm": 0.0,
+      "required_torque_nm": 6.4724,
       "required_source": "realistic",
       "envelope": {
         "torque_nm": 44.3442,
@@ -970,8 +2499,8 @@
         }
       },
       "realistic": {
-        "torque_nm": 0.0,
-        "pose": "stand"
+        "torque_nm": 6.4724,
+        "pose": "single_leg_knee30_right@cop_toe"
       },
       "zero_pose_nm": 0.0,
       "bound_nm": 71.1657,
@@ -982,23 +2511,23 @@
         "value_nm": 43,
         "verified": true
       },
-      "margin": null,
-      "peak_margin": null,
+      "margin": 6.644,
+      "peak_margin": 16.223,
       "status": "pass",
       "recommended": {
         "id": "myactuator-x8-120",
-        "reason": "no static load: keep the current choice and size it from a motion (trajectory or MuJoCo)",
+        "reason": "keep: 43 N·m rated gives 6.64x (needs 9.71 N·m at 1.5x); lighter myactuator-x4-36-l (0.36 kg) would also pass",
         "covers_envelope": false,
         "envelope_option": "myactuator-x10-200"
       },
-      "note": "no gravity load in any pose (axis parallel to gravity?): size it from a trajectory or MuJoCo"
+      "note": null
     },
     {
       "joint": "hip_roll_right",
       "type": "revolute",
       "actuator": "myactuator-x8-120",
       "spec_required_torque_nm": null,
-      "required_torque_nm": 25.1136,
+      "required_torque_nm": 31.2587,
       "required_source": "realistic",
       "envelope": {
         "torque_nm": 49.9128,
@@ -1016,8 +2545,8 @@
         }
       },
       "realistic": {
-        "torque_nm": 25.1136,
-        "pose": "gait_terminal_stance_right"
+        "torque_nm": 31.2587,
+        "pose": "single_leg_knee30_right@cop_right_edge"
       },
       "zero_pose_nm": 25.1136,
       "bound_nm": 87.3377,
@@ -1028,13 +2557,13 @@
         "value_nm": 43,
         "verified": true
       },
-      "margin": 1.712,
-      "peak_margin": 4.181,
-      "status": "pass",
+      "margin": 1.376,
+      "peak_margin": 3.359,
+      "status": "fail",
       "recommended": {
-        "id": "myactuator-x8-120",
-        "reason": "keep: 43 N·m rated gives 1.71x (needs 37.67 N·m at 1.5x)",
-        "covers_envelope": false,
+        "id": "myactuator-x10-200",
+        "reason": "myactuator-x8-120 gives only 43 N·m rated (1.38x); needs 46.89 N·m rated at 1.5x; myactuator-x10-200 gives 60 N·m (1.92x), 1.64 kg (+0.24 kg)",
+        "covers_envelope": true,
         "envelope_option": "myactuator-x10-200"
       },
       "note": null
@@ -1044,7 +2573,7 @@
       "type": "revolute",
       "actuator": "myactuator-x12-320",
       "spec_required_torque_nm": null,
-      "required_torque_nm": 6.0187,
+      "required_torque_nm": 11.4527,
       "required_source": "realistic",
       "envelope": {
         "torque_nm": 42.5114,
@@ -1064,8 +2593,8 @@
         }
       },
       "realistic": {
-        "torque_nm": 6.0187,
-        "pose": "gait_heel_strike_left"
+        "torque_nm": 11.4527,
+        "pose": "gait_terminal_stance_right@cop_heel"
       },
       "zero_pose_nm": 0.0,
       "bound_nm": 108.3503,
@@ -1076,12 +2605,12 @@
         "value_nm": 85,
         "verified": false
       },
-      "margin": 14.123,
-      "peak_margin": 53.168,
+      "margin": 7.422,
+      "peak_margin": 27.941,
       "status": "pass",
       "recommended": {
         "id": "myactuator-x12-320",
-        "reason": "keep: 85 N·m rated gives 14.12x (needs 9.03 N·m at 1.5x); not verified against an official datasheet, verified alternative myactuator-x4-36-l",
+        "reason": "keep: 85 N·m rated gives 7.42x (needs 17.18 N·m at 1.5x); not verified against an official datasheet, verified alternative myactuator-x6-60",
         "covers_envelope": true,
         "envelope_option": "myactuator-x8-120"
       },
@@ -1141,7 +2670,7 @@
       "type": "revolute",
       "actuator": "myactuator-x8-120",
       "spec_required_torque_nm": null,
-      "required_torque_nm": 7.3926,
+      "required_torque_nm": 22.5007,
       "required_source": "realistic",
       "envelope": {
         "torque_nm": 35.1252,
@@ -1159,8 +2688,8 @@
         }
       },
       "realistic": {
-        "torque_nm": 7.3926,
-        "pose": "gait_terminal_stance_right"
+        "torque_nm": 22.5007,
+        "pose": "single_leg_right@cop_toe"
       },
       "zero_pose_nm": 0.0,
       "bound_nm": 196.8248,
@@ -1171,12 +2700,12 @@
         "value_nm": 43,
         "verified": true
       },
-      "margin": 5.817,
-      "peak_margin": 14.203,
+      "margin": 1.911,
+      "peak_margin": 4.667,
       "status": "pass",
       "recommended": {
         "id": "myactuator-x8-120",
-        "reason": "keep: 43 N·m rated gives 5.82x (needs 11.09 N·m at 1.5x); lighter myactuator-x6-60 (0.82 kg) would also pass",
+        "reason": "keep: 43 N·m rated gives 1.91x (needs 33.75 N·m at 1.5x)",
         "covers_envelope": true,
         "envelope_option": "myactuator-x8-120"
       },
@@ -1187,7 +2716,7 @@
       "type": "revolute",
       "actuator": "myactuator-x4-36-l",
       "spec_required_torque_nm": null,
-      "required_torque_nm": 2.0496,
+      "required_torque_nm": 9.9513,
       "required_source": "realistic",
       "envelope": {
         "torque_nm": 13.8109,
@@ -1207,8 +2736,8 @@
         }
       },
       "realistic": {
-        "torque_nm": 2.0496,
-        "pose": "gait_heel_strike_left"
+        "torque_nm": 9.9513,
+        "pose": "single_leg_right@cop_right_edge"
       },
       "zero_pose_nm": 25.1136,
       "bound_nm": 217.6722,
@@ -1219,13 +2748,13 @@
         "value_nm": 10.5,
         "verified": true
       },
-      "margin": 5.123,
-      "peak_margin": 16.589,
-      "status": "pass",
+      "margin": 1.055,
+      "peak_margin": 3.417,
+      "status": "fail",
       "recommended": {
-        "id": "myactuator-x4-36-l",
-        "reason": "keep: 10.5 N·m rated gives 5.12x (needs 3.07 N·m at 1.5x)",
-        "covers_envelope": false,
+        "id": "myactuator-x6-60",
+        "reason": "myactuator-x4-36-l gives only 10.5 N·m rated (1.06x); needs 14.93 N·m rated at 1.5x; myactuator-x6-60 gives 20 N·m (2.01x), 0.82 kg (+0.46 kg)",
+        "covers_envelope": true,
         "envelope_option": "myactuator-x6-60"
       },
       "note": null
@@ -1233,10 +2762,15 @@
   ],
   "summary": {
     "joints_sized": 12,
-    "pass": 12,
-    "fail": 0,
+    "pass": 8,
+    "fail": 4,
     "not_sized": 0,
-    "failing_joints": []
+    "failing_joints": [
+      "hip_roll_left",
+      "ankle_roll_left",
+      "hip_roll_right",
+      "ankle_roll_right"
+    ]
   },
   "warnings": [
     "part masses add up to 23.31 kg but estimates.total_mass_kg is 25.6 kg: printed parts scaled x1.486 to match (use --mass parts to turn off)"

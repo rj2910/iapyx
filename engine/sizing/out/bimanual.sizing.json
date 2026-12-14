@@ -19,7 +19,8 @@
     "sweep_steps": 7,
     "max_poses": 20000,
     "balance": true,
-    "required_from": "envelope"
+    "required_from": "envelope",
+    "cop_excursion": 0.0
   },
   "mass": {
     "parts_kg": 1.243,

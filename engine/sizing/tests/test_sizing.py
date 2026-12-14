@@ -375,3 +375,21 @@ def test_report_matches_schema():
     cat = sizing.load_catalog(ROOT / "actuators/catalog.json")
     r = sizing.size(sizing.build_model(sp, cat), cat, opts=sizing.Options(steps=3))
     jsonschema.validate(json.loads(json.dumps(r)), schema)
+
+
+def test_cop_excursion_ankle_torque_hand_computed():
+    """Single support with the CoP moved to the toe: ankle pitch carries W times the lever from the
+    ankle to the CoP, corrected by the inverted-pendulum horizontal force at the sole."""
+    s, ov = stilt()
+    m = sizing.build_model(s, CATALOG, ov)
+    sol = {"foot_left": sizing.footprint(m, "foot_left", ov)}
+    W = 10 * G
+    loads, _ = sizing.contact_loads(m, {}, ["foot_left"], sol, cop_offset=(0.08, 0.0))
+    # CoP at x = 0.08, z = 0 (ankle at the origin, sole at z = 0); CoM at (0, 0, 1)
+    # F_h = W (0 - 0.08) / 1 ; moment about +Y of F = (Fh, 0, W) at r = (0.08, 0, 0): r_z Fh - r_x W
+    expected = 0.0 * (W * -0.08) - 0.08 * W
+    assert loads["ankle"]["torque_nm"] == pytest.approx(expected)
+    res = sizing.run_pose_set(m, [{"name": "st", "contact": ["foot_left"], "balance": "none", "q_deg": {}}], sol, cop_excursion=0.8)
+    names = [r["name"] for r in res]
+    assert names == ["st", "st@cop_toe", "st@cop_heel", "st@cop_left_edge", "st@cop_right_edge"]
+    assert abs(res[1]["loads"]["ankle"]["torque_nm"]) == pytest.approx(0.8 * 0.1 * W)

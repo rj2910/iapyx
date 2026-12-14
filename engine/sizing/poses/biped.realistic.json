@@ -1,5 +1,7 @@
 {
   "_about": "Realistic contact poses for the Daedalus biped (spec 0.2 joint names). Pelvis upright; pitch about +Y (knee + flexes, hip - swings forward, ankle - lifts the toe); roll about +X. Feet stay flat when hip + knee + ankle pitch add up to 0. Single-support poses are balanced automatically: the stance ankle and hip roll/pitch lean the body until the centre of mass is over the sole centre.",
+  "cop_excursion": 0.8,
+  "_cop_excursion": "Each single-support pose is also checked with the CoP moved to 80% of the half-sole towards the toe, heel and both edges (balance control).",
   "poses": [
     {"name": "stand", "contact": ["foot_left", "foot_right"], "q_deg": {},
      "description": "Standing straight on both feet"},

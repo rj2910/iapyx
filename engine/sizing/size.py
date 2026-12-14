@@ -61,6 +61,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--catalog", type=Path, default=ROOT / "actuators" / "catalog.json")
     ap.add_argument("--poses", type=Path, help='JSON: {"poses": [{"name": .., "q_deg": {joint: deg}}]}')
     ap.add_argument("--pose-set", type=Path, help='realistic contact poses: {"poses": [{"name", "contact": [feet], "q_deg", "balance": "auto"}]}; see poses/')
+    ap.add_argument("--cop-excursion", type=float, help="single-support CoP shift, fraction of the half-sole (default: the pose set's cop_excursion, else 0)")
     ap.add_argument("--required", choices=["auto", "envelope", "realistic"], default="auto",
                     help="which result becomes required_torque_nm (auto: realistic when --pose-set is given)")
     ap.add_argument("--mass", choices=["auto", "parts"], default="auto",
@@ -86,7 +87,9 @@ def main(argv: list[str] | None = None) -> int:
     catalog = sizing.load_catalog(a.catalog)
     overrides = json.loads(a.overrides.read_text()) if a.overrides else None
     model = sizing.build_model(spec, catalog, overrides, a.origins, a.mass)
-    pose_set = json.loads(a.pose_set.read_text())["poses"] if a.pose_set else None
+    ps_doc = json.loads(a.pose_set.read_text()) if a.pose_set else {}
+    pose_set = ps_doc.get("poses")
+    cop_exc = a.cop_excursion if a.cop_excursion is not None else ps_doc.get("cop_excursion", 0.0)
     poses = json.loads(a.poses.read_text())["poses"] if a.poses else []
     traj = json.loads(a.trajectory.read_text()) if a.trajectory else None
     mj = None
@@ -94,7 +97,8 @@ def main(argv: list[str] | None = None) -> int:
         mj = mujoco_torques(model, a.mjcf, poses, traj)
     opts = sizing.Options(basis=a.basis, sweep=not a.no_sweep, steps=a.steps, stances=a.stance,
                           verified_only=a.verified_only, balance=not a.no_balance,
-                          max_poses=a.max_poses, overrides=overrides, required_from=a.required)
+                          max_poses=a.max_poses, overrides=overrides, required_from=a.required,
+                          cop_excursion=cop_exc)
 
     def rel(p):
         if p is None:

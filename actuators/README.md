@@ -28,32 +28,32 @@
 
 ## Official CAD (STEP) files
 
-None of these has been downloaded. Each download needs the user's approval for that file (filename, source, size). File sizes are not shown on the download pages. Files go in `actuators/step/` (git-ignored) until their licence is checked.
+None of these has been downloaded. Each download needs the user's approval for that file (filename, source, size). The download pages do not show sizes; the sizes below are the `Content-Length` the server reports to a header-only request (checked 2026-12-14, decimal MB). Files go in `actuators/step/` (git-ignored) until their licence is checked.
 
 MyActuator offers one zip per model on [downloads-xseries](https://www.myactuator.com/downloads-xseries) and [downloads-rhseries](https://www.myactuator.com/downloads-rhseries), labelled "2D/3D files" and/or "Motor Parameter". The pages do not list the zip contents, so whether each holds a STEP is unconfirmed. No licence or redistribution terms are stated.
 
-| Model | Catalog id | File (suggested name) | URL |
-|---|---|---|---|
-| RMD-X4-P36-36-E-L | `myactuator-x4-36-l` | `RMD-X4-P36-36-E-L 261019.zip` | https://www.myactuator.com/_files/archives/cab28a_8106ede9e38f497b8c12545bab3f95d5.zip |
-| RMD-X4-P36-36 (V4, discontinued) | — | `RMD-X4-P36-36 260920.zip` | https://www.myactuator.com/_files/archives/cab28a_dcb58d860356468d817e06ffe8d248af.zip |
-| RMD-X6-P20-60 | `myactuator-x6-60` | `RMD-X6-P20-60 260920.zip` | https://www.myactuator.com/_files/archives/cab28a_4231acdf891b41f3a56bb690f4c1d312.zip |
-| RMD-X6-P20-50-E-L | — | `RMD-X6-P20-50-E-L 260924.zip` | https://www.myactuator.com/_files/archives/cab28a_395a011ea54e461ea4697ffc610bb76a.zip |
-| RMD-X8-P20-120 | `myactuator-x8-120` | `X8-120 Motor Parameter 260920.zip` | https://www.myactuator.com/_files/archives/cab28a_2f52d96407934978a1b0e6c98b33a928.zip |
-| RMD-X8-P20-150-E | — | `RMD-X8-P20-150-E 260920.zip` | https://www.myactuator.com/_files/archives/cab28a_8d855def8bc84e318cea8983d2665b58.zip |
-| RMD-X10-P20-200-E | `myactuator-x10-200` | `RMD-X10-P20-200-E V4.1 260920.zip` | https://www.myactuator.com/_files/archives/cab28a_42e41abf73914f2dac51dcf8decf200b.zip |
-| RH-14-100-E-N-D | — | `RH-14-100-E-N-D 260805.zip` | https://www.myactuator.com/_files/archives/cab28a_80d85177821b4840859a3f2f79269182.zip |
-| RH-17-100-E-B-D | — | `RH-17-100-E-B-D 260805.zip` | https://www.myactuator.com/_files/archives/cab28a_e83c5096831240dbb0f680b9f6b2cfeb.zip |
-| RH-20-100-E-B-D | — | `RH-20-100-E-B-D 260805.zip` | https://www.myactuator.com/_files/archives/cab28a_5ebf837a05c14a718f4c6611666c03ad.zip |
-| RH-25-100-E-B-D | `myactuator-rh-25` | `RH-25-100-E-B-D 260805.zip` | https://www.myactuator.com/_files/archives/cab28a_bc732701dadf4512a0d917ecaab12747.zip |
-| RMD-X12-P20-320, RH-32 | `myactuator-x12-320`, `myactuator-rh-32` | none offered | — |
+| Model | Catalog id | File (suggested name) | Size | URL |
+|---|---|---|---|---|
+| RMD-X4-P36-36-E-L | `myactuator-x4-36-l` | `RMD-X4-P36-36-E-L 261019.zip` | 4.4 MB | https://www.myactuator.com/_files/archives/cab28a_8106ede9e38f497b8c12545bab3f95d5.zip |
+| RMD-X4-P36-36 (V4, discontinued) | — | `RMD-X4-P36-36 260920.zip` | 2.0 MB | https://www.myactuator.com/_files/archives/cab28a_dcb58d860356468d817e06ffe8d248af.zip |
+| RMD-X6-P20-60 | `myactuator-x6-60` | `RMD-X6-P20-60 260920.zip` | 2.4 MB | https://www.myactuator.com/_files/archives/cab28a_4231acdf891b41f3a56bb690f4c1d312.zip |
+| RMD-X6-P20-50-E-L | — | `RMD-X6-P20-50-E-L 260924.zip` | 5.1 MB | https://www.myactuator.com/_files/archives/cab28a_395a011ea54e461ea4697ffc610bb76a.zip |
+| RMD-X8-P20-120 | `myactuator-x8-120` | `X8-120 Motor Parameter 260920.zip` | 3.2 MB | https://www.myactuator.com/_files/archives/cab28a_2f52d96407934978a1b0e6c98b33a928.zip |
+| RMD-X8-P20-150-E | — | `RMD-X8-P20-150-E 260920.zip` | 4.2 MB | https://www.myactuator.com/_files/archives/cab28a_8d855def8bc84e318cea8983d2665b58.zip |
+| RMD-X10-P20-200-E | `myactuator-x10-200` | `RMD-X10-P20-200-E V4.1 260920.zip` | 7.7 MB | https://www.myactuator.com/_files/archives/cab28a_42e41abf73914f2dac51dcf8decf200b.zip |
+| RH-14-100-E-N-D | — | `RH-14-100-E-N-D 260805.zip` | 29.6 MB | https://www.myactuator.com/_files/archives/cab28a_80d85177821b4840859a3f2f79269182.zip |
+| RH-17-100-E-B-D | — | `RH-17-100-E-B-D 260805.zip` | 32.8 MB | https://www.myactuator.com/_files/archives/cab28a_e83c5096831240dbb0f680b9f6b2cfeb.zip |
+| RH-20-100-E-B-D | — | `RH-20-100-E-B-D 260805.zip` | 38.5 MB | https://www.myactuator.com/_files/archives/cab28a_5ebf837a05c14a718f4c6611666c03ad.zip |
+| RH-25-100-E-B-D | `myactuator-rh-25` | `RH-25-100-E-B-D 260805.zip` | 32.7 MB | https://www.myactuator.com/_files/archives/cab28a_bc732701dadf4512a0d917ecaab12747.zip |
+| RMD-X12-P20-320, RH-32 | `myactuator-x12-320`, `myactuator-rh-32` | none offered | — | — |
 
-Manuals and protocols (PDF bundles): [X V4 protocol + manual](https://www.myactuator.com/_files/archives/cab28a_a5b8b24b40ac4f6d87bae373b0de459a.zip), [X V4.1 protocol + 2026 catalogue](https://www.myactuator.com/_files/archives/cab28a_0316582549cf4af7942242e05309227c.zip), [RH dual-encoder protocol + manual](https://www.myactuator.com/_files/archives/cab28a_be98b58973d34f7aaa50bdf3f2aa12ed.zip).
+Manuals and protocols (PDF bundles): [X V4 protocol + manual, 4.8 MB](https://www.myactuator.com/_files/archives/cab28a_a5b8b24b40ac4f6d87bae373b0de459a.zip), [X V4.1 protocol + 2026 catalogue, 4.9 MB](https://www.myactuator.com/_files/archives/cab28a_0316582549cf4af7942242e05309227c.zip), [RH dual-encoder protocol + manual, 10.4 MB](https://www.myactuator.com/_files/archives/cab28a_be98b58973d34f7aaa50bdf3f2aa12ed.zip).
 
 Serial-bus servos:
 
-| Model | Catalog id | Source | URL |
-|---|---|---|---|
-| ROBOTIS XL330-M288-T | `servo-6kgcm` | official STP | https://www.robotis.com/service/download.php?no=1987 |
-| ROBOTIS XL430-W250-T (not in catalog) | — | official STEP | https://www.robotis.com/service/download.php?no=773 |
-| Feetech STS3215 | `servo-30kgcm`, `servo-20kgcm` | **reseller** (Waveshare) STEP zip; Feetech publishes drawings and PDFs only | https://files.waveshare.com/upload/5/59/ST3215-3D.zip |
-| Feetech STS3250 | `feetech-sts3250` | none found | — |
+| Model | Catalog id | Source | Size | URL |
+|---|---|---|---|---|
+| ROBOTIS XL330-M288-T | `servo-6kgcm` | official STP | not reported (link answers with a redirect page) | https://www.robotis.com/service/download.php?no=1987 |
+| ROBOTIS XL430-W250-T (not in catalog) | — | official STEP | not reported | https://www.robotis.com/service/download.php?no=773 |
+| Feetech STS3215 | `servo-30kgcm`, `servo-20kgcm` | **reseller** (Waveshare) STEP zip; Feetech publishes drawings and PDFs only | 0.57 MB | https://files.waveshare.com/upload/5/59/ST3215-3D.zip |
+| Feetech STS3250 | `feetech-sts3250` | none found | — | — |

@@ -301,7 +301,7 @@
         40
       ],
       "actuator": "myactuator-x8-120",
-      "required_torque_nm": 0.0
+      "required_torque_nm": 6.472
     },
     {
       "name": "hip_roll_left_mount",
@@ -339,7 +339,7 @@
         45
       ],
       "actuator": "myactuator-x8-120",
-      "required_torque_nm": 25.114
+      "required_torque_nm": 31.259
     },
     {
       "name": "hip_pitch_left_mount",
@@ -377,7 +377,7 @@
         30
       ],
       "actuator": "myactuator-x12-320",
-      "required_torque_nm": 6.019
+      "required_torque_nm": 11.453
     },
     {
       "name": "knee_left_mount",
@@ -453,7 +453,7 @@
         40
       ],
       "actuator": "myactuator-x8-120",
-      "required_torque_nm": 7.393
+      "required_torque_nm": 22.501
     },
     {
       "name": "ankle_roll_left_mount",
@@ -491,7 +491,7 @@
         25
       ],
       "actuator": "myactuator-x4-36-l",
-      "required_torque_nm": 2.05
+      "required_torque_nm": 9.951
     },
     {
       "name": "hip_yaw_right_mount",
@@ -529,7 +529,7 @@
         40
       ],
       "actuator": "myactuator-x8-120",
-      "required_torque_nm": 0.0
+      "required_torque_nm": 6.472
     },
     {
       "name": "hip_roll_right_mount",
@@ -567,7 +567,7 @@
         25
       ],
       "actuator": "myactuator-x8-120",
-      "required_torque_nm": 25.114
+      "required_torque_nm": 31.259
     },
     {
       "name": "hip_pitch_right_mount",
@@ -605,7 +605,7 @@
         30
       ],
       "actuator": "myactuator-x12-320",
-      "required_torque_nm": 6.019
+      "required_torque_nm": 11.453
     },
     {
       "name": "knee_right_mount",
@@ -681,7 +681,7 @@
         40
       ],
       "actuator": "myactuator-x8-120",
-      "required_torque_nm": 7.393
+      "required_torque_nm": 22.501
     },
     {
       "name": "ankle_roll_right_mount",
@@ -719,7 +719,7 @@
         25
       ],
       "actuator": "myactuator-x4-36-l",
-      "required_torque_nm": 2.05
+      "required_torque_nm": 9.951
     }
   ],
   "assets": {
