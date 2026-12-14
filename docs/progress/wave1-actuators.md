@@ -123,7 +123,8 @@ Arms (envelope = realistic for a fixed base): STS3250 for shoulder pitch (1.41×
 ## Next
 - [ ] Size from a motion: E2 gait trajectory (`--trajectory`) or S's MJCF (`--mjcf`). This covers yaw axes and dynamics.
 - [ ] Humanoid spec (H) with a humanoid pose set; torso loads on hips and knees
-- [ ] Re-size the biped once B2 applies actuator changes
+- [x] Checked B2's revised legs (wave2/biped-rev @1938548): every joint passes the realistic set; hip roll is tightest at 1.59×. Summary in REPORT.md; `examples/biped-rev.overrides.json` added.
+- [ ] Regenerate `out/biped.*` with `biped-rev.overrides.json` once the revised legs reach feat/portal-ui
 
 ## Open questions
 1. Should the realistic set (not the envelope) be the contract for `required_torque_nm` on legged robots? It is the engine's default when a pose set is given.

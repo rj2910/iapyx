@@ -29,6 +29,21 @@ Each single-support pose is also checked with the centre of pressure (CoP) moved
 
 Net effect of the recommendations: every leg actuator is verified (no X12-320), the robot is about **2.7 kg lighter** (−1.34 kg per leg), and every joint has at least 1.9× on rated torque in the realistic set. The engine's own `recommended` field in the JSON uses a simpler rule (keep the current actuator if it passes, otherwise the lightest verified one that passes). This table adds judgement for walking dynamics and the coming torso. The loads were computed with the current actuators. The recommended set is lighter overall, so most loads drop when re-sized; check again once B2 updates the spec.
 
+### Revised legs (wave2/biped-rev @1938548, not yet on feat/portal-ui)
+
+Workstream B2 applied most of the recommendations: X10-200 at hip pitch and knee, X6-60 at ankle roll, and a spherical hip. The sole is now centred 25 mm behind the ankle, and the mass is 23.5 kg. Same pose set; sole from [`examples/biped-rev.overrides.json`](examples/biped-rev.overrides.json). All 45 poses are valid.
+
+| Joint | Envelope N·m | Realistic N·m (pose) | Actuator, rated margin | Status |
+|---|---|---|---|---|
+| hip_yaw | 36.6–38.4 | 6.4 (single leg, knee 30°, CoP at heel) | X8-120, 6.75× | pass (X6-60 would give 3.1×) |
+| hip_roll | 37.4–40.4 | 27.1 (single leg, knee 30°, CoP at edge) | X8-120, **1.59×** | pass, tightest joint |
+| hip_pitch | 35.5–36.5 | 14.7 (mid-stance, CoP at toe) | X10-200, 4.1× | pass |
+| knee | 56.0–56.5 | 15.6 (single leg, knee 30°, CoP at heel) | X10-200, 3.9× | pass (envelope 1.06×) |
+| ankle_pitch | 30.9–31.0 | 17.4 (single leg, CoP at heel) | X8-120, 2.5× | pass |
+| ankle_roll | 12.7 | 8.7 (single leg, CoP at edge) | X6-60, 2.3× | pass |
+
+B2 reported hip yaw at 1.23–1.31×, hip roll at 1.27× and knee at 1.43×. Those came from the Wave 1 engine (3f6669d), which has no realistic set and uses the balanced envelope only. They are close to the envelope column here.
+
 ## Two arms (spec `bimanual`, 1.24 kg, 0.2 kg per hand) and the single arm (spec `arm`, 0.53 kg, 0.25 kg payload)
 
 These arms have fixed bases, so the sweep over joint limits is the realistic case. The worst case is the arm stretched out horizontally with its payload.

@@ -1,0 +1,7 @@
+{
+  "_source": "cad/templates/biped.py on wave2/biped-rev @1938548: FOOT_L 220, FOOT_W 110, FOOT_X -25 (sole centre 25 mm behind the ankle axis), legs at y = +-100. Use this instead of biped.overrides.json once the revised legs are merged.",
+  "feet": {
+    "foot_left": {"size_mm": [220, 110], "center_mm": [-25, 100]},
+    "foot_right": {"size_mm": [220, 110], "center_mm": [-25, -100]}
+  }
+}
