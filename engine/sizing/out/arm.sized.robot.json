@@ -1,0 +1,370 @@
+{
+  "spec_version": "0.1",
+  "id": "arm",
+  "name": "Bench sorting arm",
+  "morphology": "arm",
+  "description": "4-joint tabletop arm with a 2-finger gripper (cad/arm.py), in its demo pose.",
+  "requirements": {
+    "task": "Sort small parts from a tray into two bins",
+    "payload_kg": 0.25,
+    "reach_mm": 300,
+    "precision_mm": 3,
+    "budget_usd": 350,
+    "torque_margin_target": 1.5
+  },
+  "parts": [
+    {
+      "label": "base_plate",
+      "name": "Base plate",
+      "layer": "structure",
+      "side": "center",
+      "printed": {
+        "material": "PLA",
+        "grams": 95,
+        "hours": 4.1
+      }
+    },
+    {
+      "label": "turntable",
+      "name": "Turntable",
+      "layer": "structure",
+      "printed": {
+        "material": "PLA",
+        "grams": 70,
+        "hours": 3.2
+      }
+    },
+    {
+      "label": "motor_base",
+      "name": "Base yaw servo",
+      "layer": "actuators",
+      "actuator": "servo-20kgcm",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "shoulder_bracket",
+      "name": "Shoulder bracket",
+      "layer": "structure",
+      "printed": {
+        "material": "PLA",
+        "grams": 60,
+        "hours": 2.8
+      }
+    },
+    {
+      "label": "motor_shoulder",
+      "name": "Shoulder servo",
+      "layer": "actuators",
+      "actuator": "servo-30kgcm",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "link_upper",
+      "name": "Upper link",
+      "layer": "links",
+      "printed": {
+        "material": "PLA",
+        "grams": 48,
+        "hours": 2.3
+      }
+    },
+    {
+      "label": "motor_elbow",
+      "name": "Elbow servo",
+      "layer": "actuators",
+      "actuator": "servo-20kgcm",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "link_forearm",
+      "name": "Forearm",
+      "layer": "links",
+      "printed": {
+        "material": "PLA",
+        "grams": 36,
+        "hours": 1.9
+      }
+    },
+    {
+      "label": "motor_wrist",
+      "name": "Wrist servo",
+      "layer": "actuators",
+      "actuator": "servo-6kgcm",
+      "cad_fidelity": "proxy"
+    },
+    {
+      "label": "link_wrist",
+      "name": "Wrist link",
+      "layer": "links",
+      "printed": {
+        "material": "PLA",
+        "grams": 12,
+        "hours": 0.7
+      }
+    },
+    {
+      "label": "gripper_palm",
+      "name": "Gripper palm",
+      "layer": "gripper",
+      "printed": {
+        "material": "PLA",
+        "grams": 14,
+        "hours": 0.8
+      }
+    },
+    {
+      "label": "finger_left",
+      "name": "Left finger",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PLA",
+        "grams": 5,
+        "hours": 0.4
+      }
+    },
+    {
+      "label": "finger_right",
+      "name": "Right finger",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PLA",
+        "grams": 5,
+        "hours": 0.4
+      }
+    }
+  ],
+  "joints": [
+    {
+      "name": "base_yaw",
+      "type": "revolute",
+      "parent": "base_plate",
+      "child": "turntable",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        0,
+        0,
+        20
+      ],
+      "limits_deg": [
+        -170,
+        170
+      ],
+      "actuator": "servo-20kgcm",
+      "required_torque_nm": 0.0
+    },
+    {
+      "name": "base_motor_mount",
+      "type": "fixed",
+      "parent": "base_plate",
+      "child": "motor_base",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        0,
+        0,
+        50
+      ]
+    },
+    {
+      "name": "turntable_bracket",
+      "type": "fixed",
+      "parent": "turntable",
+      "child": "shoulder_bracket",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        0,
+        0,
+        50
+      ]
+    },
+    {
+      "name": "shoulder_motor_mount",
+      "type": "fixed",
+      "parent": "shoulder_bracket",
+      "child": "motor_shoulder",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "name": "shoulder_pitch",
+      "type": "revolute",
+      "parent": "shoulder_bracket",
+      "child": "link_upper",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        0,
+        0,
+        90
+      ],
+      "limits_deg": [
+        -10,
+        120
+      ],
+      "actuator": "servo-30kgcm",
+      "required_torque_nm": 1.216
+    },
+    {
+      "name": "elbow_motor_mount",
+      "type": "fixed",
+      "parent": "link_upper",
+      "child": "motor_elbow",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        67.6,
+        0,
+        235.0
+      ]
+    },
+    {
+      "name": "elbow_pitch",
+      "type": "revolute",
+      "parent": "link_upper",
+      "child": "link_forearm",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        67.6,
+        0,
+        235.0
+      ],
+      "limits_deg": [
+        -135,
+        135
+      ],
+      "actuator": "servo-20kgcm",
+      "required_torque_nm": 0.573
+    },
+    {
+      "name": "wrist_motor_mount",
+      "type": "fixed",
+      "parent": "link_forearm",
+      "child": "motor_wrist",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        202.8,
+        0,
+        198.8
+      ]
+    },
+    {
+      "name": "wrist_pitch",
+      "type": "revolute",
+      "parent": "link_forearm",
+      "child": "link_wrist",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        202.8,
+        0,
+        198.8
+      ],
+      "limits_deg": [
+        -120,
+        120
+      ],
+      "actuator": "servo-6kgcm",
+      "required_torque_nm": 0.137
+    },
+    {
+      "name": "wrist_palm",
+      "type": "fixed",
+      "parent": "link_wrist",
+      "child": "gripper_palm",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_mm": [
+        215.7,
+        0,
+        150.5
+      ]
+    },
+    {
+      "name": "finger_left_slide",
+      "type": "prismatic",
+      "parent": "gripper_palm",
+      "child": "finger_left",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_mm": [
+        215.7,
+        18,
+        150.5
+      ],
+      "limits_deg": [
+        0,
+        15
+      ],
+      "actuator": "servo-6kgcm",
+      "required_torque_nm": 0.3
+    },
+    {
+      "name": "finger_right_slide",
+      "type": "prismatic",
+      "parent": "gripper_palm",
+      "child": "finger_right",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "origin_mm": [
+        215.7,
+        -18,
+        150.5
+      ],
+      "limits_deg": [
+        0,
+        15
+      ]
+    }
+  ],
+  "assets": {
+    "cad_module": "cad/arm.py",
+    "glb": "portal/public/models/arm.glb"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "robot": "arm",
+  "torque_margin_target": 1.5,
+  "basis": "rated",
+  "stances": [
+    "base_plate"
+  ],
+  "poses_evaluated": 2745,
+  "total_mass_kg": 0.528,
+  "payload": [
+    {
+      "part": "gripper_palm",
+      "kg": 0.25,
+      "at_mm": [
+        215.7,
+        0.0,
+        150.5
+      ]
+    }
+  ],
+  "warnings": [],
+  "joints": [
+    {
+      "joint": "base_yaw",
+      "type": "revolute",
+      "actuator": "servo-20kgcm",
+      "demo_value_in_spec": 0.5,
+      "worst_pose": "zero",
+      "worst_q_deg": {},
+      "stance": "base_plate",
+      "method": "static_point_mass",
+      "required_torque_nm": 0.0,
+      "zero_pose_nm": 0.0,
+      "bound_nm": 1.6205,
+      "capacity_nm": 0.64,
+      "capacity_basis": "rated",
+      "margin": null,
+      "status": "pass",
+      "peak_margin": null,
+      "note": "no gravity load in any pose (axis parallel to gravity?): size it from a trajectory or MuJoCo",
+      "suggestion": "servo-6kgcm"
+    },
+    {
+      "joint": "shoulder_pitch",
+      "type": "revolute",
+      "actuator": "servo-30kgcm",
+      "demo_value_in_spec": 2.13,
+      "worst_pose": "sweep",
+      "worst_q_deg": {
+        "base_yaw": -56.67,
+        "shoulder_pitch": 76.67,
+        "elbow_pitch": -90.0,
+        "wrist_pitch": -80.0
+      },
+      "stance": "base_plate",
+      "method": "static_point_mass",
+      "required_torque_nm": 1.2163,
+      "zero_pose_nm": 0.7404,
+      "bound_nm": 1.2388,
+      "capacity_nm": 0.98,
+      "capacity_basis": "rated",
+      "margin": 0.806,
+      "status": "fail",
+      "peak_margin": 2.417,
+      "suggestion": "myactuator-x4-36-l"
+    },
+    {
+      "joint": "elbow_pitch",
+      "type": "revolute",
+      "actuator": "servo-20kgcm",
+      "demo_value_in_spec": 1.1,
+      "worst_pose": "sweep",
+      "worst_q_deg": {
+        "shoulder_pitch": -10.0,
+        "wrist_pitch": -80.0
+      },
+      "stance": "base_plate",
+      "method": "static_point_mass",
+      "required_torque_nm": 0.5731,
+      "zero_pose_nm": 0.4625,
+      "bound_nm": 0.5812,
+      "capacity_nm": 0.64,
+      "capacity_basis": "rated",
+      "margin": 1.117,
+      "status": "fail",
+      "peak_margin": 3.333,
+      "suggestion": "servo-30kgcm"
+    },
+    {
+      "joint": "wrist_pitch",
+      "type": "revolute",
+      "actuator": "servo-6kgcm",
+      "demo_value_in_spec": 0.35,
+      "worst_pose": "sweep",
+      "worst_q_deg": {
+        "base_yaw": -170.0,
+        "elbow_pitch": -135.0,
+        "wrist_pitch": -120.0
+      },
+      "stance": "base_plate",
+      "method": "static_point_mass",
+      "required_torque_nm": 0.1373,
+      "zero_pose_nm": 0.0354,
+      "bound_nm": 0.1391,
+      "capacity_nm": 0.52,
+      "capacity_basis": "peak",
+      "margin": 3.787,
+      "status": "pass",
+      "suggestion": "servo-6kgcm"
+    },
+    {
+      "joint": "finger_left_slide",
+      "type": "prismatic",
+      "actuator": "servo-6kgcm",
+      "demo_value_in_spec": 0.3,
+      "worst_pose": "sweep",
+      "worst_q_deg": {
+        "base_yaw": -113.33,
+        "shoulder_pitch": 98.33,
+        "elbow_pitch": -135.0,
+        "wrist_pitch": 120.0
+      },
+      "stance": "base_plate",
+      "axial_force_n": 0.0,
+      "status": "not_sized",
+      "note": "prismatic: gravity load along the axis only; grip force and transmission are not modelled"
+    },
+    {
+      "joint": "finger_right_slide",
+      "type": "prismatic",
+      "actuator": null,
+      "demo_value_in_spec": null,
+      "worst_pose": "sweep",
+      "worst_q_deg": {
+        "base_yaw": -113.33,
+        "shoulder_pitch": 98.33,
+        "elbow_pitch": -135.0,
+        "wrist_pitch": 120.0
+      },
+      "stance": "base_plate",
+      "axial_force_n": 0.0,
+      "status": "not_sized",
+      "note": "prismatic: gravity load along the axis only; grip force and transmission are not modelled"
+    }
+  ]
+}
