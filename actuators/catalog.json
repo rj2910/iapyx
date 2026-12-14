@@ -3,170 +3,324 @@
   "actuators": [
     {
       "id": "servo-30kgcm",
-      "vendor": "Generic",
-      "model": "Serial bus servo, 30 kg·cm class",
+      "vendor": "Feetech",
+      "model": "STS3215 12 V (ST-3215-C018)",
       "kind": "serial_bus_servo",
       "peak_torque_nm": 2.94,
-      "rated_torque_nm": 2.94,
-      "mass_kg": 0.07,
+      "rated_torque_nm": 0.98,
+      "rated_speed_rpm": 45,
+      "mass_kg": 0.055,
       "size_mm": {
-        "diameter": 40,
-        "length": 54
+        "diameter": 35,
+        "length": 45.2
       },
+      "voltage_v": 12,
       "comms": [
         "ttl_bus"
       ],
       "encoders": "single",
+      "cad": {
+        "source_url": "https://files.waveshare.com/upload/5/59/ST3215-3D.zip",
+        "license_note": "No STEP on feetechrc.com; Waveshare (reseller) STEP zip, licence not stated; not downloaded"
+      },
       "sources": [
-        "Class value used by the portal demo; replace with a specific model's datasheet"
+        "https://www.feetechrc.com/525603",
+        "https://www.waveshare.com/wiki/ST3215_Servo"
       ],
-      "verified": false
+      "verified": true,
+      "notes": "Id kept for spec/examples/arm.robot.json (was a generic 30 kg·cm class). Datasheet: stall 30 kg·cm @12 V, rated 10 kg·cm @12 V, 0.222 s/60° @12 V (=45 rpm, rpm stated by Waveshare), 55 g, box 45.2 x 24.7 x 35 mm (size_mm is a bounding cylinder for proxies), 12-bit magnetic encoder, half-duplex TTL serial up to 1 Mbps, 25T spline horn. Gear ratio not stated."
     },
     {
       "id": "servo-20kgcm",
-      "vendor": "Generic",
-      "model": "Serial bus servo, 20 kg·cm class",
+      "vendor": "Feetech",
+      "model": "STS3215 7.4 V (ST-3215-C001)",
       "kind": "serial_bus_servo",
-      "peak_torque_nm": 1.96,
-      "rated_torque_nm": 1.96,
-      "mass_kg": 0.06,
+      "peak_torque_nm": 1.91,
+      "rated_torque_nm": 0.64,
+      "rated_speed_rpm": 42,
+      "mass_kg": 0.055,
       "size_mm": {
-        "diameter": 40,
-        "length": 54
+        "diameter": 35,
+        "length": 45.2
       },
+      "voltage_v": 7.4,
       "comms": [
         "ttl_bus"
       ],
       "encoders": "single",
+      "cad": {
+        "source_url": "https://files.waveshare.com/upload/5/59/ST3215-3D.zip",
+        "license_note": "Same body as the 12 V STS3215; reseller STEP, licence not stated; not downloaded"
+      },
       "sources": [
-        "Class value used by the portal demo; replace with a specific model's datasheet"
+        "https://www.feetechrc.com/74v-19-kgcm-plastic-case-metal-tooth-magnetic-code-double-axis-ttl-series-steering-gear"
       ],
-      "verified": false
+      "verified": true,
+      "notes": "Id kept for spec/examples/arm.robot.json (was a generic 20 kg·cm class). Torque is quoted at 6 V (operating 6-7.4 V): stall 19.5 kg·cm, rated 6.5 kg·cm, 0.238 s/60° (=42 rpm derived). Feetech's category listing says 16.5 kg·cm for the same part; the detail page's 19.5 is used here. 55 g, box 45.2 x 24.7 x 35 mm."
     },
     {
       "id": "servo-6kgcm",
-      "vendor": "Generic",
-      "model": "Serial bus servo, 6 kg·cm class",
+      "vendor": "ROBOTIS",
+      "model": "Dynamixel XL330-M288-T",
       "kind": "serial_bus_servo",
-      "peak_torque_nm": 0.59,
-      "rated_torque_nm": 0.59,
-      "mass_kg": 0.03,
+      "gear_ratio": 288.4,
+      "peak_torque_nm": 0.52,
+      "rated_speed_rpm": 103,
+      "mass_kg": 0.018,
       "size_mm": {
-        "diameter": 30,
-        "length": 40
+        "diameter": 26,
+        "length": 34
       },
+      "voltage_v": 5,
+      "comms": [
+        "ttl_bus"
+      ],
+      "encoders": "single",
+      "cad": {
+        "source_url": "https://www.robotis.com/service/download.php?no=1987",
+        "license_note": "Official ROBOTIS STP; not downloaded; check terms before committing"
+      },
+      "sources": [
+        "https://docs.robotis.com/docs/dxl/model_reference/x_series/xl_series/xl330-m288/",
+        "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/"
+      ],
+      "verified": true,
+      "notes": "Id kept for spec/examples/arm.robot.json (was a generic 6 kg·cm class). Stall 0.52 N·m @5.0 V (0.42 @3.7 V, 0.60 @6.0 V); no continuous torque published, so sizing falls back to stall torque for this one. No-load 103 rpm @5 V. 18 g, 20 x 34 x 26 mm, 12-bit AS5601 encoder, TTL multidrop."
+    },
+    {
+      "id": "feetech-sts3250",
+      "vendor": "Feetech",
+      "model": "STS3250 (ST-3250-C001)",
+      "kind": "serial_bus_servo",
+      "peak_torque_nm": 4.9,
+      "rated_torque_nm": 1.57,
+      "rated_speed_rpm": 75,
+      "mass_kg": 0.0745,
+      "size_mm": {
+        "diameter": 35,
+        "length": 45.2
+      },
+      "voltage_v": 12,
       "comms": [
         "ttl_bus"
       ],
       "encoders": "single",
       "sources": [
-        "Class value used by the portal demo; replace with a specific model's datasheet"
+        "https://www.feetechrc.com/562636"
       ],
-      "verified": false
+      "verified": true,
+      "notes": "Stall 50 kg·cm @12 V, rated 16 kg·cm @12 V, 0.133 s/60° @12 V (=75 rpm derived), 74.5 g, box 45.22 x 24.72 x 35 mm (STS3215 footprint), 12-bit magnetic encoder, 25T spline. No official STEP found."
     },
     {
       "id": "myactuator-x4-36-l",
       "vendor": "MyActuator",
-      "model": "RMD-X4-36-L (X4-P36)",
+      "model": "RMD-X4-P36-36-E-L (V4.1)",
       "kind": "planetary",
       "gear_ratio": 36,
       "peak_torque_nm": 34,
+      "rated_torque_nm": 10.5,
+      "rated_speed_rpm": 83,
       "mass_kg": 0.36,
       "size_mm": {
         "diameter": 55,
         "length": 61
       },
+      "voltage_v": 24,
       "comms": [
         "can",
         "ethercat"
       ],
       "encoders": "dual",
+      "mount": {
+        "output_bolt_circle_mm": 26,
+        "output_bolts": 6,
+        "bolt_size": "M3"
+      },
       "cad": {
-        "license_note": "STEP available from MyActuator / resellers; download only with user approval; check redistribution before committing"
+        "source_url": "https://www.myactuator.com/_files/archives/cab28a_8106ede9e38f497b8c12545bab3f95d5.zip?dn=RMD-X4-P36-36-E-L%20261019.zip",
+        "license_note": "Official zip (spec + 3D files); not downloaded; redistribution terms not stated"
       },
       "sources": [
-        "Seller listing screenshot shared by the user, 2026-12-13 (unverified)"
+        "https://www.myactuator.com/x4-36-l-details (Technical Parameters tab, read 2026-12-13)",
+        "Spec sheet image on that page: https://static.wixstatic.com/media/cab28a_19128f5105a6416e81fbaa8669e0e072~mv2.jpg",
+        "https://www.robotshop.com/products/myactuator-rmd-x4-p36-36-e-bldc-actuator-361-planetary-reduction-ethercat (34 N·m peak, reseller)"
       ],
-      "verified": false,
-      "notes": "Specs from a marketplace listing; confirm against the official datasheet before use. Listing prices (~$84-92) looked far too low and are not recorded."
+      "verified": true,
+      "notes": "MyActuator's sheet gives no peak-torque row. peak_torque_nm = 34 N·m as listed by resellers, lower than Kt x stall current from the official sheet (1.8 N·m/A rms x 21.2 A rms = 38 N·m). Size against rated_torque_nm for anything held continuously. Voltage range 20-55 V, no-load 111 rpm, backlash 15 arcmin, 17/18-bit dual encoder. Output flange 6 x M3 on PCD 26; housing PCD 48. The non-L X4-36 (V4) is marked discontinued."
+    },
+    {
+      "id": "myactuator-x6-60",
+      "vendor": "MyActuator",
+      "model": "RMD-X6-P20-60-E (V4)",
+      "kind": "planetary",
+      "gear_ratio": 19.612,
+      "peak_torque_nm": 60,
+      "rated_torque_nm": 20,
+      "rated_speed_rpm": 153,
+      "mass_kg": 0.82,
+      "size_mm": {
+        "diameter": 80,
+        "length": 67.5
+      },
+      "voltage_v": 48,
+      "comms": [
+        "can",
+        "ethercat"
+      ],
+      "encoders": "dual",
+      "mount": {
+        "output_bolt_circle_mm": 44,
+        "output_bolts": 12,
+        "bolt_size": "M4"
+      },
+      "cad": {
+        "source_url": "https://www.myactuator.com/_files/archives/cab28a_4231acdf891b41f3a56bb690f4c1d312.zip?dn=RMD-X6-P20-60%20260920.zip",
+        "license_note": "Official zip (2D/3D + motor parameters); not downloaded; redistribution terms not stated"
+      },
+      "sources": [
+        "https://www.myactuator.com/x6-60details (Technical Parameters tab, read 2026-12-13)",
+        "Spec sheet image on that page: https://static.wixstatic.com/media/cab28a_a89955bbb00943b1be91e1d18d68ff17~mv2.jpg"
+      ],
+      "verified": true,
+      "notes": "MyActuator's sheet gives no peak-torque row. peak_torque_nm = 60 N·m, the model designation; Kt x peak current (2.1 x 29.1 A rms = 61 N·m) agrees. Size against rated_torque_nm for anything held continuously. 20-55 V, no-load 176 rpm, backlash <=15 arcmin, crossed-roller output bearing. Output flange 12 x M4 on PCD 44; housing PCD 72.5. Good knee/hip-pitch class for a small humanoid."
     },
     {
       "id": "myactuator-x8-120",
       "vendor": "MyActuator",
-      "model": "RMD-X8-120 (X8-P20)",
+      "model": "RMD-X8-P20-120-E (V4)",
       "kind": "planetary",
-      "gear_ratio": 20,
-      "peak_torque_nm": 110,
+      "gear_ratio": 19.61,
+      "peak_torque_nm": 105,
+      "rated_torque_nm": 43,
+      "rated_speed_rpm": 127,
       "mass_kg": 1.4,
       "size_mm": {
         "diameter": 96,
         "length": 76
       },
+      "voltage_v": 48,
       "comms": [
         "can",
         "ethercat"
       ],
       "encoders": "dual",
+      "mount": {
+        "output_bolt_circle_mm": 55,
+        "output_bolts": 12,
+        "bolt_size": "M4"
+      },
       "cad": {
-        "license_note": "STEP available from MyActuator / resellers; download only with user approval; check redistribution before committing"
+        "source_url": "https://www.myactuator.com/_files/archives/cab28a_2f52d96407934978a1b0e6c98b33a928.zip?dn=X8-120%20Motor%20Parameter%20260920.zip",
+        "license_note": "Official zip; not downloaded; redistribution terms not stated"
       },
       "sources": [
-        "Seller listing screenshot shared by the user, 2026-12-13 (unverified)"
+        "https://www.myactuator.com/x8-120details (Technical Parameters tab, read 2026-12-13)",
+        "Spec sheet image on that page: https://static.wixstatic.com/media/cab28a_8a8aa59c39eb4ca3bc17a7ae2be9b9e4~mv2.jpg"
       ],
-      "verified": false,
-      "notes": "Specs from a marketplace listing; confirm against the official datasheet before use. Listing prices (~$84-92) looked far too low and are not recorded."
+      "verified": true,
+      "notes": "MyActuator's sheet gives no peak-torque row. peak_torque_nm = Kt x peak phase current from the official sheet (2.4 N·m/A x 43.8 A rms = 105 N·m); the model name and resellers say 120 N·m, the old catalog said 110. Size against rated_torque_nm for anything held continuously. 20-55 V, no-load 158 rpm, backlash <=15 arcmin. Output flange 12 x M4 on PCD 55; housing 10 x M3 on PCD 88."
+    },
+    {
+      "id": "myactuator-x10-200",
+      "vendor": "MyActuator",
+      "model": "RMD-X10-P20-200-E (V4.1)",
+      "kind": "planetary",
+      "gear_ratio": 20,
+      "peak_torque_nm": 200,
+      "rated_torque_nm": 60,
+      "rated_speed_rpm": 74,
+      "mass_kg": 1.64,
+      "size_mm": {
+        "diameter": 124,
+        "length": 63.5
+      },
+      "voltage_v": 48,
+      "comms": [
+        "can",
+        "ethercat"
+      ],
+      "encoders": "dual",
+      "mount": {
+        "output_bolt_circle_mm": 72,
+        "output_bolts": 12,
+        "bolt_size": "M5"
+      },
+      "cad": {
+        "source_url": "https://www.myactuator.com/_files/archives/cab28a_42e41abf73914f2dac51dcf8decf200b.zip?dn=RMD-X10-P20-200-E%20V4.1%20260920.zip",
+        "license_note": "Official zip; not downloaded; redistribution terms not stated"
+      },
+      "sources": [
+        "https://www.myactuator.com/x10-200-details (Technical Parameters tab, read 2026-12-13)",
+        "Spec sheet image on that page: https://static.wixstatic.com/media/cab28a_072b482dd3b04e75ad2693ed222c82f2~mv2.jpg"
+      ],
+      "verified": true,
+      "notes": "MyActuator's sheet gives no peak-torque row. peak_torque_nm = 200 N·m, the model designation (Kt x stall current, 5.1 x 56.6 A rms, would give 289 N·m, which saturation will not reach). Size against rated_torque_nm for anything held continuously. 20-55 V, no-load 80 rpm, backlash 15 arcmin, 12 mm hollow shaft. Output flange 12 x M5 on PCD 72; front mounting 16 x M4 on PCD 116.5."
     },
     {
       "id": "myactuator-x12-320",
       "vendor": "MyActuator",
-      "model": "RMD-X12-320 V4",
+      "model": "RMD-X12-P20-320-E",
       "kind": "planetary",
       "gear_ratio": 20,
       "peak_torque_nm": 320,
+      "rated_torque_nm": 85,
+      "rated_speed_rpm": 100,
       "mass_kg": 2.37,
       "size_mm": {
         "diameter": 124,
         "length": 85
       },
+      "voltage_v": 48,
       "comms": [
         "can",
         "ethercat"
       ],
       "encoders": "dual",
       "cad": {
-        "license_note": "STEP available from MyActuator / resellers; download only with user approval; check redistribution before committing"
+        "license_note": "No entry on myactuator.com downloads; download only with user approval"
       },
       "sources": [
-        "Seller listing screenshot shared by the user, 2026-12-13 (unverified)"
+        "Seller listing screenshot shared by the user, 2026-12-13",
+        "https://openelab.io/products/myactuator-rmd-x12-p20-actuator (reseller: 85 N·m rated, 320 peak, 100 rpm, 48 V, 2.37-2.4 kg)"
       ],
       "verified": false,
-      "notes": "Specs from a marketplace listing; confirm against the official datasheet before use. Listing prices (~$84-92) looked far too low and are not recorded."
+      "notes": "Not listed on myactuator.com (X product page and X downloads) as of 2026-12-13, so it could not be checked against an official source. Size from the listing."
     },
     {
       "id": "myactuator-rh-25",
       "vendor": "MyActuator",
-      "model": "RH-25 harmonic",
+      "model": "EPS-RH-25-100-E-N-D (harmonic, no brake)",
       "kind": "harmonic",
       "gear_ratio": 100,
-      "peak_torque_nm": 157,
+      "peak_torque_nm": 142,
+      "rated_torque_nm": 108,
+      "rated_speed_rpm": 25,
       "mass_kg": 2.42,
       "size_mm": {
         "diameter": 110,
         "length": 89.5
       },
+      "voltage_v": 48,
       "comms": [
         "can",
         "ethercat"
       ],
       "encoders": "dual",
+      "mount": {
+        "output_bolt_circle_mm": 77,
+        "output_bolts": 16,
+        "bolt_size": "M4"
+      },
       "cad": {
-        "license_note": "STEP available from MyActuator / resellers; download only with user approval; check redistribution before committing"
+        "source_url": "https://www.myactuator.com/_files/archives/cab28a_bc732701dadf4512a0d917ecaab12747.zip?dn=RH-25-100-E-B-D%20260805.zip",
+        "license_note": "Official zip (brake variant B-D); not downloaded; redistribution terms not stated"
       },
       "sources": [
-        "Seller listing screenshot shared by the user, 2026-12-13 (unverified)"
+        "https://www.myactuator.com/rh-25details (Technical Parameters tab, read 2026-12-13)",
+        "Spec sheet image on that page: https://static.wixstatic.com/media/cab28a_f2c07ace2dcc47a0ab9d87460e6f4856~mv2.jpg"
       ],
-      "verified": false,
-      "notes": "Specs from a marketplace listing; confirm against the official datasheet before use. Listing prices (~$84-92) looked far too low and are not recorded."
+      "verified": true,
+      "notes": "MyActuator's sheet gives no peak-torque row. peak_torque_nm = Kt x peak current from the official sheet (10.1 N·m/A x 14.1 A rms = 142 N·m); the old catalog's 157 came from a listing. Size against rated_torque_nm for anything held continuously. 20-55 V, no-load 30 rpm, backlash <=40 arcsec. Brake variant (-B-D) is 2.74 kg and 105.2 mm long. Output 16 x M4 on PCD 77; housing 8 x 4.5 mm through on PCD 102. 50:1 ratio on request."
     },
     {
       "id": "myactuator-rh-32",
@@ -186,13 +340,13 @@
       ],
       "encoders": "dual",
       "cad": {
-        "license_note": "STEP available from MyActuator / resellers; download only with user approval; check redistribution before committing"
+        "license_note": "No entry on myactuator.com downloads; download only with user approval"
       },
       "sources": [
         "Seller listing screenshot shared by the user, 2026-12-13 (unverified)"
       ],
       "verified": false,
-      "notes": "Specs from a marketplace listing; confirm against the official datasheet before use. Listing prices (~$84-92) looked far too low and are not recorded."
+      "notes": "Not listed on myactuator.com (RH series: RH-14, RH-17, RH-20, RH-25 only) as of 2026-12-13; could not be verified. Kept so the id stays valid."
     }
   ]
 }
