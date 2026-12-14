@@ -35,6 +35,22 @@ Results and recommendations for the example robots are in [REPORT.md](REPORT.md)
 - **Bound:** `bound_nm` is a pose-free upper limit, Σ m·g·(path length from the joint to the mass). The sweep result can never exceed it, and it gives a quick check for robots with too many joints to sweep.
 - **MuJoCo:** `uv run --with mujoco engine/sizing/size.py spec.json --mjcf robot.xml` runs `mj_inverse` over the same poses and trajectory frames, and the result replaces the static number (which stays in `static_required_nm`). MJCF joint names must match the spec's. This is meant for Wave 2, when MJCFs exist. It is tested on a one-joint pendulum only.
 
+## MuJoCo cross-check and CAD inertials
+
+- `--inertials-from sim/<id>/<id>.xml` replaces the engine's point-mass estimate with the MJCF bodies' masses and centres of mass, which `sim/build.py` takes from the CAD solids. Each body becomes a point mass at its centre of mass; for static loads that is exact. If `estimates.total_mass_kg` is larger, every body is scaled up to it (turn this off with `--mass parts`). Body names must be part labels, and link frames must be parallel to the root frame, as `sim/README.md` specifies.
+- `mujoco_check.py` (needs `mujoco` and `numpy`, declared in its PEP 723 header) runs the same poses through MuJoCo and compares joint by joint. It writes `out/<id>.mujoco_check.json`, or `out/<id>.mujoco_check.mjcf-inertials.json` with `--engine-inertials`.
+  - **Fixed base:** `mj_inverse` at zero velocity and acceleration, over the zero pose and 2000 seeded random poses.
+  - **Floating base:** every pose of the pose set, with ground forces from MuJoCo's own centre of mass, applied at the CoP through the foot Jacobian. The joint torque is `qfrc_inverse − Jᵀ F`.
+  - Contacts, limits and equality constraints are switched off: the static model has none of them.
+
+```bash
+uv run engine/sizing/mujoco_check.py spec/examples/arm.robot.json sim/arm/arm.xml
+uv run engine/sizing/mujoco_check.py spec/examples/biped.robot.json sim/biped/biped.xml \
+    --overrides engine/sizing/examples/biped-rev.overrides.json --pose-set engine/sizing/poses/biped.realistic.json
+```
+
+- **Sign convention:** `poses[].torques_nm` in the report is the holding torque the actuator applies, with the same sign as MuJoCo's `qfrc_inverse`.
+
 ## Checks
 
 - `required_torque_nm` is the worst value over all poses and stances.

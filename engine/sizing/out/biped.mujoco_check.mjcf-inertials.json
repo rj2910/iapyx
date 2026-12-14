@@ -1,0 +1,177 @@
+{
+  "robot": "biped",
+  "source": "sim/biped/biped.xml from wave2/sim-export@4b0f1a1; spec from wave2/biped-rev@1938548",
+  "engine_inertials": "mjcf",
+  "spec_sha256": "29143768e138095b",
+  "mjcf_file": "biped.xml",
+  "mjcf_sha256": "497620beca8d2aee",
+  "mjcf_mass_kg": 21.375,
+  "engine_mass_kg": 21.375,
+  "floating_base": true,
+  "missing_in_mjcf": [],
+  "poses": 45,
+  "com_gap_mm": {
+    "max": 0.0,
+    "mean": 0.0
+  },
+  "joints": [
+    {
+      "joint": "hip_yaw_left",
+      "engine_max_nm": 5.2839,
+      "mujoco_max_nm": 5.2839,
+      "max_diff_pct": -0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "hip_roll_left",
+      "engine_max_nm": 23.5382,
+      "mujoco_max_nm": 23.5382,
+      "max_diff_pct": -0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "hip_pitch_left",
+      "engine_max_nm": 11.8118,
+      "mujoco_max_nm": 11.8118,
+      "max_diff_pct": -0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "knee_left",
+      "engine_max_nm": 15.9989,
+      "mujoco_max_nm": 15.9988,
+      "max_diff_pct": 0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "ankle_pitch_left",
+      "engine_max_nm": 16.3705,
+      "mujoco_max_nm": 16.3705,
+      "max_diff_pct": 0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "ankle_roll_left",
+      "engine_max_nm": 8.0256,
+      "mujoco_max_nm": 8.0256,
+      "max_diff_pct": 0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "hip_yaw_right",
+      "engine_max_nm": 5.2839,
+      "mujoco_max_nm": 5.2839,
+      "max_diff_pct": -0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "hip_roll_right",
+      "engine_max_nm": 23.5382,
+      "mujoco_max_nm": 23.5382,
+      "max_diff_pct": -0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "hip_pitch_right",
+      "engine_max_nm": 11.8118,
+      "mujoco_max_nm": 11.8118,
+      "max_diff_pct": -0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "knee_right",
+      "engine_max_nm": 15.9989,
+      "mujoco_max_nm": 15.9988,
+      "max_diff_pct": 0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "ankle_pitch_right",
+      "engine_max_nm": 16.3705,
+      "mujoco_max_nm": 16.3705,
+      "max_diff_pct": 0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "ankle_roll_right",
+      "engine_max_nm": 8.0256,
+      "mujoco_max_nm": 8.0256,
+      "max_diff_pct": 0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    }
+  ],
+  "mujoco_worst_pose": {
+    "hip_yaw_left": {
+      "pose": "single_leg_knee30_left@cop_toe",
+      "mujoco_nm": 5.2839,
+      "engine_nm": 5.2839
+    },
+    "hip_roll_left": {
+      "pose": "gait_terminal_stance_left@cop_left_edge",
+      "mujoco_nm": 23.5382,
+      "engine_nm": 23.5382
+    },
+    "hip_pitch_left": {
+      "pose": "gait_mid_stance_left@cop_toe",
+      "mujoco_nm": 11.8118,
+      "engine_nm": 11.8118
+    },
+    "knee_left": {
+      "pose": "single_leg_knee30_left@cop_heel",
+      "mujoco_nm": 15.9988,
+      "engine_nm": 15.9989
+    },
+    "ankle_pitch_left": {
+      "pose": "single_leg_left@cop_heel",
+      "mujoco_nm": 16.3705,
+      "engine_nm": 16.3705
+    },
+    "ankle_roll_left": {
+      "pose": "single_leg_left@cop_right_edge",
+      "mujoco_nm": 8.0256,
+      "engine_nm": 8.0256
+    },
+    "hip_yaw_right": {
+      "pose": "single_leg_knee30_right@cop_toe",
+      "mujoco_nm": 5.2839,
+      "engine_nm": 5.2839
+    },
+    "hip_roll_right": {
+      "pose": "gait_terminal_stance_right@cop_right_edge",
+      "mujoco_nm": 23.5382,
+      "engine_nm": 23.5382
+    },
+    "hip_pitch_right": {
+      "pose": "gait_mid_stance_right@cop_toe",
+      "mujoco_nm": 11.8118,
+      "engine_nm": 11.8118
+    },
+    "knee_right": {
+      "pose": "single_leg_knee30_right@cop_heel",
+      "mujoco_nm": 15.9988,
+      "engine_nm": 15.9989
+    },
+    "ankle_pitch_right": {
+      "pose": "single_leg_right@cop_heel",
+      "mujoco_nm": 16.3705,
+      "engine_nm": 16.3705
+    },
+    "ankle_roll_right": {
+      "pose": "single_leg_right@cop_left_edge",
+      "mujoco_nm": 8.0256,
+      "engine_nm": 8.0256
+    }
+  }
+}

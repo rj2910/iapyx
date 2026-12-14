@@ -393,3 +393,85 @@ def test_cop_excursion_ankle_torque_hand_computed():
     names = [r["name"] for r in res]
     assert names == ["st", "st@cop_toe", "st@cop_heel", "st@cop_left_edge", "st@cop_right_edge"]
     assert abs(res[1]["loads"]["ankle"]["torque_nm"]) == pytest.approx(0.8 * 0.1 * W)
+
+
+# ---------------------------------------------------------------- MuJoCo cross-check
+
+
+def model_to_mjcf(m, floating=False, com_shift=(0.0, 0.0, 0.0)):
+    """MJCF with one body per part, root-parallel frames on the joint origins (as sim/build.py
+    writes them); every part's point mass becomes the body's inertial, shifted by com_shift (m)."""
+    kg = {x.label: (x.kg, x.com) for x in m.masses if x.what == "part"}
+
+    def origin(label):
+        return m.child_joint[label].origin if label in m.child_joint else (0.0, 0.0, 0.0)
+
+    def body(label, parent_origin, indent):
+        o = origin(label)
+        pos = sizing.sub(o, parent_origin)
+        mass, com = kg.get(label, (1e-6, o))
+        ip = sizing.add(sizing.sub(com, o), com_shift)
+        lines = [f'{indent}<body name="{label}" pos="{pos[0]} {pos[1]} {pos[2]}">']
+        if label in m.child_joint and m.child_joint[label].type != "fixed":
+            j = m.child_joint[label]
+            t = "hinge" if j.type == "revolute" else "slide"
+            lines.append(f'{indent}  <joint name="{j.name}" type="{t}" axis="{j.axis[0]} {j.axis[1]} {j.axis[2]}"/>')
+        elif label == m.root and floating:
+            lines.append(f'{indent}  <freejoint name="root"/>')
+        lines.append(f'{indent}  <inertial pos="{ip[0]} {ip[1]} {ip[2]}" mass="{mass}" diaginertia="1e-6 1e-6 1e-6"/>')
+        for j in m.children[label]:
+            lines += body(j.child, o, indent + "  ")
+        lines.append(f"{indent}</body>")
+        return lines
+
+    return "<mujoco><option gravity='0 0 -9.81'/><worldbody>\n" + "\n".join(body(m.root, (0.0, 0.0, 0.0), "  ")) + "\n</worldbody></mujoco>"
+
+
+def test_engine_matches_mujoco_fixed_base(tmp_path):
+    mujoco = pytest.importorskip("mujoco")
+    import random
+    import mujoco_check as mc
+    s = two_link()
+    m = sizing.build_model(s, CATALOG, {"parts": {"hand": {"mass_kg": 0.0}}, "payload_kg": 0.0})
+    xml = tmp_path / "t.xml"
+    xml.write_text(model_to_mjcf(m))
+    mm_, d = mujoco.MjModel.from_xml_path(str(xml)), None
+    d = mujoco.MjData(mm_)
+    jids = mc.joint_ids(mm_, ["shoulder", "elbow"])
+    rng = random.Random(1)
+    for _ in range(50):
+        q = {"shoulder": rng.uniform(-3, 3), "elbow": rng.uniform(-3, 3)}
+        e = sizing.joint_loads(m, q)
+        t = mc.gravity_torques(mm_, d, jids, q)
+        for n in q:
+            # MuJoCo gives the torque the actuator applies; the engine the load moment (opposite sign)
+            assert t[n] == pytest.approx(-e[n]["torque_nm"], abs=1e-5)
+
+
+def test_engine_matches_mujoco_standing_and_reads_mjcf_inertials(tmp_path):
+    mujoco = pytest.importorskip("mujoco")
+    import mujoco_check as mc
+    s, ov = legs()
+    m = sizing.build_model(s, CATALOG, ov)
+    xml = tmp_path / "legs.xml"
+    xml.write_text(model_to_mjcf(m, floating=True, com_shift=(0.012, -0.004, 0.02)))  # CAD differs from the estimate
+    # the engine with its own estimate differs from MuJoCo; with the MJCF inertials it matches
+    sizing.use_mjcf_inertials(m, xml, scale_to_estimate=False)
+    mm_ = mujoco.MjModel.from_xml_path(str(xml))
+    d = mujoco.MjData(mm_)
+    jids = mc.joint_ids(mm_, [n for n, j in m.joints.items() if j.type != "fixed"])
+    soles = {f: sizing.footprint(m, f, ov) for f in ("foot_left", "foot_right")}
+    sl = {f: mc.sole_local(mm_, d, f, soles[f]) for f in soles}
+    res = sizing.run_pose_set(m, [
+        {"name": "squat", "contact": ["foot_left", "foot_right"],
+         "q_deg": {f"{j}_{sd}": v for sd in ("left", "right") for j, v in (("hip_pitch", -30), ("knee", 60), ("ankle_pitch", -30))}},
+        {"name": "one_leg", "contact": ["foot_left"], "q_deg": {"hip_pitch_right": -20, "knee_right": 40, "ankle_pitch_right": -20}},
+    ], soles, cop_excursion=0.8)
+    assert len(res) == 6 and all(r["valid"] for r in res)
+    for r in res:
+        q = r["q"]
+        off = tuple(v / 1000 for v in r["cop_offset_mm"]) if "cop_offset_mm" in r else None
+        t, _ = mc.contact_torques(mm_, d, jids, q, r["contact"], sl, off)
+        for n, ld in r["loads"].items():
+            if "torque_nm" in ld:
+                assert t[n] == pytest.approx(-ld["torque_nm"], abs=1e-4), (r["name"], n)

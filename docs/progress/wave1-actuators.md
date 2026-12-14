@@ -101,6 +101,9 @@ The demo values are 1.7-2.6x higher than the static worst case. They pass easily
 - [x] 22 tests pass (6 new: double support, squat knee, single support versus stance formula, invalid poses, CoP excursion, schema)
 - [x] STEP and zip sizes added to `actuators/README.md`. The pages don't show sizes, so they come from the server's `Content-Length` header; nothing downloaded.
 
+- [x] MuJoCo cross-check (`engine/sizing/mujoco_check.py`) against S's MJCFs (wave2/sim-export @4b0f1a1). Using the engine's own mass estimate: arms within 4% (≤0.005 N·m); legs within ±11% (knee 11% low), caused by up to 30 mm of centre-of-mass error from the link-midpoint guess. With `--inertials-from` (new: MJCF masses and centres of mass) the engine matches MuJoCo to ≤0.0005 N·m. 24 tests pass, including two that build an MJCF from a test model.
+- [x] `poses[].torques_nm` now uses the holding-torque sign (same as MuJoCo)
+
 ## Results (static, rated basis, 1.5× target)
 
 Biped, realistic set: hip roll 31.3 N·m (X8-120 at 1.38×, fails) and ankle roll 9.9 N·m (X4-36-L at 1.06×, fails); every other joint is at least 1.9×.
@@ -121,12 +124,14 @@ That set is all verified and 2.7 kg lighter.
 Arms (envelope = realistic for a fixed base): STS3250 for shoulder pitch (1.41× two arms, 1.29× arm) and STS3215 12 V for the elbow (1.74×).
 
 ## Next
-- [ ] Size from a motion: E2 gait trajectory (`--trajectory`) or S's MJCF (`--mjcf`). This covers yaw axes and dynamics.
+- [ ] Size from a motion: E2 gait trajectory (`--trajectory`); covers yaw axes and dynamics
+- [ ] Once `sim/` is on feat/portal-ui: regenerate `out/biped.*` with `--inertials-from sim/biped/biped.xml` and `biped-rev.overrides.json`
 - [ ] Humanoid spec (H) with a humanoid pose set; torso loads on hips and knees
 - [x] Checked B2's revised legs (wave2/biped-rev @1938548): every joint passes the realistic set; hip roll is tightest at 1.59×. Summary in REPORT.md; `examples/biped-rev.overrides.json` added.
 - [ ] Regenerate `out/biped.*` with `biped-rev.overrides.json` once the revised legs reach feat/portal-ui
 
 ## Open questions
+0. `wave2/sim-export` carries a stale Wave 1 biped spec while its `biped.xml` is built from the revised legs (wave2/biped-rev).
 1. Should the realistic set (not the envelope) be the contract for `required_torque_nm` on legged robots? It is the engine's default when a pose set is given.
 2. A sole size (`foot` footprint) in the spec would replace `engine/sizing/examples/biped.overrides.json`.
 3. Grip force (`requirements.grip_force_n`) is needed to size the gripper slides.

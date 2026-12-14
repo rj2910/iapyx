@@ -56,9 +56,34 @@ These arms have fixed bases, so the sweep over joint limits is the realistic cas
 | shoulder_yaw, base_yaw, wrist_roll | ≈0 | ≈0 | | keep | Vertical or roll axes carry no gravity load. Size them from a motion (trajectory or MuJoCo). |
 | finger slides | not sized | not sized | | | Grip force is not in the spec. |
 
+## MuJoCo cross-check
+
+I ran workstream S's MJCFs (`wave2/sim-export` @4b0f1a1) through `mujoco_check.py` on the same poses. The MJCF masses equal the engine's (arm 0.528 kg, two arms 1.243 kg, legs 21.375 kg). The payload is off, because the MJCFs have none. Results are in `out/<id>.mujoco_check*.json`.
+
+| Robot | Poses | Engine's own mass estimate vs MuJoCo | With `--inertials-from` (CAD centres of mass) |
+|---|---|---|---|
+| arm | 2001 random poses within limits | shoulder −1.0%, elbow −3.2%; every joint within 0.004 N·m | 0.000 N·m |
+| two arms | 2001 | shoulder −1.3%, elbow −4.2%; every joint within 0.005 N·m | 0.000 N·m |
+| legs (revised, 1938548) | the 45 realistic poses | hip yaw +4.4%, hip roll +3.9%, hip pitch +8.3%, **knee −11.0%**, ankle pitch −4.3%, ankle roll −1.2%; worst single pose off by 2.8 N·m (hip pitch) | ≤0.0005 N·m |
+
+- **The maths is right:** with the CAD's masses and centres of mass, the engine reproduces MuJoCo's inverse dynamics to rounding, both for the fixed arms and for the standing legs (ground forces, CoP shift, inverted-pendulum force).
+- **The mass estimate is the weak point:** each part's mass sits at its link midpoint, which places the legs' centre of mass up to 30 mm off. That gives the ±11% above and an underestimate at the knee. For the arms the estimate is good to a few percent.
+- **What I recommend:** once `sim/` is on `feat/portal-ui`, size legged robots with `--inertials-from sim/<id>/<id>.xml`. Re-run on the revised legs with CAD centres of mass (scaled to 23.5 kg), all joints pass the realistic set:
+
+| Joint | Realistic N·m (point masses) | Realistic N·m (CAD centres of mass) | Actuator, rated margin |
+|---|---|---|---|
+| hip_yaw | 6.4 | 5.8 | X8-120, 7.4× |
+| hip_roll | 27.1 | 25.9 | X8-120, **1.66×** |
+| hip_pitch | 14.7 | 13.0 | X10-200, 4.6× |
+| knee | 15.6 | 17.6 | X10-200, 3.4× |
+| ankle_pitch | 17.4 | 18.0 | X8-120, 2.4× |
+| ankle_roll | 8.7 | 8.8 | X6-60, 2.3× |
+
+- **Stale spec copy on S's branch:** `wave2/sim-export` carries the old Wave 1 biped spec (`spec/examples/biped.robot.json`), but its `biped.xml` was built from the revised legs. I compared against `wave2/biped-rev` @1938548, whose joint origins and masses match the MJCF exactly.
+
 ## Not covered yet
 
-- **Dynamics:** joint accelerations, foot impacts and the motor's torque-speed curve. Run `--trajectory` with workstream E2's gait, or `--mjcf` once workstream S exports MJCFs. The 1.5× static target is a placeholder until then.
+- **Dynamics:** joint accelerations, foot impacts and the motor's torque-speed curve. Run `--trajectory` with workstream E2's gait; MJCFs now exist (see the cross-check above). The 1.5× static target is a placeholder until then.
 - **Humanoid:** a torso and arms on the pelvis will raise hip and knee loads. Re-run with `spec/examples/humanoid.robot.json` and a humanoid pose set when workstream H delivers.
 - **Unverified entries:** the X12-320 and RH-32 are still not on myactuator.com.
 
@@ -69,5 +94,5 @@ uv run engine/sizing/size.py spec/examples/arm.robot.json
 uv run engine/sizing/size.py spec/examples/bimanual.robot.json
 uv run engine/sizing/size.py spec/examples/biped.robot.json --overrides engine/sizing/examples/biped.overrides.json \
     --pose-set engine/sizing/poses/biped.realistic.json --max-poses 100000
-uv run --with pytest --with mujoco --with jsonschema pytest engine/sizing/tests   # 22 tests
+uv run --with pytest --with mujoco --with numpy --with jsonschema pytest engine/sizing/tests   # 24 tests
 ```

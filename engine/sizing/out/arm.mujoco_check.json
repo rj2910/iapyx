@@ -1,0 +1,47 @@
+{
+  "robot": "arm",
+  "source": "sim/arm/arm.xml from wave2/sim-export@4b0f1a1; spec from feat/portal-ui@355784e",
+  "engine_inertials": "spec point masses",
+  "spec_sha256": "16ac2532fa91380d",
+  "mjcf_file": "arm.xml",
+  "mjcf_sha256": "55f0ccef5a8d83e2",
+  "mjcf_mass_kg": 0.528,
+  "engine_mass_kg": 0.528,
+  "floating_base": false,
+  "missing_in_mjcf": [],
+  "poses": 2001,
+  "joints": [
+    {
+      "joint": "base_yaw",
+      "engine_max_nm": 0.0,
+      "mujoco_max_nm": 0.0,
+      "max_diff_pct": null,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "shoulder_pitch",
+      "engine_max_nm": 0.3778,
+      "mujoco_max_nm": 0.3816,
+      "max_diff_pct": -1.0,
+      "worst_pose_abs_diff_nm": 0.0038,
+      "rms_diff_nm": 0.0026
+    },
+    {
+      "joint": "elbow_pitch",
+      "engine_max_nm": 0.1136,
+      "mujoco_max_nm": 0.1174,
+      "max_diff_pct": -3.24,
+      "worst_pose_abs_diff_nm": 0.0038,
+      "rms_diff_nm": 0.0026
+    },
+    {
+      "joint": "wrist_pitch",
+      "engine_max_nm": 0.0147,
+      "mujoco_max_nm": 0.0185,
+      "max_diff_pct": -20.45,
+      "worst_pose_abs_diff_nm": 0.0038,
+      "rms_diff_nm": 0.0026
+    }
+  ]
+}

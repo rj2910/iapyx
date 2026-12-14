@@ -20,7 +20,8 @@
         "pose_set": { "type": ["string", "null"] },
         "poses": { "type": ["string", "null"] },
         "trajectory": { "type": ["string", "null"] },
-        "mjcf": { "type": ["string", "null"] }
+        "mjcf": { "type": ["string", "null"] },
+        "inertials_from": { "type": ["string", "null"] }
       }
     },
     "settings": {
@@ -43,7 +44,9 @@
         "parts_kg": { "type": "number", "description": "Sum of part masses from the spec and catalog" },
         "estimate_kg": { "type": ["number", "null"], "description": "spec.estimates.total_mass_kg" },
         "used_kg": { "type": "number", "description": "Total mass used for sizing" },
-        "non_actuator_scale": { "type": "number", "description": "Factor applied to printed-part masses to reach used_kg" }
+        "non_actuator_scale": { "type": ["number", "null"], "description": "Factor applied to printed-part masses to reach used_kg" },
+        "all_bodies_scale": { "type": "number", "description": "With --inertials-from: factor applied to every MJCF body" },
+        "source": { "type": "string", "description": "mjcf:<file> when masses come from an MJCF" }
       }
     },
     "payload": {
@@ -76,6 +79,7 @@
           "valid": { "type": "boolean", "description": "Within limits, CoP inside the soles, feet flat and level; invalid poses are not counted" },
           "q_deg": { "type": "object", "additionalProperties": { "type": "number" }, "description": "Pose actually evaluated (after automatic balancing); degrees, mm for prismatic" },
           "balance_residual_mm": { "type": "number" },
+          "cop_offset_mm": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "CoP shift from the sole centre (world x, y) for CoP-excursion poses" },
           "outside_limits": { "type": "array", "items": { "type": "string" } },
           "forces_n": { "type": "object", "additionalProperties": { "type": "number" } },
           "cop_inside": { "type": "boolean" },
@@ -83,7 +87,7 @@
           "tilted_feet": { "type": "array", "items": { "type": "string" } },
           "sole_height_spread_mm": { "type": "number" },
           "com_mm": { "$ref": "#/$defs/vec3" },
-          "torques_nm": { "type": "object", "additionalProperties": { "type": "number" }, "description": "Signed torque per revolute joint" }
+          "torques_nm": { "type": "object", "additionalProperties": { "type": "number" }, "description": "Signed holding torque per revolute joint: the torque the actuator applies about the joint axis (same sign as MuJoCo's qfrc_inverse)" }
         }
       }
     },

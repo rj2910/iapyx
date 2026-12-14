@@ -10,7 +10,8 @@
     "pose_set": null,
     "poses": null,
     "trajectory": null,
-    "mjcf": null
+    "mjcf": null,
+    "inertials_from": null
   },
   "settings": {
     "basis": "rated",

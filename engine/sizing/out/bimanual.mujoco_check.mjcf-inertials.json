@@ -1,0 +1,95 @@
+{
+  "robot": "bimanual",
+  "source": "sim/bimanual/bimanual.xml from wave2/sim-export@4b0f1a1; spec from feat/portal-ui@355784e",
+  "engine_inertials": "mjcf",
+  "spec_sha256": "cee9cf6638fa33a6",
+  "mjcf_file": "bimanual.xml",
+  "mjcf_sha256": "b9b15dacf74241ed",
+  "mjcf_mass_kg": 1.243,
+  "engine_mass_kg": 1.243,
+  "floating_base": false,
+  "missing_in_mjcf": [],
+  "poses": 2001,
+  "joints": [
+    {
+      "joint": "shoulder_yaw_left",
+      "engine_max_nm": 0.0,
+      "mujoco_max_nm": 0.0,
+      "max_diff_pct": null,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "shoulder_pitch_left",
+      "engine_max_nm": 0.3696,
+      "mujoco_max_nm": 0.3696,
+      "max_diff_pct": 0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "elbow_pitch_left",
+      "engine_max_nm": 0.1172,
+      "mujoco_max_nm": 0.1172,
+      "max_diff_pct": 0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "wrist_pitch_left",
+      "engine_max_nm": 0.0231,
+      "mujoco_max_nm": 0.0231,
+      "max_diff_pct": 0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "wrist_roll_left",
+      "engine_max_nm": 0.0,
+      "mujoco_max_nm": 0.0,
+      "max_diff_pct": 0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "shoulder_yaw_right",
+      "engine_max_nm": 0.0,
+      "mujoco_max_nm": 0.0,
+      "max_diff_pct": null,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "shoulder_pitch_right",
+      "engine_max_nm": 0.3705,
+      "mujoco_max_nm": 0.3705,
+      "max_diff_pct": 0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "elbow_pitch_right",
+      "engine_max_nm": 0.1172,
+      "mujoco_max_nm": 0.1172,
+      "max_diff_pct": -0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "wrist_pitch_right",
+      "engine_max_nm": 0.0231,
+      "mujoco_max_nm": 0.0231,
+      "max_diff_pct": 0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    },
+    {
+      "joint": "wrist_roll_right",
+      "engine_max_nm": 0.0,
+      "mujoco_max_nm": 0.0,
+      "max_diff_pct": 0.0,
+      "worst_pose_abs_diff_nm": 0.0,
+      "rms_diff_nm": 0.0
+    }
+  ]
+}

@@ -66,6 +66,7 @@ def main(argv: list[str] | None = None) -> int:
                     help="which result becomes required_torque_nm (auto: realistic when --pose-set is given)")
     ap.add_argument("--mass", choices=["auto", "parts"], default="auto",
                     help="auto: scale printed parts up to estimates.total_mass_kg when that is larger")
+    ap.add_argument("--inertials-from", type=Path, help="take body masses and centres of mass from this MJCF (sim/<id>/<id>.xml)")
     ap.add_argument("--trajectory", type=Path, help='JSON: {"dt_s": .., "frames": [{joint: deg}, ...]}')
     ap.add_argument("--overrides", type=Path, help='JSON: {"parts": {label: {"mass_kg", "com_mm"}}, "payload_kg", "payload": {"part", "at_mm"}}')
     ap.add_argument("--origins", choices=["world", "relative"], default="world",
@@ -89,6 +90,8 @@ def main(argv: list[str] | None = None) -> int:
     model = sizing.build_model(spec, catalog, overrides, a.origins, a.mass)
     ps_doc = json.loads(a.pose_set.read_text()) if a.pose_set else {}
     pose_set = ps_doc.get("poses")
+    if a.inertials_from:
+        sizing.use_mjcf_inertials(model, a.inertials_from, scale_to_estimate=a.mass == "auto")
     cop_exc = a.cop_excursion if a.cop_excursion is not None else ps_doc.get("cop_excursion", 0.0)
     poses = json.loads(a.poses.read_text())["poses"] if a.poses else []
     traj = json.loads(a.trajectory.read_text()) if a.trajectory else None
@@ -106,7 +109,7 @@ def main(argv: list[str] | None = None) -> int:
         p = Path(p).resolve()
         return str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else p.name
     inputs = {"spec": rel(a.spec), "catalog": rel(a.catalog), "overrides": rel(a.overrides),
-              "pose_set": rel(a.pose_set), "poses": rel(a.poses), "trajectory": rel(a.trajectory), "mjcf": rel(a.mjcf)}
+              "pose_set": rel(a.pose_set), "poses": rel(a.poses), "trajectory": rel(a.trajectory), "mjcf": rel(a.mjcf), "inertials_from": rel(a.inertials_from)}
     report = sizing.size(model, catalog, poses, traj, opts, mj, pose_set, inputs)
 
     out = a.out.resolve()
