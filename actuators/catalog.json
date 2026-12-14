@@ -1,0 +1,198 @@
+{
+  "catalog_version": "0.1",
+  "actuators": [
+    {
+      "id": "servo-30kgcm",
+      "vendor": "Generic",
+      "model": "Serial bus servo, 30 kg·cm class",
+      "kind": "serial_bus_servo",
+      "peak_torque_nm": 2.94,
+      "rated_torque_nm": 2.94,
+      "mass_kg": 0.07,
+      "size_mm": {
+        "diameter": 40,
+        "length": 54
+      },
+      "comms": [
+        "ttl_bus"
+      ],
+      "encoders": "single",
+      "sources": [
+        "Class value used by the portal demo; replace with a specific model's datasheet"
+      ],
+      "verified": false
+    },
+    {
+      "id": "servo-20kgcm",
+      "vendor": "Generic",
+      "model": "Serial bus servo, 20 kg·cm class",
+      "kind": "serial_bus_servo",
+      "peak_torque_nm": 1.96,
+      "rated_torque_nm": 1.96,
+      "mass_kg": 0.06,
+      "size_mm": {
+        "diameter": 40,
+        "length": 54
+      },
+      "comms": [
+        "ttl_bus"
+      ],
+      "encoders": "single",
+      "sources": [
+        "Class value used by the portal demo; replace with a specific model's datasheet"
+      ],
+      "verified": false
+    },
+    {
+      "id": "servo-6kgcm",
+      "vendor": "Generic",
+      "model": "Serial bus servo, 6 kg·cm class",
+      "kind": "serial_bus_servo",
+      "peak_torque_nm": 0.59,
+      "rated_torque_nm": 0.59,
+      "mass_kg": 0.03,
+      "size_mm": {
+        "diameter": 30,
+        "length": 40
+      },
+      "comms": [
+        "ttl_bus"
+      ],
+      "encoders": "single",
+      "sources": [
+        "Class value used by the portal demo; replace with a specific model's datasheet"
+      ],
+      "verified": false
+    },
+    {
+      "id": "myactuator-x4-36-l",
+      "vendor": "MyActuator",
+      "model": "RMD-X4-36-L (X4-P36)",
+      "kind": "planetary",
+      "gear_ratio": 36,
+      "peak_torque_nm": 34,
+      "mass_kg": 0.36,
+      "size_mm": {
+        "diameter": 55,
+        "length": 61
+      },
+      "comms": [
+        "can",
+        "ethercat"
+      ],
+      "encoders": "dual",
+      "cad": {
+        "license_note": "STEP available from MyActuator / resellers; download only with user approval; check redistribution before committing"
+      },
+      "sources": [
+        "Seller listing screenshot shared by the user, 2026-12-13 (unverified)"
+      ],
+      "verified": false,
+      "notes": "Specs from a marketplace listing; confirm against the official datasheet before use. Listing prices (~$84-92) looked far too low and are not recorded."
+    },
+    {
+      "id": "myactuator-x8-120",
+      "vendor": "MyActuator",
+      "model": "RMD-X8-120 (X8-P20)",
+      "kind": "planetary",
+      "gear_ratio": 20,
+      "peak_torque_nm": 110,
+      "mass_kg": 1.4,
+      "size_mm": {
+        "diameter": 96,
+        "length": 76
+      },
+      "comms": [
+        "can",
+        "ethercat"
+      ],
+      "encoders": "dual",
+      "cad": {
+        "license_note": "STEP available from MyActuator / resellers; download only with user approval; check redistribution before committing"
+      },
+      "sources": [
+        "Seller listing screenshot shared by the user, 2026-12-13 (unverified)"
+      ],
+      "verified": false,
+      "notes": "Specs from a marketplace listing; confirm against the official datasheet before use. Listing prices (~$84-92) looked far too low and are not recorded."
+    },
+    {
+      "id": "myactuator-x12-320",
+      "vendor": "MyActuator",
+      "model": "RMD-X12-320 V4",
+      "kind": "planetary",
+      "gear_ratio": 20,
+      "peak_torque_nm": 320,
+      "mass_kg": 2.37,
+      "size_mm": {
+        "diameter": 124,
+        "length": 85
+      },
+      "comms": [
+        "can",
+        "ethercat"
+      ],
+      "encoders": "dual",
+      "cad": {
+        "license_note": "STEP available from MyActuator / resellers; download only with user approval; check redistribution before committing"
+      },
+      "sources": [
+        "Seller listing screenshot shared by the user, 2026-12-13 (unverified)"
+      ],
+      "verified": false,
+      "notes": "Specs from a marketplace listing; confirm against the official datasheet before use. Listing prices (~$84-92) looked far too low and are not recorded."
+    },
+    {
+      "id": "myactuator-rh-25",
+      "vendor": "MyActuator",
+      "model": "RH-25 harmonic",
+      "kind": "harmonic",
+      "gear_ratio": 100,
+      "peak_torque_nm": 157,
+      "mass_kg": 2.42,
+      "size_mm": {
+        "diameter": 110,
+        "length": 89.5
+      },
+      "comms": [
+        "can",
+        "ethercat"
+      ],
+      "encoders": "dual",
+      "cad": {
+        "license_note": "STEP available from MyActuator / resellers; download only with user approval; check redistribution before committing"
+      },
+      "sources": [
+        "Seller listing screenshot shared by the user, 2026-12-13 (unverified)"
+      ],
+      "verified": false,
+      "notes": "Specs from a marketplace listing; confirm against the official datasheet before use. Listing prices (~$84-92) looked far too low and are not recorded."
+    },
+    {
+      "id": "myactuator-rh-32",
+      "vendor": "MyActuator",
+      "model": "RH-32 harmonic",
+      "kind": "harmonic",
+      "gear_ratio": 100,
+      "peak_torque_nm": 229,
+      "mass_kg": 4.32,
+      "size_mm": {
+        "diameter": 142,
+        "length": 108.4
+      },
+      "comms": [
+        "can",
+        "ethercat"
+      ],
+      "encoders": "dual",
+      "cad": {
+        "license_note": "STEP available from MyActuator / resellers; download only with user approval; check redistribution before committing"
+      },
+      "sources": [
+        "Seller listing screenshot shared by the user, 2026-12-13 (unverified)"
+      ],
+      "verified": false,
+      "notes": "Specs from a marketplace listing; confirm against the official datasheet before use. Listing prices (~$84-92) looked far too low and are not recorded."
+    }
+  ]
+}
