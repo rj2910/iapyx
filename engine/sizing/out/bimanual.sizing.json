@@ -24,9 +24,9 @@
     "cop_excursion": 0.0
   },
   "mass": {
-    "parts_kg": 1.243,
+    "parts_kg": 1.27,
     "estimate_kg": null,
-    "used_kg": 1.243,
+    "used_kg": 1.27,
     "non_actuator_scale": 1.0
   },
   "payload": [
@@ -34,18 +34,18 @@
       "part": "gripper_palm_left",
       "kg": 0.2,
       "at_mm": [
-        310.2,
-        95.3,
-        145.2
+        291.0,
+        98.7,
+        153.1
       ]
     },
     {
       "part": "gripper_palm_right",
       "kg": 0.2,
       "at_mm": [
-        310.2,
-        -95.3,
-        145.2
+        291.0,
+        -98.7,
+        153.1
       ]
     }
   ],
@@ -73,7 +73,7 @@
       },
       "realistic": null,
       "zero_pose_nm": 0.0,
-      "bound_nm": 1.3806,
+      "bound_nm": 1.3057,
       "capacity": {
         "rated_nm": 0.98,
         "peak_nm": 2.94,
@@ -95,43 +95,42 @@
     {
       "joint": "shoulder_pitch_left",
       "type": "revolute",
-      "actuator": "servo-30kgcm",
+      "actuator": "feetech-sts3250",
       "spec_required_torque_nm": null,
-      "required_torque_nm": 1.1107,
+      "required_torque_nm": 1.0279,
       "required_source": "envelope",
       "envelope": {
-        "torque_nm": 1.1107,
+        "torque_nm": 1.0279,
         "pose": "sweep",
         "stance": "torso_base",
         "q_deg": {
-          "shoulder_yaw_left": -30.0,
+          "shoulder_yaw_left": 60.0,
           "shoulder_pitch_left": 35.0,
           "elbow_pitch_left": -45.0,
           "wrist_pitch_left": 80.0,
-          "wrist_roll_left": 120.0,
-          "shoulder_yaw_right": -90.0,
-          "shoulder_pitch_right": 120.0,
-          "elbow_pitch_right": 90.0,
-          "wrist_pitch_right": 120.0,
-          "wrist_roll_right": -60.0
+          "shoulder_yaw_right": -30.0,
+          "shoulder_pitch_right": 6.67,
+          "elbow_pitch_right": 135.0,
+          "wrist_pitch_right": -80.0,
+          "wrist_roll_right": 120.0
         }
       },
       "realistic": null,
-      "zero_pose_nm": 0.9277,
-      "bound_nm": 1.1362,
+      "zero_pose_nm": 0.8641,
+      "bound_nm": 1.0534,
       "capacity": {
-        "rated_nm": 0.98,
-        "peak_nm": 2.94,
+        "rated_nm": 1.57,
+        "peak_nm": 4.9,
         "basis": "rated",
-        "value_nm": 0.98,
+        "value_nm": 1.57,
         "verified": true
       },
-      "margin": 0.882,
-      "peak_margin": 2.647,
-      "status": "fail",
+      "margin": 1.527,
+      "peak_margin": 4.767,
+      "status": "pass",
       "recommended": {
-        "id": "myactuator-x4-36-l",
-        "reason": "servo-30kgcm gives only 0.98 N·m rated (0.88x); needs 1.67 N·m rated at 1.5x; myactuator-x4-36-l gives 10.5 N·m (9.45x), 0.36 kg (+0.30 kg)",
+        "id": "feetech-sts3250",
+        "reason": "keep: 1.57 N·m rated gives 1.53x (needs 1.54 N·m at 1.5x)",
         "covers_envelope": true,
         "envelope_option": "feetech-sts3250"
       },
@@ -140,12 +139,12 @@
     {
       "joint": "elbow_pitch_left",
       "type": "revolute",
-      "actuator": "servo-20kgcm",
+      "actuator": "servo-30kgcm",
       "spec_required_torque_nm": null,
-      "required_torque_nm": 0.5635,
+      "required_torque_nm": 0.5534,
       "required_source": "envelope",
       "envelope": {
-        "torque_nm": 0.5635,
+        "torque_nm": 0.5534,
         "pose": "sweep",
         "stance": "torso_base",
         "q_deg": {
@@ -153,30 +152,30 @@
           "shoulder_pitch_left": 63.33,
           "elbow_pitch_left": -45.0,
           "wrist_pitch_left": 40.0,
-          "wrist_roll_left": -60.0,
-          "shoulder_yaw_right": -60.0,
-          "shoulder_pitch_right": 63.33,
-          "elbow_pitch_right": -45.0,
-          "wrist_pitch_right": 80.0,
-          "wrist_roll_right": 60.0
+          "wrist_roll_left": -180.0,
+          "shoulder_yaw_right": 60.0,
+          "shoulder_pitch_right": -21.67,
+          "elbow_pitch_right": 90.0,
+          "wrist_pitch_right": -40.0,
+          "wrist_roll_right": -120.0
         }
       },
       "realistic": null,
-      "zero_pose_nm": 0.4621,
-      "bound_nm": 0.5679,
+      "zero_pose_nm": 0.4581,
+      "bound_nm": 0.5578,
       "capacity": {
-        "rated_nm": 0.64,
-        "peak_nm": 1.91,
+        "rated_nm": 0.98,
+        "peak_nm": 2.94,
         "basis": "rated",
-        "value_nm": 0.64,
+        "value_nm": 0.98,
         "verified": true
       },
-      "margin": 1.136,
-      "peak_margin": 3.39,
-      "status": "fail",
+      "margin": 1.771,
+      "peak_margin": 5.313,
+      "status": "pass",
       "recommended": {
         "id": "servo-30kgcm",
-        "reason": "servo-20kgcm gives only 0.64 N·m rated (1.14x); needs 0.85 N·m rated at 1.5x; servo-30kgcm gives 0.98 N·m (1.74x), 0.055 kg (+0.00 kg)",
+        "reason": "keep: 0.98 N·m rated gives 1.77x (needs 0.83 N·m at 1.5x)",
         "covers_envelope": true,
         "envelope_option": "servo-20kgcm"
       },
@@ -187,26 +186,24 @@
       "type": "revolute",
       "actuator": "servo-6kgcm",
       "spec_required_torque_nm": null,
-      "required_torque_nm": 0.1994,
+      "required_torque_nm": 0.1872,
       "required_source": "envelope",
       "envelope": {
-        "torque_nm": 0.1994,
+        "torque_nm": 0.1872,
         "pose": "sweep",
         "stance": "torso_base",
         "q_deg": {
           "shoulder_yaw_left": 30.0,
           "wrist_pitch_left": -120.0,
-          "wrist_roll_left": 120.0,
           "shoulder_yaw_right": -30.0,
-          "shoulder_pitch_right": -21.67,
-          "elbow_pitch_right": -90.0,
-          "wrist_pitch_right": -40.0,
+          "shoulder_pitch_right": 63.33,
+          "elbow_pitch_right": 45.0,
           "wrist_roll_right": 120.0
         }
       },
       "realistic": null,
-      "zero_pose_nm": 0.0996,
-      "bound_nm": 0.1998,
+      "zero_pose_nm": 0.0935,
+      "bound_nm": 0.1875,
       "capacity": {
         "rated_nm": null,
         "peak_nm": 0.52,
@@ -214,12 +211,12 @@
         "value_nm": 0.52,
         "verified": true
       },
-      "margin": 2.608,
-      "peak_margin": 2.608,
+      "margin": 2.778,
+      "peak_margin": 2.778,
       "status": "pass",
       "recommended": {
         "id": "servo-6kgcm",
-        "reason": "keep: 0.52 N·m peak gives 2.61x (needs 0.30 N·m at 1.5x)",
+        "reason": "keep: 0.52 N·m peak gives 2.78x (needs 0.28 N·m at 1.5x)",
         "covers_envelope": true,
         "envelope_option": "servo-6kgcm"
       },
@@ -237,20 +234,19 @@
         "pose": "sweep",
         "stance": "torso_base",
         "q_deg": {
-          "shoulder_yaw_left": -60.0,
+          "shoulder_yaw_left": 90.0,
           "shoulder_pitch_left": 120.0,
           "wrist_pitch_left": 120.0,
-          "wrist_roll_left": 60.0,
-          "shoulder_yaw_right": -30.0,
+          "wrist_roll_left": -120.0,
           "shoulder_pitch_right": -50.0,
-          "elbow_pitch_right": 135.0,
-          "wrist_pitch_right": 40.0,
-          "wrist_roll_right": -180.0
+          "elbow_pitch_right": -90.0,
+          "wrist_pitch_right": 80.0,
+          "wrist_roll_right": -120.0
         }
       },
       "realistic": null,
-      "zero_pose_nm": 0.0001,
-      "bound_nm": 0.0249,
+      "zero_pose_nm": 0.0,
+      "bound_nm": 0.0248,
       "capacity": {
         "rated_nm": null,
         "peak_nm": 0.52,
@@ -346,7 +342,7 @@
       },
       "realistic": null,
       "zero_pose_nm": 0.0,
-      "bound_nm": 1.3806,
+      "bound_nm": 1.3057,
       "capacity": {
         "rated_nm": 0.98,
         "peak_nm": 2.94,
@@ -368,43 +364,40 @@
     {
       "joint": "shoulder_pitch_right",
       "type": "revolute",
-      "actuator": "servo-30kgcm",
+      "actuator": "feetech-sts3250",
       "spec_required_torque_nm": null,
-      "required_torque_nm": 1.1107,
+      "required_torque_nm": 1.0279,
       "required_source": "envelope",
       "envelope": {
-        "torque_nm": 1.1107,
+        "torque_nm": 1.0279,
         "pose": "sweep",
         "stance": "torso_base",
         "q_deg": {
-          "shoulder_yaw_left": -60.0,
-          "shoulder_pitch_left": 6.67,
-          "elbow_pitch_left": -45.0,
-          "wrist_pitch_left": 80.0,
-          "wrist_roll_left": 60.0,
-          "shoulder_yaw_right": -90.0,
+          "shoulder_yaw_left": -90.0,
+          "shoulder_pitch_left": 35.0,
+          "wrist_roll_left": -60.0,
+          "shoulder_yaw_right": -30.0,
           "shoulder_pitch_right": 35.0,
           "elbow_pitch_right": -45.0,
-          "wrist_pitch_right": 80.0,
-          "wrist_roll_right": -120.0
+          "wrist_pitch_right": 80.0
         }
       },
       "realistic": null,
-      "zero_pose_nm": 0.9277,
-      "bound_nm": 1.1362,
+      "zero_pose_nm": 0.8641,
+      "bound_nm": 1.0534,
       "capacity": {
-        "rated_nm": 0.98,
-        "peak_nm": 2.94,
+        "rated_nm": 1.57,
+        "peak_nm": 4.9,
         "basis": "rated",
-        "value_nm": 0.98,
+        "value_nm": 1.57,
         "verified": true
       },
-      "margin": 0.882,
-      "peak_margin": 2.647,
-      "status": "fail",
+      "margin": 1.527,
+      "peak_margin": 4.767,
+      "status": "pass",
       "recommended": {
-        "id": "myactuator-x4-36-l",
-        "reason": "servo-30kgcm gives only 0.98 N·m rated (0.88x); needs 1.67 N·m rated at 1.5x; myactuator-x4-36-l gives 10.5 N·m (9.45x), 0.36 kg (+0.30 kg)",
+        "id": "feetech-sts3250",
+        "reason": "keep: 1.57 N·m rated gives 1.53x (needs 1.54 N·m at 1.5x)",
         "covers_envelope": true,
         "envelope_option": "feetech-sts3250"
       },
@@ -413,43 +406,41 @@
     {
       "joint": "elbow_pitch_right",
       "type": "revolute",
-      "actuator": "servo-20kgcm",
+      "actuator": "servo-30kgcm",
       "spec_required_torque_nm": null,
-      "required_torque_nm": 0.5635,
+      "required_torque_nm": 0.5534,
       "required_source": "envelope",
       "envelope": {
-        "torque_nm": 0.5635,
+        "torque_nm": 0.5534,
         "pose": "sweep",
         "stance": "torso_base",
         "q_deg": {
-          "shoulder_yaw_left": 30.0,
-          "shoulder_pitch_left": 120.0,
-          "elbow_pitch_left": 45.0,
-          "wrist_pitch_left": 120.0,
+          "shoulder_yaw_left": -30.0,
+          "shoulder_pitch_left": 6.67,
+          "elbow_pitch_left": -45.0,
           "wrist_roll_left": 120.0,
-          "shoulder_yaw_right": 90.0,
           "shoulder_pitch_right": 63.33,
           "elbow_pitch_right": -45.0,
           "wrist_pitch_right": 40.0,
-          "wrist_roll_right": 60.0
+          "wrist_roll_right": -180.0
         }
       },
       "realistic": null,
-      "zero_pose_nm": 0.4621,
-      "bound_nm": 0.5679,
+      "zero_pose_nm": 0.4581,
+      "bound_nm": 0.5578,
       "capacity": {
-        "rated_nm": 0.64,
-        "peak_nm": 1.91,
+        "rated_nm": 0.98,
+        "peak_nm": 2.94,
         "basis": "rated",
-        "value_nm": 0.64,
+        "value_nm": 0.98,
         "verified": true
       },
-      "margin": 1.136,
-      "peak_margin": 3.39,
-      "status": "fail",
+      "margin": 1.771,
+      "peak_margin": 5.313,
+      "status": "pass",
       "recommended": {
         "id": "servo-30kgcm",
-        "reason": "servo-20kgcm gives only 0.64 N·m rated (1.14x); needs 0.85 N·m rated at 1.5x; servo-30kgcm gives 0.98 N·m (1.74x), 0.055 kg (+0.00 kg)",
+        "reason": "keep: 0.98 N·m rated gives 1.77x (needs 0.83 N·m at 1.5x)",
         "covers_envelope": true,
         "envelope_option": "servo-20kgcm"
       },
@@ -460,25 +451,25 @@
       "type": "revolute",
       "actuator": "servo-6kgcm",
       "spec_required_torque_nm": null,
-      "required_torque_nm": 0.1994,
+      "required_torque_nm": 0.1872,
       "required_source": "envelope",
       "envelope": {
-        "torque_nm": 0.1994,
+        "torque_nm": 0.1872,
         "pose": "sweep",
         "stance": "torso_base",
         "q_deg": {
-          "shoulder_yaw_left": -90.0,
-          "shoulder_pitch_left": -50.0,
-          "elbow_pitch_left": -135.0,
-          "wrist_roll_left": 180.0,
-          "shoulder_yaw_right": 60.0,
-          "wrist_pitch_right": -120.0,
-          "wrist_roll_right": -120.0
+          "shoulder_yaw_left": 90.0,
+          "shoulder_pitch_left": 63.33,
+          "wrist_pitch_left": 80.0,
+          "wrist_roll_left": -60.0,
+          "shoulder_yaw_right": -30.0,
+          "shoulder_pitch_right": 120.0,
+          "wrist_pitch_right": 120.0
         }
       },
       "realistic": null,
-      "zero_pose_nm": 0.0996,
-      "bound_nm": 0.1998,
+      "zero_pose_nm": 0.0935,
+      "bound_nm": 0.1875,
       "capacity": {
         "rated_nm": null,
         "peak_nm": 0.52,
@@ -486,12 +477,12 @@
         "value_nm": 0.52,
         "verified": true
       },
-      "margin": 2.608,
-      "peak_margin": 2.608,
+      "margin": 2.778,
+      "peak_margin": 2.778,
       "status": "pass",
       "recommended": {
         "id": "servo-6kgcm",
-        "reason": "keep: 0.52 N·m peak gives 2.61x (needs 0.30 N·m at 1.5x)",
+        "reason": "keep: 0.52 N·m peak gives 2.78x (needs 0.28 N·m at 1.5x)",
         "covers_envelope": true,
         "envelope_option": "servo-6kgcm"
       },
@@ -509,20 +500,20 @@
         "pose": "sweep",
         "stance": "torso_base",
         "q_deg": {
-          "shoulder_yaw_left": -60.0,
-          "shoulder_pitch_left": -21.67,
+          "shoulder_yaw_left": -30.0,
+          "shoulder_pitch_left": 63.33,
           "elbow_pitch_left": -90.0,
-          "wrist_pitch_left": -40.0,
-          "wrist_roll_left": 180.0,
-          "shoulder_yaw_right": 60.0,
+          "wrist_pitch_left": -120.0,
+          "wrist_roll_left": 120.0,
+          "shoulder_yaw_right": -90.0,
           "shoulder_pitch_right": 120.0,
           "wrist_pitch_right": 120.0,
           "wrist_roll_right": 120.0
         }
       },
       "realistic": null,
-      "zero_pose_nm": 0.0001,
-      "bound_nm": 0.0249,
+      "zero_pose_nm": 0.0,
+      "bound_nm": 0.0248,
       "capacity": {
         "rated_nm": null,
         "peak_nm": 0.52,
@@ -608,15 +599,10 @@
   ],
   "summary": {
     "joints_sized": 10,
-    "pass": 6,
-    "fail": 4,
+    "pass": 10,
+    "fail": 0,
     "not_sized": 4,
-    "failing_joints": [
-      "shoulder_pitch_left",
-      "elbow_pitch_left",
-      "shoulder_pitch_right",
-      "elbow_pitch_right"
-    ]
+    "failing_joints": []
   },
   "warnings": []
 }
