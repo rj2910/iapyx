@@ -1,0 +1,400 @@
+{
+ "_about": "Realistic contact poses for Daedalus legs with arms (biped_arms): the biped set (engine/sizing/poses/biped.realistic.json) with both arms reaching forward and 45 deg down holding the payload (0.2 kg per hand), plus picking poses from cad/templates/biped_arms.py (--reach). Arm angles are relative to the ready pose (upper arm down, forearm 30 deg below horizontal, hand down); arm pitch about +Y, so - raises the link forward. Pelvis upright; leg signs as the biped set.",
+ "cop_excursion": 0.8,
+ "_cop_excursion": "Each single-support pose is also checked with the CoP moved to 80% of the half-sole towards the toe, heel and both edges (balance control).",
+ "poses": [
+  {
+   "name": "stand",
+   "contact": [
+    "foot_left",
+    "foot_right"
+   ],
+   "q_deg": {
+    "shoulder_pitch_left": -45,
+    "elbow_pitch_left": 60,
+    "wrist_pitch_left": -60,
+    "shoulder_pitch_right": -45,
+    "elbow_pitch_right": 60,
+    "wrist_pitch_right": -60
+   },
+   "description": "Standing straight on both feet; both arms reaching forward and 45 deg down, holding the payload"
+  },
+  {
+   "name": "squat_knee60",
+   "contact": [
+    "foot_left",
+    "foot_right"
+   ],
+   "q_deg": {
+    "hip_pitch_left": -30,
+    "knee_left": 60,
+    "ankle_pitch_left": -30,
+    "hip_pitch_right": -30,
+    "knee_right": 60,
+    "ankle_pitch_right": -30,
+    "shoulder_pitch_left": -45,
+    "elbow_pitch_left": 60,
+    "wrist_pitch_left": -60,
+    "shoulder_pitch_right": -45,
+    "elbow_pitch_right": 60,
+    "wrist_pitch_right": -60
+   },
+   "description": "Half squat, knees at 60 deg; both arms reaching forward and 45 deg down, holding the payload"
+  },
+  {
+   "name": "squat_knee90",
+   "contact": [
+    "foot_left",
+    "foot_right"
+   ],
+   "q_deg": {
+    "hip_pitch_left": -50,
+    "knee_left": 90,
+    "ankle_pitch_left": -40,
+    "hip_pitch_right": -50,
+    "knee_right": 90,
+    "ankle_pitch_right": -40,
+    "shoulder_pitch_left": -45,
+    "elbow_pitch_left": 60,
+    "wrist_pitch_left": -60,
+    "shoulder_pitch_right": -45,
+    "elbow_pitch_right": 60,
+    "wrist_pitch_right": -60
+   },
+   "description": "Deep squat, knees at 90 deg (ankle at its -40 deg limit); both arms reaching forward and 45 deg down, holding the payload"
+  },
+  {
+   "name": "single_leg_left",
+   "contact": [
+    "foot_left"
+   ],
+   "balance": "auto",
+   "q_deg": {
+    "hip_pitch_right": -20,
+    "knee_right": 40,
+    "ankle_pitch_right": -20,
+    "shoulder_pitch_left": -45,
+    "elbow_pitch_left": 60,
+    "wrist_pitch_left": -60,
+    "shoulder_pitch_right": -45,
+    "elbow_pitch_right": 60,
+    "wrist_pitch_right": -60
+   },
+   "description": "Standing on the left leg, right foot lifted; both arms reaching forward and 45 deg down, holding the payload"
+  },
+  {
+   "name": "single_leg_right",
+   "contact": [
+    "foot_right"
+   ],
+   "balance": "auto",
+   "q_deg": {
+    "hip_pitch_left": -20,
+    "knee_left": 40,
+    "ankle_pitch_left": -20,
+    "shoulder_pitch_left": -45,
+    "elbow_pitch_left": 60,
+    "wrist_pitch_left": -60,
+    "shoulder_pitch_right": -45,
+    "elbow_pitch_right": 60,
+    "wrist_pitch_right": -60
+   },
+   "description": "Standing on the right leg, left foot lifted; both arms reaching forward and 45 deg down, holding the payload"
+  },
+  {
+   "name": "single_leg_knee30_left",
+   "contact": [
+    "foot_left"
+   ],
+   "balance": "auto",
+   "q_deg": {
+    "hip_pitch_left": -15,
+    "knee_left": 30,
+    "ankle_pitch_left": -15,
+    "hip_pitch_right": -20,
+    "knee_right": 40,
+    "ankle_pitch_right": -20,
+    "shoulder_pitch_left": -45,
+    "elbow_pitch_left": 60,
+    "wrist_pitch_left": -60,
+    "shoulder_pitch_right": -45,
+    "elbow_pitch_right": 60,
+    "wrist_pitch_right": -60
+   },
+   "description": "Standing on a bent left leg (knee 30 deg); both arms reaching forward and 45 deg down, holding the payload"
+  },
+  {
+   "name": "single_leg_knee30_right",
+   "contact": [
+    "foot_right"
+   ],
+   "balance": "auto",
+   "q_deg": {
+    "hip_pitch_right": -15,
+    "knee_right": 30,
+    "ankle_pitch_right": -15,
+    "hip_pitch_left": -20,
+    "knee_left": 40,
+    "ankle_pitch_left": -20,
+    "shoulder_pitch_left": -45,
+    "elbow_pitch_left": 60,
+    "wrist_pitch_left": -60,
+    "shoulder_pitch_right": -45,
+    "elbow_pitch_right": 60,
+    "wrist_pitch_right": -60
+   },
+   "description": "Standing on a bent right leg (knee 30 deg); both arms reaching forward and 45 deg down, holding the payload"
+  },
+  {
+   "name": "gait_heel_strike_left",
+   "contact": [
+    "foot_left",
+    "foot_right"
+   ],
+   "q_deg": {
+    "hip_pitch_left": -10,
+    "ankle_pitch_left": 10,
+    "hip_pitch_right": 10,
+    "ankle_pitch_right": -10,
+    "shoulder_pitch_left": -45,
+    "elbow_pitch_left": 60,
+    "wrist_pitch_left": -60,
+    "shoulder_pitch_right": -45,
+    "elbow_pitch_right": 60,
+    "wrist_pitch_right": -60
+   },
+   "description": "Walking: double support, left foot ahead (step about 220 mm); both arms reaching forward and 45 deg down, holding the payload"
+  },
+  {
+   "name": "gait_mid_stance_left",
+   "contact": [
+    "foot_left"
+   ],
+   "balance": "auto",
+   "q_deg": {
+    "hip_pitch_left": -7.5,
+    "knee_left": 15,
+    "ankle_pitch_left": -7.5,
+    "hip_pitch_right": -20,
+    "knee_right": 50,
+    "ankle_pitch_right": -30,
+    "shoulder_pitch_left": -45,
+    "elbow_pitch_left": 60,
+    "wrist_pitch_left": -60,
+    "shoulder_pitch_right": -45,
+    "elbow_pitch_right": 60,
+    "wrist_pitch_right": -60
+   },
+   "description": "Walking: left mid-stance, knee 15 deg, right leg swinging; both arms reaching forward and 45 deg down, holding the payload"
+  },
+  {
+   "name": "gait_terminal_stance_left",
+   "contact": [
+    "foot_left"
+   ],
+   "balance": "auto",
+   "q_deg": {
+    "hip_pitch_left": 10,
+    "knee_left": 5,
+    "ankle_pitch_left": -15,
+    "hip_pitch_right": -20,
+    "knee_right": 10,
+    "ankle_pitch_right": 10,
+    "shoulder_pitch_left": -45,
+    "elbow_pitch_left": 60,
+    "wrist_pitch_left": -60,
+    "shoulder_pitch_right": -45,
+    "elbow_pitch_right": 60,
+    "wrist_pitch_right": -60
+   },
+   "description": "Walking: left leg trailing before push-off, right leg reaching forward; both arms reaching forward and 45 deg down, holding the payload"
+  },
+  {
+   "name": "gait_heel_strike_right",
+   "contact": [
+    "foot_left",
+    "foot_right"
+   ],
+   "q_deg": {
+    "hip_pitch_right": -10,
+    "ankle_pitch_right": 10,
+    "hip_pitch_left": 10,
+    "ankle_pitch_left": -10,
+    "shoulder_pitch_left": -45,
+    "elbow_pitch_left": 60,
+    "wrist_pitch_left": -60,
+    "shoulder_pitch_right": -45,
+    "elbow_pitch_right": 60,
+    "wrist_pitch_right": -60
+   },
+   "description": "Walking: double support, right foot ahead; both arms reaching forward and 45 deg down, holding the payload"
+  },
+  {
+   "name": "gait_mid_stance_right",
+   "contact": [
+    "foot_right"
+   ],
+   "balance": "auto",
+   "q_deg": {
+    "hip_pitch_right": -7.5,
+    "knee_right": 15,
+    "ankle_pitch_right": -7.5,
+    "hip_pitch_left": -20,
+    "knee_left": 50,
+    "ankle_pitch_left": -30,
+    "shoulder_pitch_left": -45,
+    "elbow_pitch_left": 60,
+    "wrist_pitch_left": -60,
+    "shoulder_pitch_right": -45,
+    "elbow_pitch_right": 60,
+    "wrist_pitch_right": -60
+   },
+   "description": "Walking: right mid-stance, knee 15 deg, left leg swinging; both arms reaching forward and 45 deg down, holding the payload"
+  },
+  {
+   "name": "gait_terminal_stance_right",
+   "contact": [
+    "foot_right"
+   ],
+   "balance": "auto",
+   "q_deg": {
+    "hip_pitch_right": 10,
+    "knee_right": 5,
+    "ankle_pitch_right": -15,
+    "hip_pitch_left": -20,
+    "knee_left": 10,
+    "ankle_pitch_left": 10,
+    "shoulder_pitch_left": -45,
+    "elbow_pitch_left": 60,
+    "wrist_pitch_left": -60,
+    "shoulder_pitch_right": -45,
+    "elbow_pitch_right": 60,
+    "wrist_pitch_right": -60
+   },
+   "description": "Walking: right leg trailing before push-off, left leg reaching forward; both arms reaching forward and 45 deg down, holding the payload"
+  },
+  {
+   "name": "stand_arms_ready",
+   "contact": [
+    "foot_left",
+    "foot_right"
+   ],
+   "q_deg": {},
+   "description": "Standing, arms in the ready pose (built pose), holding the payload"
+  },
+  {
+   "name": "stand_table_pick",
+   "contact": [
+    "foot_left",
+    "foot_right"
+   ],
+   "q_deg": {
+    "shoulder_pitch_left": -136.4,
+    "elbow_pitch_left": 164.8,
+    "wrist_pitch_left": -28.3,
+    "shoulder_pitch_right": -136.4,
+    "elbow_pitch_right": 164.8,
+    "wrist_pitch_right": -28.3
+   },
+   "description": "Standing, picking from a 450 mm table at x = 300 mm (arm reaches over: elbow high, forearm folded down)"
+  },
+  {
+   "name": "stand_table_far",
+   "contact": [
+    "foot_left",
+    "foot_right"
+   ],
+   "q_deg": {
+    "shoulder_pitch_left": -107.6,
+    "elbow_pitch_left": 102.9,
+    "wrist_pitch_left": 4.7,
+    "shoulder_pitch_right": -107.6,
+    "elbow_pitch_right": 102.9,
+    "wrist_pitch_right": 4.7
+   },
+   "description": "Standing, picking from a 450 mm table at x = 390 mm"
+  },
+  {
+   "name": "stand_arms_horizontal",
+   "contact": [
+    "foot_left",
+    "foot_right"
+   ],
+   "q_deg": {
+    "shoulder_pitch_left": -90,
+    "elbow_pitch_left": 60,
+    "wrist_pitch_left": -60,
+    "shoulder_pitch_right": -90,
+    "elbow_pitch_right": 60,
+    "wrist_pitch_right": -60
+   },
+   "description": "Standing, both arms straight out forward and horizontal (longest lever) with the payload"
+  },
+  {
+   "name": "squat_floor_pick",
+   "contact": [
+    "foot_left",
+    "foot_right"
+   ],
+   "q_deg": {
+    "hip_pitch_left": -95,
+    "knee_left": 130,
+    "ankle_pitch_left": -35,
+    "hip_pitch_right": -95,
+    "knee_right": 130,
+    "ankle_pitch_right": -35,
+    "shoulder_pitch_left": -16.4,
+    "elbow_pitch_left": 21.1,
+    "wrist_pitch_left": -4.7,
+    "shoulder_pitch_right": -16.4,
+    "elbow_pitch_right": 21.1,
+    "wrist_pitch_right": -4.7
+   },
+   "description": "Full squat (hip -95, knee 130, ankle -35), grasping 30 mm above the floor at x = 200 mm"
+  },
+  {
+   "name": "squat_knee90_reach",
+   "contact": [
+    "foot_left",
+    "foot_right"
+   ],
+   "q_deg": {
+    "hip_pitch_left": -50,
+    "knee_left": 90,
+    "ankle_pitch_left": -40,
+    "hip_pitch_right": -50,
+    "knee_right": 90,
+    "ankle_pitch_right": -40,
+    "shoulder_pitch_left": -45,
+    "elbow_pitch_left": 60,
+    "wrist_pitch_left": -60,
+    "shoulder_pitch_right": -45,
+    "elbow_pitch_right": 60,
+    "wrist_pitch_right": -60
+   },
+   "description": "Knees at 90 deg, arms reaching forward and 45 deg down"
+  },
+  {
+   "name": "squat_floor_pick_arms_out",
+   "contact": [
+    "foot_left",
+    "foot_right"
+   ],
+   "q_deg": {
+    "hip_pitch_left": -95,
+    "knee_left": 130,
+    "ankle_pitch_left": -35,
+    "hip_pitch_right": -95,
+    "knee_right": 130,
+    "ankle_pitch_right": -35,
+    "shoulder_pitch_left": -90,
+    "elbow_pitch_left": 60,
+    "wrist_pitch_left": -60,
+    "shoulder_pitch_right": -90,
+    "elbow_pitch_right": 60,
+    "wrist_pitch_right": -60
+   },
+   "description": "Full squat with both arms straight out forward (worst arm lever in the squat)"
+  }
+ ]
+}
