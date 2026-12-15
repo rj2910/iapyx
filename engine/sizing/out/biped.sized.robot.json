@@ -451,7 +451,7 @@
         30
       ],
       "actuator": "myactuator-x10-200",
-      "required_torque_nm": 6.986
+      "required_torque_nm": 7.128
     },
     {
       "name": "hip_roll_left_mount",
@@ -489,7 +489,7 @@
         45
       ],
       "actuator": "myactuator-x10-200",
-      "required_torque_nm": 30.289
+      "required_torque_nm": 30.303
     },
     {
       "name": "hip_pitch_left_mount",
@@ -527,7 +527,7 @@
         30
       ],
       "actuator": "myactuator-x10-200",
-      "required_torque_nm": 15.427
+      "required_torque_nm": 15.562
     },
     {
       "name": "knee_left_mount",
@@ -565,7 +565,7 @@
         135
       ],
       "actuator": "myactuator-x10-200",
-      "required_torque_nm": 17.099
+      "required_torque_nm": 16.884
     },
     {
       "name": "ankle_pitch_left_mount",
@@ -603,7 +603,7 @@
         40
       ],
       "actuator": "myactuator-x8-120",
-      "required_torque_nm": 18.19
+      "required_torque_nm": 18.118
     },
     {
       "name": "ankle_roll_left_mount",
@@ -641,7 +641,7 @@
         25
       ],
       "actuator": "myactuator-x6-60",
-      "required_torque_nm": 11.511
+      "required_torque_nm": 9.098
     },
     {
       "name": "hip_yaw_right_mount",
@@ -679,7 +679,7 @@
         30
       ],
       "actuator": "myactuator-x10-200",
-      "required_torque_nm": 6.986
+      "required_torque_nm": 7.128
     },
     {
       "name": "hip_roll_right_mount",
@@ -717,7 +717,7 @@
         25
       ],
       "actuator": "myactuator-x10-200",
-      "required_torque_nm": 30.289
+      "required_torque_nm": 30.303
     },
     {
       "name": "hip_pitch_right_mount",
@@ -755,7 +755,7 @@
         30
       ],
       "actuator": "myactuator-x10-200",
-      "required_torque_nm": 15.427
+      "required_torque_nm": 15.562
     },
     {
       "name": "knee_right_mount",
@@ -793,7 +793,7 @@
         135
       ],
       "actuator": "myactuator-x10-200",
-      "required_torque_nm": 17.099
+      "required_torque_nm": 16.884
     },
     {
       "name": "ankle_pitch_right_mount",
@@ -831,7 +831,7 @@
         40
       ],
       "actuator": "myactuator-x8-120",
-      "required_torque_nm": 18.19
+      "required_torque_nm": 18.118
     },
     {
       "name": "ankle_roll_right_mount",
@@ -869,7 +869,7 @@
         25
       ],
       "actuator": "myactuator-x6-60",
-      "required_torque_nm": 11.511
+      "required_torque_nm": 9.098
     }
   ],
   "assets": {

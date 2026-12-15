@@ -191,9 +191,9 @@
       "status": "pass",
       "recommended": {
         "id": "servo-6kgcm",
-        "reason": "keep: 0.52 N·m peak gives 3.79x (needs 0.21 N·m at 1.5x)",
+        "reason": "keep: 0.52 N·m peak gives 3.79x (needs 0.21 N·m at 1.5x); lighter kst-x08h-plus (0.009 kg) would also pass",
         "covers_envelope": true,
-        "envelope_option": "servo-6kgcm"
+        "envelope_option": "kst-x08h-plus"
       },
       "note": null
     },

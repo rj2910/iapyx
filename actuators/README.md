@@ -25,6 +25,13 @@
 | `myactuator-x12-320` | listing | **not on myactuator.com**; still unverified (reseller rated 85 added) |
 | `myactuator-rh-25` | listing: peak 157 | verified: rated 108, **peak 142**, 2.42 kg, 110×89.5, 16×M4 on PCD 77 |
 | `myactuator-rh-32` | listing | **not on myactuator.com** (RH series is 14/17/20/25); still unverified |
+| `feetech-scs0009` | new (hand) | 0.226 N·m stall, 0.069 rated @6 V, 13.2 g, 23.2 × 12.1 × 25.25 mm, TTL bus, potentiometer |
+| `feetech-sts3032` | new (hand) | 0.441 N·m stall, 0.147 rated @6 V, 20 g, 32 × 12 × 27.5 mm, TTL bus, coreless, 12-bit |
+| `towerpro-mg90s` | new (face) | 0.177 N·m @4.8 V (0.216 @6.6 V), 13.4 g, 22.8 × 12.2 × 28.5 mm, PWM |
+| `kst-x08h-plus` | new (face, quiet) | 0.475 N·m @7.4 V (0.373 @6 V), 9 g, 23.5 × 8 × 16.8 mm, coreless, PWM; $39.99 (KST store, 2026-12-14) |
+| `savox-sh-0257mg-plus` | new (face) | 0.216 N·m @6 V, 14 g, 22.8 × 12.0 × 25.4 mm, digital, PWM, official STEP |
+
+**Linear micro actuators (Actuonix PQ12, L12)** for the hand were requested. actuonix.com blocks automated access (Cloudflare) and no other official source was reachable, so none is in the catalog. The schema also has no `linear` kind and no force field: see the open questions in `docs/progress/wave1-actuators.md`.
 
 ## Official CAD (STEP) files
 
@@ -57,3 +64,7 @@ Serial-bus servos:
 | ROBOTIS XL430-W250-T (not in catalog) | — | official STEP | not reported | https://www.robotis.com/service/download.php?no=773 |
 | Feetech STS3215 | `servo-30kgcm`, `servo-20kgcm` | **reseller** (Waveshare) STEP zip; Feetech publishes drawings and PDFs only | 0.57 MB | https://files.waveshare.com/upload/5/59/ST3215-3D.zip |
 | Feetech STS3250 | `feetech-sts3250` | none found | — | — |
+| Savox SH-0257MG+ | `savox-sh-0257mg-plus` | official STEP (Dropbox link on savox-servo.com) | not reported | https://www.dropbox.com/scl/fi/j0iuoavfya76yc1l8ampz/SH-0257MGP.STEP?rlkey=6q33e98obb65j74dc5uzyaswv&dl=0 |
+| Feetech SCS0009, STS3032 | `feetech-scs0009`, `feetech-sts3032` | none (2D drawings and PDF datasheets only) | — | — |
+| TowerPro MG90S | `towerpro-mg90s` | none found | — | — |
+| KST X08H Plus | `kst-x08h-plus` | no STEP; "Technical Specification" download on the product page | — | — |

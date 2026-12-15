@@ -347,6 +347,133 @@
       ],
       "verified": false,
       "notes": "Not listed on myactuator.com (RH series: RH-14, RH-17, RH-20, RH-25 only) as of 2026-12-13; could not be verified. Kept so the id stays valid."
+    },
+    {
+      "id": "feetech-scs0009",
+      "vendor": "Feetech",
+      "model": "SCS0009 (SC-0090-C001)",
+      "kind": "serial_bus_servo",
+      "peak_torque_nm": 0.226,
+      "rated_torque_nm": 0.069,
+      "rated_speed_rpm": 100,
+      "mass_kg": 0.0132,
+      "size_mm": {
+        "diameter": 23.2,
+        "length": 25.25
+      },
+      "voltage_v": 6,
+      "comms": [
+        "ttl_bus"
+      ],
+      "encoders": "single",
+      "sources": [
+        "https://www.feetechrc.com/6v-23kg-serial-bus-steering-gear_65522",
+        "https://www.feetechrc.com/Data/feetechrc/upload/file/20260622/6391771873533994748433885.pdf"
+      ],
+      "verified": true,
+      "notes": "Hand candidate (finger flexion through a tendon or linkage). Stall 2.3 kg·cm and rated 0.7 kg·cm @6 V (operating 4-7.4 V), 0.1 s/60° @6 V, 13.2 g, box 23.2 x 12.1 x 25.25 mm, potentiometer feedback (300°, 1024 steps), iron-core motor, half-duplex TTL bus up to 1 Mbps, 20T spline. The listing page gives 0.07 s/60° and 12.5 g; the detail page is used. No official STEP (2D drawing only)."
+    },
+    {
+      "id": "feetech-sts3032",
+      "vendor": "Feetech",
+      "model": "STS3032 (ST-3032-C001)",
+      "kind": "serial_bus_servo",
+      "peak_torque_nm": 0.441,
+      "rated_torque_nm": 0.147,
+      "rated_speed_rpm": 111,
+      "mass_kg": 0.02,
+      "size_mm": {
+        "diameter": 27.5,
+        "length": 32
+      },
+      "voltage_v": 6,
+      "comms": [
+        "ttl_bus"
+      ],
+      "encoders": "single",
+      "sources": [
+        "https://www.feetechrc.com/6v-45kg-magnetic-code-360-degree-serial-bus-steering-gear",
+        "https://www.feetechrc.com/568388",
+        "https://www.feetechrc.com/Data/feetechrc/upload/file/20260622/6391772539739757769932408.pdf"
+      ],
+      "verified": true,
+      "notes": "Hand candidate with twice the SCS0009's torque, for the thumb and the stronger fingers. Stall 4.5 kg·cm and rated 1.5 kg·cm @6 V (4.8-6 V), 0.09 s/60° (110 rpm listed), 20 g (C036 double-shaft variant 20.6 g), box 32 x 12 x 27.5 mm, coreless motor, metal gears, 2 ball bearings, 360° 12-bit position, half-duplex TTL bus, 25T spline. The C001 page lists a potentiometer but titles it a 12-bit magnetic encoder; C036 is magnetic. The listing's 23.2 x 12.1 x 28.5 mm contradicts the detail page. No official STEP."
+    },
+    {
+      "id": "towerpro-mg90s",
+      "vendor": "TowerPro",
+      "model": "MG90S",
+      "kind": "hobby_servo",
+      "peak_torque_nm": 0.177,
+      "rated_speed_rpm": 100,
+      "mass_kg": 0.0134,
+      "size_mm": {
+        "diameter": 22.8,
+        "length": 28.5
+      },
+      "voltage_v": 4.8,
+      "comms": [
+        "pwm"
+      ],
+      "sources": [
+        "https://towerpro.com.tw/product/mg90s-3/"
+      ],
+      "verified": true,
+      "notes": "Face candidate (eyebrows, eyelids, jaw): the common metal-gear 9 g class, though it actually weighs 13.4 g. Stall 1.8 kg·cm @4.8 V and 2.2 kg·cm @6.6 V; 0.10 s/60° @4.8 V and 0.08 @6.0 V. The page's test voltages are inconsistent: it lists 4.8 V operating. 22.8 x 12.2 x 28.5 mm, dead band 1 µs, PWM, aluminium output shaft and gear upgrade. Audible gear and motor noise; no rated torque, no feedback, no STEP."
+    },
+    {
+      "id": "kst-x08h-plus",
+      "vendor": "KST",
+      "model": "X08H Plus V6.0",
+      "kind": "hobby_servo",
+      "peak_torque_nm": 0.475,
+      "rated_speed_rpm": 83,
+      "mass_kg": 0.009,
+      "size_mm": {
+        "diameter": 16.8,
+        "length": 23.5
+      },
+      "voltage_v": 7.4,
+      "comms": [
+        "pwm"
+      ],
+      "price_usd": {
+        "value": 39.99,
+        "source": "https://www.kstservos.com/products/x08h-plus-horizontal-lug-servo-5-3kg-cm-0-09s-9-5g-8mm",
+        "date": "2026-12-14",
+        "verified": true
+      },
+      "sources": [
+        "https://www.kstservos.com/products/x08h-plus-horizontal-lug-servo-5-3kg-cm-0-09s-9-5g-8mm"
+      ],
+      "verified": true,
+      "notes": "Quiet face candidate: coreless DC motor, hardened-steel gears, aluminium case, only 8 mm thick (23.5 x 8 x 16.8 mm), 9 g. Torque 2.4 / 3.8 / 4.84 / 5.3 kg·cm and speed 0.18 / 0.15 / 0.12 / 0.09 s/60° at 3.8 / 6.0 / 7.4 / 8.4 V; rated 7.4 V (range 3.8-8.4 V). 1520 µs centre at 333 Hz, ±60° travel, potentiometer. Price is from KST's own store on 2026-12-14."
+    },
+    {
+      "id": "savox-sh-0257mg-plus",
+      "vendor": "Savox",
+      "model": "SH-0257MG+",
+      "kind": "hobby_servo",
+      "peak_torque_nm": 0.216,
+      "rated_speed_rpm": 111,
+      "mass_kg": 0.014,
+      "size_mm": {
+        "diameter": 22.8,
+        "length": 25.4
+      },
+      "voltage_v": 6,
+      "comms": [
+        "pwm"
+      ],
+      "cad": {
+        "source_url": "https://www.dropbox.com/scl/fi/j0iuoavfya76yc1l8ampz/SH-0257MGP.STEP?rlkey=6q33e98obb65j74dc5uzyaswv&dl=0",
+        "license_note": "Official STEP linked from savox-servo.com (Dropbox); not downloaded; terms not stated"
+      },
+      "sources": [
+        "https://www.savox-servo.com/en/product/SH-0257MGplus/savox-servo-sh-0257mg-digital-dc-motor-metal-gear"
+      ],
+      "verified": true,
+      "notes": "Digital alternative to the MG90S in the same footprint: 22.8 x 12.0 x 25.4 mm, 14 g. 1.8 kg·cm @4.8 V and 2.2 kg·cm @6.0 V; 0.13 / 0.09 s/60°; metal gears, aluminium and composite case, soft start, cored DC motor (not coreless). Rated current 180 mA, stall 1.4 A. The only face candidate with an official STEP."
     }
   ]
 }
