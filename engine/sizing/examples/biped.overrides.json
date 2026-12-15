@@ -1,7 +1,7 @@
 {
-  "_source": "cad/templates/biped.py on wave1/biped-cad: FOOT_L 220, FOOT_W 110, FOOT_X 30 (sole centre ahead of the ankle axis), legs at y = +-100",
+  "_source": "cad/templates/biped.py: FOOT_L 220, FOOT_W 110, FOOT_X -25 (sole centre 25 mm behind the ankle axis). offset_mm is relative to each foot's joint origin, so the sole follows changes in leg spacing.",
   "feet": {
-    "foot_left": {"size_mm": [220, 110], "center_mm": [30, 100]},
-    "foot_right": {"size_mm": [220, 110], "center_mm": [30, -100]}
+    "foot_left": {"size_mm": [220, 110], "offset_mm": [-25, 0]},
+    "foot_right": {"size_mm": [220, 110], "offset_mm": [-25, 0]}
   }
 }

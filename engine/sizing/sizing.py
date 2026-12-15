@@ -335,12 +335,20 @@ def payload_points(model: Model, spec: dict, overrides: dict) -> list[tuple[str,
     if p:
         return [(p["part"], mm(p["at_mm"]) if "at_mm" in p else
                  next(m.com for m in model.masses if m.label == p["part"]))]
-    if spec.get("morphology") in ("biped", "humanoid"):
+    if spec.get("morphology") == "biped":
         root_com = next((m.com for m in model.masses if m.label == model.root), (0.0, 0.0, 0.0))
         return [(model.root, root_com)]
     depth = {label: len(model.ancestors_joints(label)) for label in model.children}
     parts = {p["label"]: p for p in spec["parts"]}
     leaves = [l for l in model.children if not model.children[l] and parts[l].get("layer") != "actuators"]
+    if spec.get("morphology") == "humanoid":
+        # the hands carry it: drop leaves under a leg (feet) and the head's sensors; prefer gripper parts
+        leg_tops = {model.ancestors_joints(f)[0].child for f in model.children
+                    if f.startswith("foot") and model.ancestors_joints(f)}
+        leaves = [l for l in leaves if not any(l in model.subtree(t) for t in leg_tops)
+                  and parts[l].get("layer") not in ("sensors", "electronics")]
+        hands = [l for l in leaves if parts[l].get("layer") == "gripper"]
+        leaves = hands or leaves
     if not leaves:
         return []
     deepest = max(depth[l] for l in leaves)
@@ -399,13 +407,19 @@ def centre_of_mass(model: Model, tf: dict[str, Tf]) -> Vec:
 
 def footprint(model: Model, label: str, overrides: dict | None = None) -> tuple[float, float, float, float]:
     """(centre x, centre y, half length, half width) in m of a stance part's sole, zero pose.
-    From overrides {"feet": {label: {"size_mm": [L, W], "center_mm": [x, y]}}}; otherwise centred
+    From overrides {"feet": {label: {"size_mm": [L, W], "offset_mm": [dx, dy]}}} (sole centre relative
+    to the foot joint's origin) or "center_mm": [x, y] (absolute); otherwise centred
     under the part's joint origin with L = 0.25 x height_mm and W = L / 2 (warned)."""
     f = (overrides or {}).get("feet", {}).get(label)
     origin = model.child_joint[label].origin if label in model.child_joint else (0.0, 0.0, 0.0)
     if f:
         L, W = f["size_mm"]
-        c = mm(list(f["center_mm"]) + [0]) if "center_mm" in f else origin
+        if "center_mm" in f:  # absolute, robot frame
+            c = mm(list(f["center_mm"]) + [0])
+        elif "offset_mm" in f:  # from the foot's joint origin: follows geometry changes
+            c = add(origin, mm(list(f["offset_mm"]) + [0]))
+        else:
+            c = origin
         return (c[0], c[1], L / 2000.0, W / 2000.0)
     h = model.spec.get("requirements", {}).get("height_mm")
     if not h:
