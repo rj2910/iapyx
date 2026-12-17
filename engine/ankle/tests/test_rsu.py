@@ -12,8 +12,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import rsu  # noqa: E402
 
-# The prototype's left ankle (cad/templates/biped.py, ankle="parallel", X8-120 motors, X10-200 knee).
-H_A, H_B, Y, C = 205.0, 101.0, 54.75, 70.0
+# The prototype's left ankle (cad/templates/biped.py, ankle="parallel", X8-120 motors, X12-320 knee).
+H_A, H_B, Y, C = 205.0, 101.0, 56.5, 70.0
 PROTO = [rsu.Leg((0, Y, H_A), (C, Y, -10), -90, C, H_A + 10), rsu.Leg((0, -Y, H_B), (C, -Y, -10), -90, C, H_B + 10)]
 ROLL, PITCH = (-25, 25), (-40, 40)
 
