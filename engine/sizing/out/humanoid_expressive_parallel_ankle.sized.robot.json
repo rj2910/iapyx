@@ -4,7 +4,7 @@
   "name": "Daedalus humanoid with expressive face (parallel ankle)",
   "summary": "The humanoid with a lifelike expressive face instead of a screen; RSU parallel ankles (Wave 4 prototype)",
   "morphology": "humanoid",
-  "description": "Assembled in cad/templates/humanoid.py from the biped legs (imported from cad/templates/biped.py) plus a waist yaw, a torso shell with an electronics bay (battery, driver board, compute, IMU), two 5-joint arms (shoulder pitch, roll, yaw, elbow, wrist roll) with five-finger hands, and a head on neck yaw and pitch carrying the expressive head: 55 actuated DoF. Head: the Eva-inspired expressive head of cad/modules/expressive_head.py (silicone mask pulled by 12 wire muscles, two-servo jaw, eyes with cameras and eyelids, microphones, speaker, Pi 5), moved onto the neck_pitch axis, its neck_adapter the child of neck_pitch in place of the screen head; its joint names are unchanged and its expressions block is carried over below. Hands: underactuated five-finger hands on the wrist roll, palm 78 x 32 x 88 mm, middle finger 94 mm; 6 actuators per hand (one MCP flexion drive per finger, thumb rotation and thumb MCP), micro serial-bus servo proxies in the palm with no catalog id yet. Each finger's PIP and DIP and the thumb's IP follow their drive by a linkage/tendon (joint `mimic`: PIP 1.0, DIP 0.75, thumb IP 1.0 x the leader). Finger joint + flexes toward the palm; thumb_rotation + opposes; built pose is a relaxed half-curl (MCP 25, PIP 30, DIP 20 deg from straight), so 'open' is about -25 on each finger drive. Head module interface: the head mounts on the neck_pitch output (parent neck_bracket, axis +Y at the neck_pitch origin), straddling the STS3250 faces with a 47.2 mm inner yoke gap, where the expressive head is mounted. Built standing, arms hanging straight down, every joint at 0. Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins and axes in that frame and pose. Signs (right-hand rule): pitch about +Y (shoulder - raises the arm forward, elbow - flexes, knee + flexes, neck + looks down); roll about +X (+ moves the hand/foot to +Y); yaw about +Z. The right side mirrors roll and yaw limits. Arm and leg actuators are catalog-size proxy cylinders; electronics and camera are proxy boxes with assumed masses. Standing centre of mass (-55, 0, 612) mm; support box x -135..85, y -174..174 mm. Expressive-head signs: jaw + opens, eyelid_upper + closes, eye_pitch + looks down, eye_yaw + looks left; muscle slides move the skin along their axis. Ankles (Wave 4 prototype): RSU parallel mechanism after Cervettini, Mauceri et al., Humanoids 2025 (arXiv:2509.16469). The foot hangs on a passive universal joint (ankle_pitch then ankle_roll, both through U0, 52 mm above the ground); two myactuator-x8-120 motors in the shank (axes along Y, 205 and 101 mm above U0) turn 70 mm cranks that drive rods down to ball studs on the foot (70 mm ahead of U0, 56 mm either side). ankle_pitch and ankle_roll carry no actuator: the `transmissions` block maps their torques to the two motors (tau_motor = J^-T tau_joint, engine/ankle/rsu.py). The cranks and rods are recorded as fixed joints (a closed loop is not a tree). The knee stays at the serial legs' height, so everything above the knee is unchanged; feet are 125 mm wide so the rods' studs stay on the sole.",
+  "description": "Assembled in cad/templates/humanoid.py from the biped legs (imported from cad/templates/biped.py) plus a waist yaw, a torso shell with an electronics bay (battery, driver board, compute, IMU), two 5-joint arms (shoulder pitch, roll, yaw, elbow, wrist roll) with five-finger hands, and a head on neck yaw and pitch carrying the expressive head: 55 actuated DoF. Head: the Eva-inspired expressive head of cad/modules/expressive_head.py (silicone mask pulled by 12 wire muscles, two-servo jaw, eyes with cameras and eyelids, microphones, speaker, Pi 5), moved onto the neck_pitch axis, its neck_adapter the child of neck_pitch in place of the screen head; its joint names are unchanged and its expressions block is carried over below. Hands: underactuated five-finger hands on the wrist roll, palm 78 x 32 x 88 mm, middle finger 94 mm; 6 actuators per hand (one MCP flexion drive per finger, thumb rotation and thumb MCP), micro serial-bus servo proxies in the palm with no catalog id yet. Each finger's PIP and DIP and the thumb's IP follow their drive by a linkage/tendon (joint `mimic`: PIP 1.0, DIP 0.75, thumb IP 1.0 x the leader). Finger joint + flexes toward the palm; thumb_rotation + opposes; built pose is a relaxed half-curl (MCP 25, PIP 30, DIP 20 deg from straight), so 'open' is about -25 on each finger drive. Head module interface: the head mounts on the neck_pitch output (parent neck_bracket, axis +Y at the neck_pitch origin), straddling the STS3250 faces with a 47.2 mm inner yoke gap, where the expressive head is mounted. Built standing, arms hanging straight down, every joint at 0. Frame: +X forward, +Y left, +Z up, soles on z=0; joint origins and axes in that frame and pose. Signs (right-hand rule): pitch about +Y (shoulder - raises the arm forward, elbow - flexes, knee + flexes, neck + looks down); roll about +X (+ moves the hand/foot to +Y); yaw about +Z. The right side mirrors roll and yaw limits. Arm and leg actuators are catalog-size proxy cylinders; electronics and camera are proxy boxes with assumed masses. Standing centre of mass (-57, 0, 639) mm; support box x -135..85, y -176..176 mm. Expressive-head signs: jaw + opens, eyelid_upper + closes, eye_pitch + looks down, eye_yaw + looks left; muscle slides move the skin along their axis. Ankles (Wave 4 prototype): RSU parallel mechanism after Cervettini, Mauceri et al., Humanoids 2025 (arXiv:2509.16469). The foot hangs on a passive universal joint (ankle_pitch then ankle_roll, both through U0, 52 mm above the ground); two myactuator-x8-120 motors in the shank (axes along Y, 212 and 108 mm above U0) turn 75 mm cranks that drive rods down to ball studs on the foot (75 mm ahead of U0, 59 mm either side). ankle_pitch and ankle_roll carry no actuator: the `transmissions` block maps their torques to the two motors (tau_motor = J^-T tau_joint, engine/ankle/rsu.py). The cranks and rods are recorded as fixed joints (a closed loop is not a tree). The knee stays at the serial legs' height, so everything above the knee is unchanged; feet are 130 mm wide so the rods' studs stay on the sole.",
   "requirements": {
     "task": "Stand, walk, squat and pick up light objects with two five-finger hands, and show the six basic emotions on a silicone face; full-body Wave 4 prototype (parallel ankle)",
     "payload_kg": 0.5,
@@ -69,13 +69,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 368,
-        "hours": 20.4
+        "grams": 376,
+        "hours": 20.9
       },
       "explode_dir": [
-        0.0371,
-        0.1203,
-        -0.992
+        0.0276,
+        0.1193,
+        -0.9925
       ]
     },
     {
@@ -85,13 +85,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 272,
-        "hours": 15.1
+        "grams": 288,
+        "hours": 16.0
       },
       "explode_dir": [
-        0.0508,
-        0.0574,
-        -0.9971
+        0.0478,
+        0.057,
+        -0.9972
       ]
     },
     {
@@ -117,8 +117,8 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 205,
-        "hours": 11.4
+        "grams": 212,
+        "hours": 11.8
       },
       "explode_dir": [
         -0.0284,
@@ -133,13 +133,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 12,
+        "grams": 13,
         "hours": 0.7
       },
       "explode_dir": [
-        0.0478,
-        0.1521,
-        -0.9872
+        0.0487,
+        0.1572,
+        -0.9864
       ]
     },
     {
@@ -149,13 +149,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 12,
+        "grams": 13,
         "hours": 0.7
       },
       "explode_dir": [
-        0.04,
-        -0.0276,
-        -0.9988
+        0.0406,
+        -0.0305,
+        -0.9987
       ]
     },
     {
@@ -169,9 +169,9 @@
         "hours": 0.3
       },
       "explode_dir": [
-        0.1139,
-        0.1408,
-        -0.9835
+        0.1225,
+        0.145,
+        -0.9818
       ]
     },
     {
@@ -185,9 +185,9 @@
         "hours": 0.2
       },
       "explode_dir": [
-        0.106,
-        -0.0401,
-        -0.9936
+        0.114,
+        -0.0437,
+        -0.9925
       ]
     },
     {
@@ -237,7 +237,7 @@
       "name": "Knee actuator (left)",
       "layer": "actuators",
       "side": "left",
-      "actuator": "myactuator-x12-320",
+      "actuator": "myactuator-rh-25",
       "cad_fidelity": "proxy",
       "drives": "knee_left",
       "explode_dir": [
@@ -256,8 +256,8 @@
       "drives": "ankle_a_left",
       "explode_dir": [
         0.0,
-        0.0602,
-        -0.9982
+        0.0611,
+        -0.9981
       ]
     },
     {
@@ -270,8 +270,8 @@
       "drives": "ankle_b_left",
       "explode_dir": [
         0.0,
-        0.0498,
-        -0.9988
+        0.0504,
+        -0.9987
       ]
     },
     {
@@ -313,13 +313,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 368,
-        "hours": 20.4
+        "grams": 376,
+        "hours": 20.9
       },
       "explode_dir": [
-        0.0371,
-        -0.1203,
-        -0.992
+        0.0276,
+        -0.1193,
+        -0.9925
       ]
     },
     {
@@ -329,13 +329,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 272,
-        "hours": 15.1
+        "grams": 288,
+        "hours": 16.0
       },
       "explode_dir": [
-        0.0508,
-        -0.0574,
-        -0.9971
+        0.0478,
+        -0.057,
+        -0.9972
       ]
     },
     {
@@ -361,8 +361,8 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 205,
-        "hours": 11.4
+        "grams": 212,
+        "hours": 11.8
       },
       "explode_dir": [
         -0.0284,
@@ -377,13 +377,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 12,
+        "grams": 13,
         "hours": 0.7
       },
       "explode_dir": [
-        0.0478,
-        -0.1521,
-        -0.9872
+        0.0487,
+        -0.1572,
+        -0.9864
       ]
     },
     {
@@ -393,13 +393,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 12,
+        "grams": 13,
         "hours": 0.7
       },
       "explode_dir": [
-        0.04,
-        0.0276,
-        -0.9988
+        0.0406,
+        0.0305,
+        -0.9987
       ]
     },
     {
@@ -413,9 +413,9 @@
         "hours": 0.3
       },
       "explode_dir": [
-        0.1139,
-        -0.1408,
-        -0.9835
+        0.1225,
+        -0.145,
+        -0.9818
       ]
     },
     {
@@ -429,9 +429,9 @@
         "hours": 0.2
       },
       "explode_dir": [
-        0.106,
-        0.0401,
-        -0.9936
+        0.114,
+        0.0437,
+        -0.9925
       ]
     },
     {
@@ -481,7 +481,7 @@
       "name": "Knee actuator (right)",
       "layer": "actuators",
       "side": "right",
-      "actuator": "myactuator-x12-320",
+      "actuator": "myactuator-rh-25",
       "cad_fidelity": "proxy",
       "drives": "knee_right",
       "explode_dir": [
@@ -500,8 +500,8 @@
       "drives": "ankle_a_right",
       "explode_dir": [
         0.0,
-        -0.0602,
-        -0.9982
+        -0.0611,
+        -0.9981
       ]
     },
     {
@@ -514,8 +514,8 @@
       "drives": "ankle_b_right",
       "explode_dir": [
         0.0,
-        -0.0498,
-        -0.9988
+        -0.0504,
+        -0.9987
       ]
     },
     {
@@ -540,8 +540,8 @@
       "side": "center",
       "printed": {
         "material": "PA12-CF",
-        "grams": 1048,
-        "hours": 58.2
+        "grams": 1089,
+        "hours": 60.5
       },
       "explode_dir": [
         0.0,
@@ -611,7 +611,7 @@
       "name": "Shoulder pitch actuator (left)",
       "layer": "actuators",
       "side": "left",
-      "actuator": "myactuator-x6-60",
+      "actuator": "myactuator-x8-120",
       "cad_fidelity": "proxy",
       "drives": "shoulder_pitch_left",
       "explode_dir": [
@@ -627,13 +627,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 72,
-        "hours": 4.0
+        "grams": 89,
+        "hours": 4.9
       },
       "explode_dir": [
         0.0,
-        0.8953,
-        -0.4455
+        0.9,
+        -0.4358
       ]
     },
     {
@@ -641,13 +641,13 @@
       "name": "Shoulder roll actuator (left)",
       "layer": "actuators",
       "side": "left",
-      "actuator": "myactuator-x6-60",
+      "actuator": "myactuator-x8-120",
       "cad_fidelity": "proxy",
       "drives": "shoulder_roll_left",
       "explode_dir": [
         0.0,
-        0.4099,
-        -0.9121
+        0.356,
+        -0.9345
       ]
     },
     {
@@ -657,13 +657,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 209,
-        "hours": 11.6
+        "grams": 128,
+        "hours": 7.1
       },
       "explode_dir": [
         0.0,
-        0.2751,
-        -0.9614
+        0.2981,
+        -0.9545
       ]
     },
     {
@@ -676,8 +676,8 @@
       "drives": "shoulder_yaw_left",
       "explode_dir": [
         0.0,
-        0.1829,
-        -0.9831
+        0.1938,
+        -0.981
       ]
     },
     {
@@ -687,13 +687,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 44,
-        "hours": 2.4
+        "grams": 72,
+        "hours": 4.0
       },
       "explode_dir": [
         0.0,
-        0.1513,
-        -0.9885
+        0.1565,
+        -0.9877
       ]
     },
     {
@@ -701,7 +701,7 @@
       "name": "Elbow actuator (left)",
       "layer": "actuators",
       "side": "left",
-      "actuator": "myactuator-x4-36-l",
+      "actuator": "myactuator-x6-60",
       "cad_fidelity": "proxy",
       "drives": "elbow_left",
       "explode_dir": [
@@ -717,13 +717,13 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 193,
-        "hours": 10.7
+        "grams": 228,
+        "hours": 12.7
       },
       "explode_dir": [
         0.0,
-        0.1075,
-        -0.9942
+        0.1098,
+        -0.994
       ]
     },
     {
@@ -1106,7 +1106,7 @@
       "name": "Shoulder pitch actuator (right)",
       "layer": "actuators",
       "side": "right",
-      "actuator": "myactuator-x6-60",
+      "actuator": "myactuator-x8-120",
       "cad_fidelity": "proxy",
       "drives": "shoulder_pitch_right",
       "explode_dir": [
@@ -1122,13 +1122,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 72,
-        "hours": 4.0
+        "grams": 89,
+        "hours": 4.9
       },
       "explode_dir": [
         0.0,
-        -0.8953,
-        -0.4455
+        -0.9,
+        -0.4358
       ]
     },
     {
@@ -1136,13 +1136,13 @@
       "name": "Shoulder roll actuator (right)",
       "layer": "actuators",
       "side": "right",
-      "actuator": "myactuator-x6-60",
+      "actuator": "myactuator-x8-120",
       "cad_fidelity": "proxy",
       "drives": "shoulder_roll_right",
       "explode_dir": [
         0.0,
-        -0.4099,
-        -0.9121
+        -0.356,
+        -0.9345
       ]
     },
     {
@@ -1152,13 +1152,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 209,
-        "hours": 11.6
+        "grams": 128,
+        "hours": 7.1
       },
       "explode_dir": [
         0.0,
-        -0.2751,
-        -0.9614
+        -0.2981,
+        -0.9545
       ]
     },
     {
@@ -1171,8 +1171,8 @@
       "drives": "shoulder_yaw_right",
       "explode_dir": [
         0.0,
-        -0.1829,
-        -0.9831
+        -0.1938,
+        -0.981
       ]
     },
     {
@@ -1182,13 +1182,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 44,
-        "hours": 2.4
+        "grams": 72,
+        "hours": 4.0
       },
       "explode_dir": [
         0.0,
-        -0.1513,
-        -0.9885
+        -0.1565,
+        -0.9877
       ]
     },
     {
@@ -1196,7 +1196,7 @@
       "name": "Elbow actuator (right)",
       "layer": "actuators",
       "side": "right",
-      "actuator": "myactuator-x4-36-l",
+      "actuator": "myactuator-x6-60",
       "cad_fidelity": "proxy",
       "drives": "elbow_right",
       "explode_dir": [
@@ -1212,13 +1212,13 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 193,
-        "hours": 10.7
+        "grams": 228,
+        "hours": 12.7
       },
       "explode_dir": [
         0.0,
-        -0.1075,
-        -0.9942
+        -0.1098,
+        -0.994
       ]
     },
     {
@@ -2850,7 +2850,7 @@
         30.0
       ],
       "actuator": "myactuator-x10-200",
-      "required_torque_nm": 8.533
+      "required_torque_nm": 8.812
     },
     {
       "name": "hip_yaw_right_mount",
@@ -2888,7 +2888,7 @@
         30.0
       ],
       "actuator": "myactuator-x10-200",
-      "required_torque_nm": 8.533
+      "required_torque_nm": 8.812
     },
     {
       "name": "hip_roll_left_mount",
@@ -2926,7 +2926,7 @@
         45.0
       ],
       "actuator": "myactuator-rh-25",
-      "required_torque_nm": 51.414
+      "required_torque_nm": 56.482
     },
     {
       "name": "hip_pitch_left_mount",
@@ -2964,7 +2964,7 @@
         30.0
       ],
       "actuator": "myactuator-x10-200",
-      "required_torque_nm": 31.423
+      "required_torque_nm": 34.78
     },
     {
       "name": "knee_left_mount",
@@ -3001,8 +3001,8 @@
         0.0,
         135.0
       ],
-      "actuator": "myactuator-x12-320",
-      "required_torque_nm": 55.919
+      "actuator": "myactuator-rh-25",
+      "required_torque_nm": 62.479
     },
     {
       "name": "ankle_pitch_left",
@@ -3023,7 +3023,7 @@
         -40.0,
         40.0
       ],
-      "required_torque_nm": 46.469
+      "required_torque_nm": 50.434
     },
     {
       "name": "ankle_a_left_mount",
@@ -3038,7 +3038,7 @@
       "origin_mm": [
         0.0,
         110.0,
-        257.0
+        264.0
       ]
     },
     {
@@ -3054,9 +3054,9 @@
       "origin_mm": [
         0.0,
         110.0,
-        257.0
+        264.0
       ],
-      "required_torque_nm": 21.654
+      "required_torque_nm": 23.566
     },
     {
       "name": "ankle_b_left_mount",
@@ -3071,7 +3071,7 @@
       "origin_mm": [
         0.0,
         110.0,
-        153.0
+        160.0
       ]
     },
     {
@@ -3087,9 +3087,9 @@
       "origin_mm": [
         0.0,
         110.0,
-        153.0
+        160.0
       ],
-      "required_torque_nm": 23.693
+      "required_torque_nm": 25.725
     },
     {
       "name": "ankle_roll_left",
@@ -3110,7 +3110,7 @@
         -25.0,
         25.0
       ],
-      "required_torque_nm": 20.684
+      "required_torque_nm": 23.266
     },
     {
       "name": "ankle_rod_a_left",
@@ -3123,9 +3123,9 @@
         0.0
       ],
       "origin_mm": [
-        70.0,
-        166.5,
-        257.0
+        75.0,
+        168.8,
+        264.0
       ]
     },
     {
@@ -3139,9 +3139,9 @@
         0.0
       ],
       "origin_mm": [
-        70.0,
-        53.5,
-        153.0
+        75.0,
+        51.2,
+        160.0
       ]
     },
     {
@@ -3180,7 +3180,7 @@
         25.0
       ],
       "actuator": "myactuator-rh-25",
-      "required_torque_nm": 51.414
+      "required_torque_nm": 56.481
     },
     {
       "name": "hip_pitch_right_mount",
@@ -3218,7 +3218,7 @@
         30.0
       ],
       "actuator": "myactuator-x10-200",
-      "required_torque_nm": 31.423
+      "required_torque_nm": 34.78
     },
     {
       "name": "knee_right_mount",
@@ -3255,8 +3255,8 @@
         0.0,
         135.0
       ],
-      "actuator": "myactuator-x12-320",
-      "required_torque_nm": 55.919
+      "actuator": "myactuator-rh-25",
+      "required_torque_nm": 62.479
     },
     {
       "name": "ankle_pitch_right",
@@ -3277,7 +3277,7 @@
         -40.0,
         40.0
       ],
-      "required_torque_nm": 46.469
+      "required_torque_nm": 50.434
     },
     {
       "name": "ankle_a_right_mount",
@@ -3292,7 +3292,7 @@
       "origin_mm": [
         0.0,
         -110.0,
-        257.0
+        264.0
       ]
     },
     {
@@ -3308,9 +3308,9 @@
       "origin_mm": [
         0.0,
         -110.0,
-        257.0
+        264.0
       ],
-      "required_torque_nm": 21.654
+      "required_torque_nm": 23.566
     },
     {
       "name": "ankle_b_right_mount",
@@ -3325,7 +3325,7 @@
       "origin_mm": [
         0.0,
         -110.0,
-        153.0
+        160.0
       ]
     },
     {
@@ -3341,9 +3341,9 @@
       "origin_mm": [
         0.0,
         -110.0,
-        153.0
+        160.0
       ],
-      "required_torque_nm": 23.693
+      "required_torque_nm": 25.725
     },
     {
       "name": "ankle_roll_right",
@@ -3364,7 +3364,7 @@
         -25.0,
         25.0
       ],
-      "required_torque_nm": 20.684
+      "required_torque_nm": 23.266
     },
     {
       "name": "ankle_rod_a_right",
@@ -3377,9 +3377,9 @@
         0.0
       ],
       "origin_mm": [
-        70.0,
-        -166.5,
-        257.0
+        75.0,
+        -168.8,
+        264.0
       ]
     },
     {
@@ -3393,9 +3393,9 @@
         0.0
       ],
       "origin_mm": [
-        70.0,
-        -53.5,
-        153.0
+        75.0,
+        -51.2,
+        160.0
       ]
     },
     {
@@ -3512,7 +3512,7 @@
       ],
       "origin_mm": [
         -84.4,
-        241.5,
+        247.0,
         1077.9
       ]
     },
@@ -3528,15 +3528,15 @@
       ],
       "origin_mm": [
         -84.4,
-        241.5,
+        247.0,
         1077.9
       ],
       "limits_deg": [
         -180.0,
         60.0
       ],
-      "actuator": "myactuator-x6-60",
-      "required_torque_nm": 20.784
+      "actuator": "myactuator-x8-120",
+      "required_torque_nm": 22.986
     },
     {
       "name": "shoulder_roll_left_mount",
@@ -3550,8 +3550,8 @@
       ],
       "origin_mm": [
         -84.4,
-        241.5,
-        988.9
+        247.0,
+        972.9
       ]
     },
     {
@@ -3566,15 +3566,15 @@
       ],
       "origin_mm": [
         -84.4,
-        241.5,
-        988.9
+        247.0,
+        972.9
       ],
       "limits_deg": [
         0.0,
         90.0
       ],
-      "actuator": "myactuator-x6-60",
-      "required_torque_nm": 16.347
+      "actuator": "myactuator-x8-120",
+      "required_torque_nm": 16.67
     },
     {
       "name": "shoulder_yaw_left_mount",
@@ -3588,8 +3588,8 @@
       ],
       "origin_mm": [
         -84.4,
-        241.5,
-        862.9
+        247.0,
+        875.4
       ]
     },
     {
@@ -3604,15 +3604,15 @@
       ],
       "origin_mm": [
         -84.4,
-        241.5,
-        832.4
+        247.0,
+        844.9
       ],
       "limits_deg": [
         -90.0,
         90.0
       ],
       "actuator": "myactuator-x4-36-l",
-      "required_torque_nm": 0.858
+      "required_torque_nm": 0.857
     },
     {
       "name": "elbow_left_mount",
@@ -3626,7 +3626,7 @@
       ],
       "origin_mm": [
         -84.4,
-        241.5,
+        247.0,
         787.9
       ]
     },
@@ -3642,15 +3642,15 @@
       ],
       "origin_mm": [
         -84.4,
-        241.5,
+        247.0,
         787.9
       ],
       "limits_deg": [
         -120.0,
         0.0
       ],
-      "actuator": "myactuator-x4-36-l",
-      "required_torque_nm": 8.741
+      "actuator": "myactuator-x6-60",
+      "required_torque_nm": 8.805
     },
     {
       "name": "wrist_roll_left_mount",
@@ -3664,7 +3664,7 @@
       ],
       "origin_mm": [
         -84.4,
-        241.5,
+        247.0,
         625.3
       ]
     },
@@ -3680,7 +3680,7 @@
       ],
       "origin_mm": [
         -84.4,
-        241.5,
+        247.0,
         602.7
       ],
       "limits_deg": [
@@ -3688,7 +3688,7 @@
         150.0
       ],
       "actuator": "feetech-sts3250",
-      "required_torque_nm": 0.858
+      "required_torque_nm": 0.857
     },
     {
       "name": "finger_index_mcp_left_mount",
@@ -3702,7 +3702,7 @@
       ],
       "origin_mm": [
         -56.6,
-        241.5,
+        247.0,
         530.3
       ]
     },
@@ -3718,7 +3718,7 @@
       ],
       "origin_mm": [
         -56.6,
-        241.5,
+        247.0,
         504.2
       ],
       "limits_deg": [
@@ -3739,7 +3739,7 @@
       ],
       "origin_mm": [
         -56.6,
-        225.4,
+        231.0,
         469.7
       ],
       "limits_deg": [
@@ -3765,7 +3765,7 @@
       ],
       "origin_mm": [
         -56.6,
-        206.6,
+        212.1,
         456.5
       ],
       "limits_deg": [
@@ -3791,7 +3791,7 @@
       ],
       "origin_mm": [
         -75.1,
-        241.5,
+        247.0,
         530.3
       ]
     },
@@ -3807,7 +3807,7 @@
       ],
       "origin_mm": [
         -75.1,
-        241.5,
+        247.0,
         504.2
       ],
       "limits_deg": [
@@ -3828,7 +3828,7 @@
       ],
       "origin_mm": [
         -75.1,
-        224.1,
+        229.7,
         467.0
       ],
       "limits_deg": [
@@ -3854,7 +3854,7 @@
       ],
       "origin_mm": [
         -75.1,
-        202.8,
+        208.4,
         452.1
       ],
       "limits_deg": [
@@ -3880,7 +3880,7 @@
       ],
       "origin_mm": [
         -93.6,
-        241.5,
+        247.0,
         530.3
       ]
     },
@@ -3896,14 +3896,14 @@
       ],
       "origin_mm": [
         -93.6,
-        241.5,
+        247.0,
         504.2
       ],
       "limits_deg": [
         -35.0,
         60.0
       ],
-      "required_torque_nm": 0.242
+      "required_torque_nm": 0.243
     },
     {
       "name": "finger_ring_pip_left",
@@ -3917,7 +3917,7 @@
       ],
       "origin_mm": [
         -93.6,
-        225.4,
+        231.0,
         469.7
       ],
       "limits_deg": [
@@ -3943,7 +3943,7 @@
       ],
       "origin_mm": [
         -93.6,
-        205.7,
+        211.3,
         456.0
       ],
       "limits_deg": [
@@ -3969,7 +3969,7 @@
       ],
       "origin_mm": [
         -112.1,
-        241.5,
+        247.0,
         530.3
       ]
     },
@@ -3985,7 +3985,7 @@
       ],
       "origin_mm": [
         -112.1,
-        241.5,
+        247.0,
         505.2
       ],
       "limits_deg": [
@@ -4006,7 +4006,7 @@
       ],
       "origin_mm": [
         -112.1,
-        228.8,
+        234.4,
         478.0
       ],
       "limits_deg": [
@@ -4032,7 +4032,7 @@
       ],
       "origin_mm": [
         -112.1,
-        213.2,
+        218.8,
         467.1
       ],
       "limits_deg": [
@@ -4058,7 +4058,7 @@
       ],
       "origin_mm": [
         -56.6,
-        241.5,
+        247.0,
         559.5
       ]
     },
@@ -4074,7 +4074,7 @@
       ],
       "origin_mm": [
         -75.1,
-        241.5,
+        247.0,
         559.5
       ]
     },
@@ -4090,14 +4090,14 @@
       ],
       "origin_mm": [
         -35.9,
-        233.5,
+        239.0,
         553.7
       ],
       "limits_deg": [
         -40.0,
         50.0
       ],
-      "required_torque_nm": 0.127
+      "required_torque_nm": 0.126
     },
     {
       "name": "thumb_mcp_left",
@@ -4111,7 +4111,7 @@
       ],
       "origin_mm": [
         -16.7,
-        217.4,
+        223.0,
         553.7
       ],
       "limits_deg": [
@@ -4132,7 +4132,7 @@
       ],
       "origin_mm": [
         -24.2,
-        208.5,
+        214.1,
         521.7
       ],
       "limits_deg": [
@@ -4158,7 +4158,7 @@
       ],
       "origin_mm": [
         -84.4,
-        -241.5,
+        -247.0,
         1077.9
       ]
     },
@@ -4174,15 +4174,15 @@
       ],
       "origin_mm": [
         -84.4,
-        -241.5,
+        -247.0,
         1077.9
       ],
       "limits_deg": [
         -180.0,
         60.0
       ],
-      "actuator": "myactuator-x6-60",
-      "required_torque_nm": 20.784
+      "actuator": "myactuator-x8-120",
+      "required_torque_nm": 22.986
     },
     {
       "name": "shoulder_roll_right_mount",
@@ -4196,8 +4196,8 @@
       ],
       "origin_mm": [
         -84.4,
-        -241.5,
-        988.9
+        -247.0,
+        972.9
       ]
     },
     {
@@ -4212,15 +4212,15 @@
       ],
       "origin_mm": [
         -84.4,
-        -241.5,
-        988.9
+        -247.0,
+        972.9
       ],
       "limits_deg": [
         -90.0,
         0.0
       ],
-      "actuator": "myactuator-x6-60",
-      "required_torque_nm": 16.347
+      "actuator": "myactuator-x8-120",
+      "required_torque_nm": 16.67
     },
     {
       "name": "shoulder_yaw_right_mount",
@@ -4234,8 +4234,8 @@
       ],
       "origin_mm": [
         -84.4,
-        -241.5,
-        862.9
+        -247.0,
+        875.4
       ]
     },
     {
@@ -4250,15 +4250,15 @@
       ],
       "origin_mm": [
         -84.4,
-        -241.5,
-        832.4
+        -247.0,
+        844.9
       ],
       "limits_deg": [
         -90.0,
         90.0
       ],
       "actuator": "myactuator-x4-36-l",
-      "required_torque_nm": 0.858
+      "required_torque_nm": 0.857
     },
     {
       "name": "elbow_right_mount",
@@ -4272,7 +4272,7 @@
       ],
       "origin_mm": [
         -84.4,
-        -241.5,
+        -247.0,
         787.9
       ]
     },
@@ -4288,15 +4288,15 @@
       ],
       "origin_mm": [
         -84.4,
-        -241.5,
+        -247.0,
         787.9
       ],
       "limits_deg": [
         -120.0,
         0.0
       ],
-      "actuator": "myactuator-x4-36-l",
-      "required_torque_nm": 8.741
+      "actuator": "myactuator-x6-60",
+      "required_torque_nm": 8.805
     },
     {
       "name": "wrist_roll_right_mount",
@@ -4310,7 +4310,7 @@
       ],
       "origin_mm": [
         -84.4,
-        -241.5,
+        -247.0,
         625.3
       ]
     },
@@ -4326,7 +4326,7 @@
       ],
       "origin_mm": [
         -84.4,
-        -241.5,
+        -247.0,
         602.7
       ],
       "limits_deg": [
@@ -4334,7 +4334,7 @@
         150.0
       ],
       "actuator": "feetech-sts3250",
-      "required_torque_nm": 0.858
+      "required_torque_nm": 0.857
     },
     {
       "name": "finger_index_mcp_right_mount",
@@ -4348,7 +4348,7 @@
       ],
       "origin_mm": [
         -56.6,
-        -241.5,
+        -247.0,
         530.3
       ]
     },
@@ -4364,7 +4364,7 @@
       ],
       "origin_mm": [
         -56.6,
-        -241.5,
+        -247.0,
         504.2
       ],
       "limits_deg": [
@@ -4385,7 +4385,7 @@
       ],
       "origin_mm": [
         -56.6,
-        -225.4,
+        -231.0,
         469.7
       ],
       "limits_deg": [
@@ -4411,7 +4411,7 @@
       ],
       "origin_mm": [
         -56.6,
-        -206.6,
+        -212.1,
         456.5
       ],
       "limits_deg": [
@@ -4437,7 +4437,7 @@
       ],
       "origin_mm": [
         -75.1,
-        -241.5,
+        -247.0,
         530.3
       ]
     },
@@ -4453,7 +4453,7 @@
       ],
       "origin_mm": [
         -75.1,
-        -241.5,
+        -247.0,
         504.2
       ],
       "limits_deg": [
@@ -4474,7 +4474,7 @@
       ],
       "origin_mm": [
         -75.1,
-        -224.1,
+        -229.7,
         467.0
       ],
       "limits_deg": [
@@ -4500,7 +4500,7 @@
       ],
       "origin_mm": [
         -75.1,
-        -202.8,
+        -208.4,
         452.1
       ],
       "limits_deg": [
@@ -4526,7 +4526,7 @@
       ],
       "origin_mm": [
         -93.6,
-        -241.5,
+        -247.0,
         530.3
       ]
     },
@@ -4542,14 +4542,14 @@
       ],
       "origin_mm": [
         -93.6,
-        -241.5,
+        -247.0,
         504.2
       ],
       "limits_deg": [
         -35.0,
         60.0
       ],
-      "required_torque_nm": 0.242
+      "required_torque_nm": 0.243
     },
     {
       "name": "finger_ring_pip_right",
@@ -4563,7 +4563,7 @@
       ],
       "origin_mm": [
         -93.6,
-        -225.4,
+        -231.0,
         469.7
       ],
       "limits_deg": [
@@ -4589,7 +4589,7 @@
       ],
       "origin_mm": [
         -93.6,
-        -205.7,
+        -211.3,
         456.0
       ],
       "limits_deg": [
@@ -4615,7 +4615,7 @@
       ],
       "origin_mm": [
         -112.1,
-        -241.5,
+        -247.0,
         530.3
       ]
     },
@@ -4631,7 +4631,7 @@
       ],
       "origin_mm": [
         -112.1,
-        -241.5,
+        -247.0,
         505.2
       ],
       "limits_deg": [
@@ -4652,7 +4652,7 @@
       ],
       "origin_mm": [
         -112.1,
-        -228.8,
+        -234.4,
         478.0
       ],
       "limits_deg": [
@@ -4678,7 +4678,7 @@
       ],
       "origin_mm": [
         -112.1,
-        -213.2,
+        -218.8,
         467.1
       ],
       "limits_deg": [
@@ -4704,7 +4704,7 @@
       ],
       "origin_mm": [
         -56.6,
-        -241.5,
+        -247.0,
         559.5
       ]
     },
@@ -4720,7 +4720,7 @@
       ],
       "origin_mm": [
         -75.1,
-        -241.5,
+        -247.0,
         559.5
       ]
     },
@@ -4736,14 +4736,14 @@
       ],
       "origin_mm": [
         -35.9,
-        -233.5,
+        -239.0,
         553.7
       ],
       "limits_deg": [
         -40.0,
         50.0
       ],
-      "required_torque_nm": 0.127
+      "required_torque_nm": 0.126
     },
     {
       "name": "thumb_mcp_right",
@@ -4757,7 +4757,7 @@
       ],
       "origin_mm": [
         -16.7,
-        -217.4,
+        -223.0,
         553.7
       ],
       "limits_deg": [
@@ -4778,7 +4778,7 @@
       ],
       "origin_mm": [
         -24.2,
-        -208.5,
+        -214.1,
         521.7
       ],
       "limits_deg": [
@@ -6140,7 +6140,7 @@
         30.0
       ],
       "actuator": "feetech-sts3250",
-      "required_torque_nm": 0.865
+      "required_torque_nm": 0.877
     }
   ],
   "assets": {
@@ -6396,9 +6396,9 @@
     }
   },
   "estimates": {
-    "total_mass_kg": 41.1,
-    "actuator_mass_kg": 28.0,
-    "notes": "Catalog actuator masses (28.00 kg) + PA12-CF printed parts at 0.575 g/cm3 of modelled volume (7.13 kg) + electronics and sensors as assumed (2.20 kg), +10% for fasteners, bearings and wiring. Computed by `cad run cad/templates/humanoid.py --head expressive --ankle parallel --mass`. Head parts come from cad/modules/expressive_head.py (head module 1.02 kg standalone)."
+    "total_mass_kg": 44.9,
+    "actuator_mass_kg": 31.34,
+    "notes": "Catalog actuator masses (31.34 kg) + PA12-CF printed parts at 0.575 g/cm3 of modelled volume (7.23 kg) + electronics and sensors as assumed (2.20 kg), +10% for fasteners, bearings and wiring. Computed by `cad run cad/templates/humanoid.py --head expressive --ankle parallel --mass`. Head parts come from cad/modules/expressive_head.py (head module 1.02 kg standalone)."
   },
   "transmissions": [
     {
@@ -6419,17 +6419,17 @@
           "name": "a",
           "a_mm": [
             0.0,
-            56.5,
-            205.0
+            58.75,
+            212.0
           ],
           "b_mm": [
-            70.0,
-            56.5,
+            75.0,
+            58.75,
             -10.0
           ],
           "psi_deg": -90.0,
-          "crank_mm": 70.0,
-          "rod_mm": 215.0,
+          "crank_mm": 75.0,
+          "rod_mm": 222.0,
           "actuator_part": "actuator_ankle_a_left",
           "actuator": "myactuator-x8-120",
           "motor_joint": "ankle_a_left"
@@ -6438,17 +6438,17 @@
           "name": "b",
           "a_mm": [
             0.0,
-            -56.5,
-            101.0
+            -58.75,
+            108.0
           ],
           "b_mm": [
-            70.0,
-            -56.5,
+            75.0,
+            -58.75,
             -10.0
           ],
           "psi_deg": -90.0,
-          "crank_mm": 70.0,
-          "rod_mm": 111.0,
+          "crank_mm": 75.0,
+          "rod_mm": 118.0,
           "actuator_part": "actuator_ankle_b_left",
           "actuator": "myactuator-x8-120",
           "motor_joint": "ankle_b_left"
@@ -6474,17 +6474,17 @@
           "name": "a",
           "a_mm": [
             0.0,
-            -56.5,
-            205.0
+            -58.75,
+            212.0
           ],
           "b_mm": [
-            70.0,
-            -56.5,
+            75.0,
+            -58.75,
             -10.0
           ],
           "psi_deg": -90.0,
-          "crank_mm": 70.0,
-          "rod_mm": 215.0,
+          "crank_mm": 75.0,
+          "rod_mm": 222.0,
           "actuator_part": "actuator_ankle_a_right",
           "actuator": "myactuator-x8-120",
           "motor_joint": "ankle_a_right"
@@ -6493,17 +6493,17 @@
           "name": "b",
           "a_mm": [
             0.0,
-            56.5,
-            101.0
+            58.75,
+            108.0
           ],
           "b_mm": [
-            70.0,
-            56.5,
+            75.0,
+            58.75,
             -10.0
           ],
           "psi_deg": -90.0,
-          "crank_mm": 70.0,
-          "rod_mm": 111.0,
+          "crank_mm": 75.0,
+          "rod_mm": 118.0,
           "actuator_part": "actuator_ankle_b_right",
           "actuator": "myactuator-x8-120",
           "motor_joint": "ankle_b_right"
