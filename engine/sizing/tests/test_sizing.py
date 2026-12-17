@@ -475,3 +475,44 @@ def test_engine_matches_mujoco_standing_and_reads_mjcf_inertials(tmp_path):
         for n, ld in r["loads"].items():
             if "torque_nm" in ld:
                 assert t[n] == pytest.approx(-ld["torque_nm"], abs=1e-4), (r["name"], n)
+
+
+def test_rsu_transmission_sizes_the_motors():
+    """A foot on a universal joint (pitch, then roll) driven by an RSU transmission: the joints carry no actuator and
+    say so; each motor gets a row whose torque satisfies tau_joint = J^T tau_motor at the worst pose."""
+    jsonschema = pytest.importorskip("jsonschema")
+    sys.path.insert(0, str(ROOT / "engine" / "ankle"))
+    import rsu
+    legs_ = [{"name": "a", "a_mm": [0, 50, 200], "b_mm": [70, 50, -10], "psi_deg": -90, "crank_mm": 70,
+              "rod_mm": 210, "actuator": "big", "motor_joint": "motor_a"},
+             {"name": "b", "a_mm": [0, -50, 100], "b_mm": [70, -50, -10], "psi_deg": -90, "crank_mm": 70,
+              "rod_mm": 110, "actuator": "big", "motor_joint": "motor_b"}]
+    s = spec([part("shank"), part("cross", 0), part("foot", 2000)],
+             [joint("pitch", "shank", "cross", (0, 0, 0), (0, 1, 0), limits=(-40, 40)),
+              joint("roll", "cross", "foot", (0, 0, 0), (1, 0, 0), limits=(-25, 25))])
+    s["transmissions"] = [{"name": "ankle", "type": "rsu_ankle", "joints": {"roll": "roll", "pitch": "pitch"},
+                           "origin_mm": [0, 0, 0], "legs": legs_}]
+    ov = {"parts": {"foot": {"com_mm": [60, 20, -30]}}}
+    m = sizing.build_model(s, CATALOG, ov)
+    r = sizing.size(m, CATALOG, opts=sizing.Options(steps=5, overrides=ov))
+    rows = {x["joint"]: x for x in r["joints"]}
+    assert rows["pitch"]["status"] == rows["roll"]["status"] == "transmission"
+    assert rows["pitch"]["actuator"] is None
+    ank = rsu.from_transmission(s["transmissions"][0])
+    for name in ("motor_a", "motor_b"):
+        row = rows[name]
+        assert row["type"] == "transmission_motor" and row["actuator"] == "big"
+        env = row["envelope"]
+        q = env["q_deg"]
+        tj = env["joint_torques_nm"]
+        tm = ank.motor_torques(math.radians(q["roll"]), math.radians(q["pitch"]), tj["roll"], tj["pitch"])
+        assert max(abs(v) for v in tm) >= row["required_torque_nm"] - 1e-3
+        assert row["required_torque_nm"] == pytest.approx(abs(tm[0 if name == "motor_a" else 1]), abs=1e-3)
+        assert row["margin"] == pytest.approx(10.0 / row["required_torque_nm"], rel=1e-3)
+    # zero pose: tau_joint is the foot's gravity moment; the motors' torques are J^-T of it
+    zero = sizing.joint_loads(m, {})
+    tm0 = ank.motor_torques(0, 0, zero["roll"]["torque_nm"], zero["pitch"]["torque_nm"])
+    assert abs(zero["pitch"]["torque_nm"]) == pytest.approx(2 * G * 0.06, rel=1e-6)
+    assert ank.joint_torques(0, 0, tm0) == pytest.approx((zero["roll"]["torque_nm"], zero["pitch"]["torque_nm"]))
+    schema = json.loads((HERE.parent / "sizing-report.schema.json").read_text())
+    jsonschema.validate(json.loads(json.dumps(r)), schema)

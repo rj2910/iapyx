@@ -98,7 +98,7 @@
         "required": ["joint", "type", "actuator", "required_torque_nm", "required_source", "envelope", "realistic", "capacity", "margin", "peak_margin", "status", "recommended", "note"],
         "properties": {
           "joint": { "type": "string" },
-          "type": { "enum": ["revolute", "prismatic"] },
+          "type": { "enum": ["revolute", "prismatic", "transmission_motor"] },
           "actuator": { "type": ["string", "null"], "description": "Catalog id from the spec (joint.actuator, else the part that drives it)" },
           "spec_required_torque_nm": { "type": ["number", "null"], "description": "Value already in the spec, for comparison" },
           "required_torque_nm": { "type": ["number", "null"], "description": "Null for prismatic joints" },
@@ -131,7 +131,7 @@
           },
           "margin": { "type": ["number", "null"], "description": "capacity.value_nm / required_torque_nm; null when nothing is required" },
           "peak_margin": { "type": ["number", "null"] },
-          "status": { "enum": ["pass", "fail", "no_actuator", "not_sized"] },
+          "status": { "enum": ["pass", "fail", "no_actuator", "not_sized", "transmission"] },
           "recommended": {
             "type": ["object", "null"],
             "properties": {
@@ -141,7 +141,8 @@
               "envelope_option": { "type": ["string", "null"], "description": "Lightest verified actuator whose capacity covers the envelope torque" }
             }
           },
-          "note": { "type": ["string", "null"] }
+          "note": { "type": ["string", "null"] },
+          "transmission": { "type": ["object", "null"], "description": "transmission_motor rows: the transmission, its joints and the motor's worst workspace capacity; rows for joints a transmission drives: its name" }
         }
       }
     },

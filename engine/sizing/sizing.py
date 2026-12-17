@@ -17,6 +17,12 @@ import math
 import random
 from dataclasses import dataclass, field
 from pathlib import Path
+import sys as _sys
+
+_ANKLE_LIB = Path(__file__).resolve().parents[1] / "ankle"
+if str(_ANKLE_LIB) not in _sys.path:
+    _sys.path.insert(0, str(_ANKLE_LIB))
+import rsu  # noqa: E402  (parallel-ankle kinematics, pure Python)
 
 G = 9.81  # m/s^2
 
@@ -841,6 +847,89 @@ def default_stances(model: Model) -> list[str]:
     return [model.root]
 
 
+class Transmissions:
+    """Joints driven through a linkage (spec `transmissions`, Wave 4): the worst signed motor torque per pose set.
+
+    rsu_ankle: tau_motor = J^-T (tau_roll, tau_pitch) at the pose's ankle angles (engine/ankle/rsu.py). The joints'
+    own rows say "transmission"; each motor gets a row of type "transmission_motor" sized like a joint.
+    """
+
+    def __init__(self, model: Model):
+        self.items = []
+        self.joint_of: dict[str, str] = {}
+        for t in model.spec.get("transmissions", []) or []:
+            if t.get("type") != "rsu_ankle":
+                model.warnings.append(f"transmission {t.get('name')}: type {t.get('type')} is not supported; not sized")
+                continue
+            jr, jp = t["joints"]["roll"], t["joints"]["pitch"]
+            missing = [j for j in (jr, jp) if j not in model.joints]
+            if missing:
+                raise ValueError(f"transmission {t['name']}: unknown joints {missing}")
+            for j in (jr, jp):
+                self.joint_of[j] = t["name"]
+            names = [l.get("motor_joint") or f"{t['name']}_{l.get('name', i)}" for i, l in enumerate(t["legs"])]
+            self.items.append({"t": t, "ankle": rsu.from_transmission(t), "roll": jr, "pitch": jp, "names": names,
+                               "worst": {"envelope": [None, None], "realistic": [None, None]}})
+
+    def motors_of(self, name):
+        return next(it["names"] for it in self.items if it["t"]["name"] == name)
+
+    def add(self, kind, pose, stance, q, loads, qdd):
+        for it in self.items:
+            lr, lp = loads.get(it["roll"]), loads.get(it["pitch"])
+            if not lr or not lp or "torque_nm" not in lr or "torque_nm" not in lp:
+                continue
+            roll, pitch = q.get(it["roll"], 0.0), q.get(it["pitch"], 0.0)
+            tr = lr["torque_nm"] + lr.get("inertia_kgm2", 0.0) * qdd.get(it["roll"], 0.0)
+            tp = lp["torque_nm"] + lp.get("inertia_kgm2", 0.0) * qdd.get(it["pitch"], 0.0)
+            try:
+                tm = it["ankle"].motor_torques(roll, pitch, tr, tp)
+            except ValueError as e:   # outside the linkage's workspace
+                it.setdefault("errors", []).append(f"{pose}: {e}")
+                continue
+            for i, v in enumerate(tm):
+                w = it["worst"][kind][i]
+                if w is None or abs(v) > w["torque_nm"]:
+                    it["worst"][kind][i] = {"torque_nm": round(abs(v), 4), "pose": pose, "stance": stance,
+                                            "joint_torques_nm": {it["roll"]: round(tr, 4), it["pitch"]: round(tp, 4)},
+                                            "q_deg": {it["roll"]: round(math.degrees(roll), 2),
+                                                      it["pitch"]: round(math.degrees(pitch), 2)}}
+
+    def rows(self, catalog, source, target, basis, have_poses):
+        out = []
+        for it in self.items:
+            t = it["t"]
+            for leg in t["legs"]:
+                if leg["actuator"] not in catalog:
+                    raise ValueError(f"transmission {t['name']}: unknown actuator {leg['actuator']}")
+            for i, name in enumerate(it["names"]):
+                leg = t["legs"][i]
+                env = it["worst"]["envelope"][i] or {"torque_nm": 0.0, "pose": "zero", "stance": None}
+                real = it["worst"]["realistic"][i] if have_poses else None
+                if have_poses and real is None:
+                    real = {"torque_nm": 0.0, "pose": None}
+                req = real["torque_nm"] if source == "realistic" and real else env["torque_nm"]
+                act = catalog[leg["actuator"]]
+                cap, used = capacity(act, basis)
+                row = {"joint": name, "type": "transmission_motor", "actuator": leg["actuator"],
+                       "spec_required_torque_nm": None, "required_torque_nm": round(req, 4),
+                       "required_source": source if source in ("envelope", "realistic") else "envelope",
+                       "envelope": env, "realistic": real, "zero_pose_nm": None, "bound_nm": None,
+                       "capacity": {"rated_nm": act.get("rated_torque_nm"), "peak_nm": act["peak_torque_nm"],
+                                    "basis": used, "value_nm": cap, "verified": bool(act.get("verified"))},
+                       "margin": round(cap / req, 3) if req > 1e-9 else None,
+                       "peak_margin": round(act["peak_torque_nm"] / req, 3) if req > 1e-9 else None,
+                       "status": "pass" if req <= 1e-9 or cap / req >= target else "fail",
+                       "recommended": recommend(catalog, leg["actuator"], req, target, basis),
+                       "transmission": {"name": t["name"], "joints": t["joints"], "leg": leg.get("name", i)},
+                       "note": (f"motor of the {t['type']} transmission {t['name']}: tau_motor = J^-T "
+                                f"(tau_{it['roll']}, tau_{it['pitch']}) at each pose")}
+                if it.get("errors"):
+                    row["note"] += f"; {len(it['errors'])} poses outside the linkage's workspace (first: {it['errors'][0]})"
+                out.append(row)
+        return out
+
+
 def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None,
          trajectory: dict | None = None, opts: Options | None = None,
          mujoco_torques: dict[str, float] | None = None, pose_set: list[dict] | None = None,
@@ -862,6 +951,7 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
     worst: dict[str, dict] = {}
     zero: dict[str, float] = {}
     balanced: dict[str, int] = {}
+    trans = Transmissions(model)
     for base in stances:
         check = opts.balance and base != model.root
         fp = footprint(model, base, opts.overrides) if check else None
@@ -887,6 +977,7 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
                 if jn not in worst or val > worst[jn]["value"]:
                     worst[jn] = {"value": val, "pose": name, "stance": base,
                                  "q_deg": {k: round(math.degrees(v), 2) for k, v in q.items() if v}}
+            trans.add("envelope", name, base, q, loads, qdd)
     for base, n in balanced.items():
         if opts.balance and base != model.root and n == 0:
             model.warnings.append(f"stance {base}: no evaluated pose keeps the CoM over the sole; its loads are not counted")
@@ -903,7 +994,7 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
         soles = {f: footprint(model, f, opts.overrides) for f in feet}
         for r in run_pose_set(model, pose_set, soles, opts.cop_excursion):
             loads = r.pop("loads")
-            r.pop("q", None)
+            q_exact = r.pop("q", None) or {}
             pose_reports.append(r)
             if not r["valid"]:
                 model.warnings.append(f"pose {r['name']} is not valid (limits {r['outside_limits']}, CoP inside "
@@ -915,6 +1006,7 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
                 v = abs(ld["torque_nm"])
                 if jn not in real_worst or v > real_worst[jn]["torque_nm"]:
                     real_worst[jn] = {"torque_nm": round(v, 4), "pose": r["name"]}
+            trans.add("realistic", r["name"], None, q_exact, loads, {})
             # holding torque the actuator applies (MuJoCo's sign): minus the load moment
             r["torques_nm"] = {jn: round(-ld["torque_nm"], 4) + 0.0 for jn, ld in loads.items() if "torque_nm" in ld}
 
@@ -954,6 +1046,14 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
             row["required_source"] = "mujoco"
         row.update({"required_torque_nm": round(req, 4), "zero_pose_nm": round(zero.get(jt.name, 0.0), 4),
                     "bound_nm": round(bounds.get(jt.name, 0.0), 4)})
+        if jt.name in trans.joint_of:
+            row["status"] = "transmission"
+            row["transmission"] = {"name": trans.joint_of[jt.name]}
+            row["note"] = (f"driven through transmission {trans.joint_of[jt.name]}: sized at its motors "
+                           f"({', '.join(trans.motors_of(trans.joint_of[jt.name]))})")
+            row["recommended"] = None
+            rows.append(row)
+            continue
         if jt.actuator:
             act = catalog.get(jt.actuator)
             if act is None:
@@ -980,6 +1080,8 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
             rec["envelope_option"] = None
         row["recommended"] = rec
         rows.append(row)
+
+    rows += trans.rows(catalog, source, target, opts.basis, bool(pose_set))
 
     return {
         "format": FORMAT,

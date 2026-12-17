@@ -1,0 +1,7 @@
+{
+  "_source": "Parallel-ankle legs (cad/templates/biped.py ankle='parallel'): FOOT_L 220, foot widened to 121.5 mm (geometry().FOOT_W) so the rods' ball studs stay on the sole, FOOT_X -25. offset_mm is relative to each foot's joint origin (ankle_roll, through the universal joint U0).",
+  "feet": {
+    "foot_left": {"size_mm": [220, 121.5], "offset_mm": [-25, 0]},
+    "foot_right": {"size_mm": [220, 121.5], "offset_mm": [-25, 0]}
+  }
+}
