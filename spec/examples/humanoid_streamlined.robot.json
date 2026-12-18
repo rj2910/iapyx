@@ -3,7 +3,7 @@
   "id": "humanoid_streamlined",
   "name": "Daedalus streamlined humanoid",
   "morphology": "humanoid",
-  "summary": "A slim 1.32 m, 46 kg humanoid with 31 body joints. A design checked in simulation, not built yet; covers not shown.",
+  "summary": "A slim 1.32 m, 46 kg humanoid with 31 body joints. A design checked in simulation, not built yet.",
   "description": "A slim humanoid with the proportions of current 1.3 m machines (docs/plans/STREAMLINED_HUMANOID_PLAN.md). What differs from humanoid.py: the hip runs pitch -> roll -> yaw, so the hip pitch motors lie inside a narrow pelvis and the yaw motor sits in the thigh; the shoulder pitch motors lie inside the torso; the two ankle motors of the RSU parallel ankle drive rods behind the ankle. The waist has yaw, then roll and pitch on the same kind of linkage; the wrist has roll, pitch and yaw. biped.py and humanoid.py are not edited: the five-finger hand, the rig and the geometry helpers are imported from humanoid.py. Built arms lean 16 deg out; shoulder_roll is measured from there. The ankle cranks and rods are recorded as fixed joints (a closed loop is not a tree).",
   "requirements": {
     "task": "Stand, walk, squat and pick up light objects with two five-finger hands",
