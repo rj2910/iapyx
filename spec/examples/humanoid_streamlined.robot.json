@@ -18,7 +18,7 @@
       "name": "Pelvis (aluminium 7075-T6)",
       "layer": "structure",
       "side": "center",
-      "mass_kg": 0.6355
+      "mass_kg": 0.6331
     },
     {
       "label": "actuator_hip_pitch_left",
@@ -30,11 +30,18 @@
       "actuator": "myactuator-x10-200"
     },
     {
+      "label": "hip_pitch_ring_left",
+      "name": "Hip pitch ring left (aluminium 7075-T6)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0329
+    },
+    {
       "label": "hip_pitch_bracket_left",
       "name": "Hip pitch bracket left (aluminium 7075-T6)",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.1854
+      "mass_kg": 0.2135
     },
     {
       "label": "actuator_hip_roll_left",
@@ -50,7 +57,7 @@
       "name": "Hip roll bracket left (aluminium 7075-T6)",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.2258
+      "mass_kg": 0.2287
     },
     {
       "label": "actuator_hip_yaw_left",
@@ -62,11 +69,18 @@
       "actuator": "myactuator-x8-120"
     },
     {
+      "label": "hip_yaw_cup_left",
+      "name": "Hip yaw cup left (aluminium 7075-T6)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.1024
+    },
+    {
       "label": "link_thigh_left",
       "name": "Link thigh left (aluminium 7075-T6)",
       "layer": "links",
       "side": "left",
-      "mass_kg": 0.2041
+      "mass_kg": 0.2362
     },
     {
       "label": "thigh_tube_left",
@@ -89,14 +103,14 @@
       "name": "Link shank left (aluminium 7075-T6)",
       "layer": "links",
       "side": "left",
-      "mass_kg": 0.4001
+      "mass_kg": 0.4614
     },
     {
       "label": "shank_plate_left",
       "name": "Shank plate left (carbon fibre)",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.1078
+      "mass_kg": 0.1074
     },
     {
       "label": "actuator_ankle_a_left",
@@ -135,7 +149,7 @@
       "name": "Ankle crank a left (aluminium 7075-T6)",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.0527
+      "mass_kg": 0.072
     },
     {
       "label": "ankle_rod_a_left",
@@ -149,7 +163,7 @@
       "name": "Ankle crank b left (aluminium 7075-T6)",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.0527
+      "mass_kg": 0.072
     },
     {
       "label": "ankle_rod_b_left",
@@ -168,11 +182,18 @@
       "actuator": "myactuator-x10-200"
     },
     {
+      "label": "hip_pitch_ring_right",
+      "name": "Hip pitch ring right (aluminium 7075-T6)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0329
+    },
+    {
       "label": "hip_pitch_bracket_right",
       "name": "Hip pitch bracket right (aluminium 7075-T6)",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.1854
+      "mass_kg": 0.2135
     },
     {
       "label": "actuator_hip_roll_right",
@@ -188,7 +209,7 @@
       "name": "Hip roll bracket right (aluminium 7075-T6)",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.2258
+      "mass_kg": 0.2287
     },
     {
       "label": "actuator_hip_yaw_right",
@@ -200,11 +221,18 @@
       "actuator": "myactuator-x8-120"
     },
     {
+      "label": "hip_yaw_cup_right",
+      "name": "Hip yaw cup right (aluminium 7075-T6)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.1024
+    },
+    {
       "label": "link_thigh_right",
       "name": "Link thigh right (aluminium 7075-T6)",
       "layer": "links",
       "side": "right",
-      "mass_kg": 0.2041
+      "mass_kg": 0.2362
     },
     {
       "label": "thigh_tube_right",
@@ -227,14 +255,14 @@
       "name": "Link shank right (aluminium 7075-T6)",
       "layer": "links",
       "side": "right",
-      "mass_kg": 0.4001
+      "mass_kg": 0.4614
     },
     {
       "label": "shank_plate_right",
       "name": "Shank plate right (carbon fibre)",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.1078
+      "mass_kg": 0.1074
     },
     {
       "label": "actuator_ankle_a_right",
@@ -273,7 +301,7 @@
       "name": "Ankle crank a right (aluminium 7075-T6)",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.0527
+      "mass_kg": 0.072
     },
     {
       "label": "ankle_rod_a_right",
@@ -287,7 +315,7 @@
       "name": "Ankle crank b right (aluminium 7075-T6)",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.0527
+      "mass_kg": 0.072
     },
     {
       "label": "ankle_rod_b_right",
@@ -306,11 +334,18 @@
       "actuator": "myactuator-x6-60"
     },
     {
+      "label": "waist_yaw_cup",
+      "name": "Waist yaw cup (aluminium 7075-T6)",
+      "layer": "structure",
+      "side": "center",
+      "mass_kg": 0.144
+    },
+    {
       "label": "waist_bracket",
       "name": "Waist bracket (aluminium 7075-T6)",
       "layer": "structure",
       "side": "center",
-      "mass_kg": 0.1836
+      "mass_kg": 0.1816
     },
     {
       "label": "waist_cross",
@@ -324,7 +359,7 @@
       "name": "Waist frame (aluminium 7075-T6)",
       "layer": "structure",
       "side": "center",
-      "mass_kg": 0.2444
+      "mass_kg": 0.3125
     },
     {
       "label": "actuator_waist_a",
@@ -340,7 +375,7 @@
       "name": "Waist crank a (aluminium 7075-T6)",
       "layer": "structure",
       "side": "center",
-      "mass_kg": 0.0651
+      "mass_kg": 0.0616
     },
     {
       "label": "waist_rod_a",
@@ -363,7 +398,7 @@
       "name": "Waist crank b (aluminium 7075-T6)",
       "layer": "structure",
       "side": "center",
-      "mass_kg": 0.0651
+      "mass_kg": 0.0616
     },
     {
       "label": "waist_rod_b",
@@ -379,8 +414,8 @@
       "side": "center",
       "printed": {
         "material": "PA12-CF",
-        "grams": 470,
-        "hours": 26.1
+        "grams": 485,
+        "hours": 26.9
       }
     },
     {
@@ -425,11 +460,18 @@
       "actuator": "myactuator-x6-60"
     },
     {
+      "label": "shoulder_ring_left",
+      "name": "Shoulder ring left",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0466
+    },
+    {
       "label": "shoulder_bracket_left",
       "name": "Shoulder bracket left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.1058
+      "mass_kg": 0.1218
     },
     {
       "label": "actuator_shoulder_roll_left",
@@ -445,7 +487,7 @@
       "name": "Link upper left",
       "layer": "links",
       "side": "left",
-      "mass_kg": 0.1904
+      "mass_kg": 0.1318
     },
     {
       "label": "actuator_shoulder_yaw_left",
@@ -457,11 +499,18 @@
       "actuator": "myactuator-x4-36-l"
     },
     {
+      "label": "shoulder_yaw_cup_left",
+      "name": "Shoulder yaw cup left",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.071
+    },
+    {
       "label": "elbow_bracket_left",
       "name": "Elbow bracket left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.1811
+      "mass_kg": 0.1654
     },
     {
       "label": "actuator_elbow_left",
@@ -477,14 +526,14 @@
       "name": "Link forearm left",
       "layer": "links",
       "side": "left",
-      "mass_kg": 0.1596
+      "mass_kg": 0.1095
     },
     {
       "label": "forearm_tube_left",
       "name": "Forearm tube left (carbon fibre)",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.0363
+      "mass_kg": 0.0373
     },
     {
       "label": "actuator_wrist_roll_left",
@@ -500,7 +549,7 @@
       "name": "Wrist bracket left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.0523
+      "mass_kg": 0.043
     },
     {
       "label": "actuator_wrist_pitch_left",
@@ -516,7 +565,7 @@
       "name": "Wrist pulley pitch left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.0045
+      "mass_kg": 0.0043
     },
     {
       "label": "wrist_belt_pitch_left",
@@ -530,7 +579,7 @@
       "name": "Wrist link left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.0926
+      "mass_kg": 0.0311
     },
     {
       "label": "actuator_wrist_yaw_left",
@@ -542,11 +591,25 @@
       "actuator": "feetech-sts3250"
     },
     {
+      "label": "wrist_pitch_pulley_left",
+      "name": "Wrist pitch pulley left",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.023
+    },
+    {
+      "label": "wrist_pitch_pin_left",
+      "name": "Wrist pitch pin left",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0021
+    },
+    {
       "label": "wrist_pulley_yaw_left",
       "name": "Wrist pulley yaw left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.0049
+      "mass_kg": 0.0046
     },
     {
       "label": "wrist_belt_yaw_left",
@@ -562,18 +625,18 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 36,
-        "hours": 2.0
+        "grams": 39,
+        "hours": 2.1
       }
     },
     {
       "label": "actuator_finger_index_mcp_left",
-      "name": "Actuator finger index mcp left",
+      "name": "Feetech STS3032 finger index mcp left",
       "layer": "actuators",
       "side": "left",
       "cad_fidelity": "proxy",
       "drives": "finger_index_mcp_left",
-      "mass_kg": 0.0134
+      "mass_kg": 0.0206
     },
     {
       "label": "finger_index_proximal_left",
@@ -610,12 +673,12 @@
     },
     {
       "label": "actuator_finger_middle_mcp_left",
-      "name": "Actuator finger middle mcp left",
+      "name": "Feetech STS3032 finger middle mcp left",
       "layer": "actuators",
       "side": "left",
       "cad_fidelity": "proxy",
       "drives": "finger_middle_mcp_left",
-      "mass_kg": 0.0134
+      "mass_kg": 0.0206
     },
     {
       "label": "finger_middle_proximal_left",
@@ -652,12 +715,12 @@
     },
     {
       "label": "actuator_finger_ring_mcp_left",
-      "name": "Actuator finger ring mcp left",
+      "name": "Feetech STS3032 finger ring mcp left",
       "layer": "actuators",
       "side": "left",
       "cad_fidelity": "proxy",
       "drives": "finger_ring_mcp_left",
-      "mass_kg": 0.0134
+      "mass_kg": 0.0206
     },
     {
       "label": "finger_ring_proximal_left",
@@ -694,12 +757,12 @@
     },
     {
       "label": "actuator_finger_little_mcp_left",
-      "name": "Actuator finger little mcp left",
+      "name": "Feetech STS3032 finger little mcp left",
       "layer": "actuators",
       "side": "left",
       "cad_fidelity": "proxy",
       "drives": "finger_little_mcp_left",
-      "mass_kg": 0.0134
+      "mass_kg": 0.0206
     },
     {
       "label": "finger_little_proximal_left",
@@ -736,21 +799,21 @@
     },
     {
       "label": "actuator_thumb_rotation_left",
-      "name": "Actuator thumb rotation left",
+      "name": "Feetech STS3032 thumb rotation left",
       "layer": "actuators",
       "side": "left",
       "cad_fidelity": "proxy",
       "drives": "thumb_rotation_left",
-      "mass_kg": 0.0134
+      "mass_kg": 0.0206
     },
     {
       "label": "actuator_thumb_mcp_left",
-      "name": "Actuator thumb mcp left",
+      "name": "Feetech STS3032 thumb mcp left",
       "layer": "actuators",
       "side": "left",
       "cad_fidelity": "proxy",
       "drives": "thumb_mcp_left",
-      "mass_kg": 0.0134
+      "mass_kg": 0.0206
     },
     {
       "label": "finger_thumb_metacarpal_left",
@@ -790,7 +853,21 @@
       "name": "Hand mount left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.0344
+      "mass_kg": 0.0209
+    },
+    {
+      "label": "hand_mount_front_left",
+      "name": "Hand mount front left",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0206
+    },
+    {
+      "label": "wrist_yaw_pin_left",
+      "name": "Wrist yaw pin left",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0069
     },
     {
       "label": "actuator_shoulder_pitch_right",
@@ -802,11 +879,18 @@
       "actuator": "myactuator-x6-60"
     },
     {
+      "label": "shoulder_ring_right",
+      "name": "Shoulder ring right",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0466
+    },
+    {
       "label": "shoulder_bracket_right",
       "name": "Shoulder bracket right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.1058
+      "mass_kg": 0.1218
     },
     {
       "label": "actuator_shoulder_roll_right",
@@ -822,7 +906,7 @@
       "name": "Link upper right",
       "layer": "links",
       "side": "right",
-      "mass_kg": 0.1904
+      "mass_kg": 0.1318
     },
     {
       "label": "actuator_shoulder_yaw_right",
@@ -834,11 +918,18 @@
       "actuator": "myactuator-x4-36-l"
     },
     {
+      "label": "shoulder_yaw_cup_right",
+      "name": "Shoulder yaw cup right",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.071
+    },
+    {
       "label": "elbow_bracket_right",
       "name": "Elbow bracket right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.1811
+      "mass_kg": 0.1654
     },
     {
       "label": "actuator_elbow_right",
@@ -854,14 +945,14 @@
       "name": "Link forearm right",
       "layer": "links",
       "side": "right",
-      "mass_kg": 0.1596
+      "mass_kg": 0.1095
     },
     {
       "label": "forearm_tube_right",
       "name": "Forearm tube right (carbon fibre)",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.0363
+      "mass_kg": 0.0373
     },
     {
       "label": "actuator_wrist_roll_right",
@@ -877,7 +968,7 @@
       "name": "Wrist bracket right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.0523
+      "mass_kg": 0.043
     },
     {
       "label": "actuator_wrist_pitch_right",
@@ -893,7 +984,7 @@
       "name": "Wrist pulley pitch right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.0045
+      "mass_kg": 0.0043
     },
     {
       "label": "wrist_belt_pitch_right",
@@ -907,7 +998,7 @@
       "name": "Wrist link right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.0926
+      "mass_kg": 0.0311
     },
     {
       "label": "actuator_wrist_yaw_right",
@@ -919,11 +1010,25 @@
       "actuator": "feetech-sts3250"
     },
     {
+      "label": "wrist_pitch_pulley_right",
+      "name": "Wrist pitch pulley right",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.023
+    },
+    {
+      "label": "wrist_pitch_pin_right",
+      "name": "Wrist pitch pin right",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0021
+    },
+    {
       "label": "wrist_pulley_yaw_right",
       "name": "Wrist pulley yaw right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.0049
+      "mass_kg": 0.0046
     },
     {
       "label": "wrist_belt_yaw_right",
@@ -939,18 +1044,18 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 36,
-        "hours": 2.0
+        "grams": 39,
+        "hours": 2.1
       }
     },
     {
       "label": "actuator_finger_index_mcp_right",
-      "name": "Actuator finger index mcp right",
+      "name": "Feetech STS3032 finger index mcp right",
       "layer": "actuators",
       "side": "right",
       "cad_fidelity": "proxy",
       "drives": "finger_index_mcp_right",
-      "mass_kg": 0.0134
+      "mass_kg": 0.0206
     },
     {
       "label": "finger_index_proximal_right",
@@ -987,12 +1092,12 @@
     },
     {
       "label": "actuator_finger_middle_mcp_right",
-      "name": "Actuator finger middle mcp right",
+      "name": "Feetech STS3032 finger middle mcp right",
       "layer": "actuators",
       "side": "right",
       "cad_fidelity": "proxy",
       "drives": "finger_middle_mcp_right",
-      "mass_kg": 0.0134
+      "mass_kg": 0.0206
     },
     {
       "label": "finger_middle_proximal_right",
@@ -1029,12 +1134,12 @@
     },
     {
       "label": "actuator_finger_ring_mcp_right",
-      "name": "Actuator finger ring mcp right",
+      "name": "Feetech STS3032 finger ring mcp right",
       "layer": "actuators",
       "side": "right",
       "cad_fidelity": "proxy",
       "drives": "finger_ring_mcp_right",
-      "mass_kg": 0.0134
+      "mass_kg": 0.0206
     },
     {
       "label": "finger_ring_proximal_right",
@@ -1071,12 +1176,12 @@
     },
     {
       "label": "actuator_finger_little_mcp_right",
-      "name": "Actuator finger little mcp right",
+      "name": "Feetech STS3032 finger little mcp right",
       "layer": "actuators",
       "side": "right",
       "cad_fidelity": "proxy",
       "drives": "finger_little_mcp_right",
-      "mass_kg": 0.0134
+      "mass_kg": 0.0206
     },
     {
       "label": "finger_little_proximal_right",
@@ -1113,21 +1218,21 @@
     },
     {
       "label": "actuator_thumb_rotation_right",
-      "name": "Actuator thumb rotation right",
+      "name": "Feetech STS3032 thumb rotation right",
       "layer": "actuators",
       "side": "right",
       "cad_fidelity": "proxy",
       "drives": "thumb_rotation_right",
-      "mass_kg": 0.0134
+      "mass_kg": 0.0206
     },
     {
       "label": "actuator_thumb_mcp_right",
-      "name": "Actuator thumb mcp right",
+      "name": "Feetech STS3032 thumb mcp right",
       "layer": "actuators",
       "side": "right",
       "cad_fidelity": "proxy",
       "drives": "thumb_mcp_right",
-      "mass_kg": 0.0134
+      "mass_kg": 0.0206
     },
     {
       "label": "finger_thumb_metacarpal_right",
@@ -1167,7 +1272,21 @@
       "name": "Hand mount right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.0344
+      "mass_kg": 0.0209
+    },
+    {
+      "label": "hand_mount_front_right",
+      "name": "Hand mount front right",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0206
+    },
+    {
+      "label": "wrist_yaw_pin_right",
+      "name": "Wrist yaw pin right",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0069
     },
     {
       "label": "actuator_neck_yaw",
@@ -1183,7 +1302,7 @@
       "name": "Neck bracket",
       "layer": "structure",
       "side": "center",
-      "mass_kg": 0.0805
+      "mass_kg": 0.0377
     },
     {
       "label": "actuator_neck_pitch",
@@ -1201,8 +1320,8 @@
       "side": "center",
       "printed": {
         "material": "PA12-CF",
-        "grams": 214,
-        "hours": 11.9
+        "grams": 210,
+        "hours": 11.7
       }
     }
   ],
@@ -1220,6 +1339,22 @@
       "origin_mm": [
         0.0,
         32.75,
+        682.0
+      ]
+    },
+    {
+      "name": "hip_pitch_ring_left_fix",
+      "type": "fixed",
+      "parent": "pelvis",
+      "child": "hip_pitch_ring_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        57.5,
         682.0
       ]
     },
@@ -1295,6 +1430,22 @@
         0.0,
         128.5,
         552.0
+      ]
+    },
+    {
+      "name": "hip_yaw_cup_left_fix",
+      "type": "fixed",
+      "parent": "hip_roll_bracket_left",
+      "child": "hip_yaw_cup_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        1.05,
+        128.5,
+        547.41
       ]
     },
     {
@@ -1540,6 +1691,22 @@
       ]
     },
     {
+      "name": "hip_pitch_ring_right_fix",
+      "type": "fixed",
+      "parent": "pelvis",
+      "child": "hip_pitch_ring_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -57.5,
+        682.0
+      ]
+    },
+    {
       "name": "hip_pitch_right",
       "type": "revolute",
       "parent": "pelvis",
@@ -1611,6 +1778,22 @@
         0.0,
         -128.5,
         552.0
+      ]
+    },
+    {
+      "name": "hip_yaw_cup_right_fix",
+      "type": "fixed",
+      "parent": "hip_roll_bracket_right",
+      "child": "hip_yaw_cup_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        1.05,
+        -128.5,
+        547.41
       ]
     },
     {
@@ -1856,6 +2039,22 @@
       ]
     },
     {
+      "name": "waist_yaw_cup_fix",
+      "type": "fixed",
+      "parent": "pelvis",
+      "child": "waist_yaw_cup",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        786.26
+      ]
+    },
+    {
       "name": "waist_yaw",
       "type": "revolute",
       "parent": "pelvis",
@@ -2023,9 +2222,9 @@
         1.0
       ],
       "origin_mm": [
+        0.05,
         0.0,
-        0.0,
-        1013.85
+        1015.64
       ]
     },
     {
@@ -2109,6 +2308,22 @@
       ]
     },
     {
+      "name": "shoulder_ring_left_fix",
+      "type": "fixed",
+      "parent": "torso",
+      "child": "shoulder_ring_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        103.5,
+        1080.68
+      ]
+    },
+    {
       "name": "shoulder_pitch_left",
       "type": "revolute",
       "parent": "torso",
@@ -2159,6 +2374,22 @@
         0.0,
         176.19,
         1007.62
+      ]
+    },
+    {
+      "name": "shoulder_yaw_cup_left_fix",
+      "type": "fixed",
+      "parent": "link_upper_left",
+      "child": "shoulder_yaw_cup_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.0,
+        176.28,
+        1007.31
       ]
     },
     {
@@ -2242,13 +2473,13 @@
       "child": "actuator_wrist_roll_left",
       "axis": [
         0.0,
-        -0.27564,
-        0.96126
+        0.27564,
+        -0.96126
       ],
       "origin_mm": [
         0.0,
-        231.56,
-        814.5
+        237.79,
+        792.78
       ]
     },
     {
@@ -2283,9 +2514,9 @@
         0.27564
       ],
       "origin_mm": [
-        0.0,
-        245.65,
-        765.38
+        5.0,
+        259.24,
+        776.04
       ]
     },
     {
@@ -2299,9 +2530,9 @@
         0.96126
       ],
       "origin_mm": [
-        0.0,
-        245.65,
-        765.38
+        5.0,
+        243.86,
+        771.63
       ]
     },
     {
@@ -2315,9 +2546,9 @@
         0.96126
       ],
       "origin_mm": [
-        0.0,
-        245.65,
-        765.38
+        5.0,
+        243.86,
+        771.63
       ]
     },
     {
@@ -2332,8 +2563,8 @@
       ],
       "origin_mm": [
         0.0,
-        261.74,
-        709.26
+        259.89,
+        715.71
       ],
       "limits_deg": [
         -90,
@@ -2352,9 +2583,41 @@
         0.0
       ],
       "origin_mm": [
+        14.0,
+        259.89,
+        715.71
+      ]
+    },
+    {
+      "name": "wrist_pitch_pulley_left_fix",
+      "type": "fixed",
+      "parent": "wrist_link_left",
+      "child": "wrist_pitch_pulley_left",
+      "axis": [
         0.0,
-        261.74,
-        709.26
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.0,
+        283.49,
+        722.48
+      ]
+    },
+    {
+      "name": "wrist_pitch_pin_left_fix",
+      "type": "fixed",
+      "parent": "wrist_link_left",
+      "child": "wrist_pitch_pin_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.0,
+        240.38,
+        710.11
       ]
     },
     {
@@ -2369,8 +2632,8 @@
       ],
       "origin_mm": [
         0.0,
-        261.74,
-        709.26
+        259.89,
+        715.71
       ]
     },
     {
@@ -2385,8 +2648,8 @@
       ],
       "origin_mm": [
         0.0,
-        261.74,
-        709.26
+        259.89,
+        715.71
       ]
     },
     {
@@ -2401,8 +2664,8 @@
       ],
       "origin_mm": [
         0.0,
-        271.68,
-        674.62
+        269.83,
+        681.07
       ],
       "limits_deg": [
         -90,
@@ -2422,8 +2685,8 @@
       ],
       "origin_mm": [
         27.75,
-        296.04,
-        589.66
+        293.27,
+        599.31
       ]
     },
     {
@@ -2438,8 +2701,8 @@
       ],
       "origin_mm": [
         27.75,
-        303.24,
-        564.55
+        301.39,
+        571.01
       ],
       "limits_deg": [
         -35,
@@ -2458,8 +2721,8 @@
       ],
       "origin_mm": [
         27.75,
-        297.29,
-        527.02
+        295.44,
+        533.47
       ],
       "limits_deg": [
         -30,
@@ -2483,8 +2746,8 @@
       ],
       "origin_mm": [
         27.75,
-        282.82,
-        509.14
+        280.97,
+        515.6
       ],
       "limits_deg": [
         -20,
@@ -2508,8 +2771,8 @@
       ],
       "origin_mm": [
         9.25,
-        296.04,
-        589.66
+        293.27,
+        599.31
       ]
     },
     {
@@ -2524,8 +2787,8 @@
       ],
       "origin_mm": [
         9.25,
-        303.24,
-        564.55
+        301.39,
+        571.01
       ],
       "limits_deg": [
         -35,
@@ -2544,8 +2807,8 @@
       ],
       "origin_mm": [
         9.25,
-        296.82,
-        524.06
+        294.97,
+        530.51
       ],
       "limits_deg": [
         -30,
@@ -2569,8 +2832,8 @@
       ],
       "origin_mm": [
         9.25,
-        280.46,
-        503.85
+        278.61,
+        510.3
       ],
       "limits_deg": [
         -20,
@@ -2594,8 +2857,8 @@
       ],
       "origin_mm": [
         -9.25,
-        296.04,
-        589.66
+        293.27,
+        599.31
       ]
     },
     {
@@ -2610,8 +2873,8 @@
       ],
       "origin_mm": [
         -9.25,
-        303.24,
-        564.55
+        301.39,
+        571.01
       ],
       "limits_deg": [
         -35,
@@ -2630,8 +2893,8 @@
       ],
       "origin_mm": [
         -9.25,
-        297.29,
-        527.02
+        295.44,
+        533.47
       ],
       "limits_deg": [
         -30,
@@ -2655,8 +2918,8 @@
       ],
       "origin_mm": [
         -9.25,
-        282.19,
-        508.37
+        280.34,
+        514.82
       ],
       "limits_deg": [
         -20,
@@ -2680,8 +2943,8 @@
       ],
       "origin_mm": [
         -27.75,
-        296.04,
-        589.66
+        293.27,
+        599.31
       ]
     },
     {
@@ -2696,8 +2959,8 @@
       ],
       "origin_mm": [
         -27.75,
-        302.96,
-        565.51
+        301.11,
+        571.97
       ],
       "limits_deg": [
         -35,
@@ -2716,8 +2979,8 @@
       ],
       "origin_mm": [
         -27.75,
-        298.27,
-        535.88
+        296.42,
+        542.34
       ],
       "limits_deg": [
         -30,
@@ -2741,8 +3004,8 @@
       ],
       "origin_mm": [
         -27.75,
-        286.31,
-        521.12
+        284.46,
+        527.57
       ],
       "limits_deg": [
         -20,
@@ -2766,8 +3029,8 @@
       ],
       "origin_mm": [
         27.75,
-        287.97,
-        617.78
+        283.37,
+        633.82
       ]
     },
     {
@@ -2782,8 +3045,8 @@
       ],
       "origin_mm": [
         9.25,
-        287.97,
-        617.78
+        283.37,
+        633.82
       ]
     },
     {
@@ -2798,8 +3061,8 @@
       ],
       "origin_mm": [
         48.5,
-        281.9,
-        609.93
+        278.61,
+        615.97
       ],
       "limits_deg": [
         -40,
@@ -2818,8 +3081,8 @@
       ],
       "origin_mm": [
         67.65,
-        266.46,
-        605.5
+        263.16,
+        611.54
       ],
       "limits_deg": [
         -20,
@@ -2838,8 +3101,8 @@
       ],
       "origin_mm": [
         60.18,
-        266.7,
-        572.33
+        263.41,
+        578.37
       ],
       "limits_deg": [
         -15,
@@ -2862,9 +3125,41 @@
         0.96126
       ],
       "origin_mm": [
-        14.85,
-        273.4,
-        668.59
+        -12.95,
+        273.56,
+        668.05
+      ]
+    },
+    {
+      "name": "hand_mount_front_left_fix",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "hand_mount_front_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        25.4,
+        270.69,
+        678.07
+      ]
+    },
+    {
+      "name": "wrist_yaw_pin_left_fix",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "wrist_yaw_pin_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.9,
+        269.83,
+        681.07
       ]
     },
     {
@@ -2902,6 +3197,22 @@
         0.0,
         -71.25,
         1085.0
+      ]
+    },
+    {
+      "name": "shoulder_ring_right_fix",
+      "type": "fixed",
+      "parent": "torso",
+      "child": "shoulder_ring_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -103.5,
+        1080.68
       ]
     },
     {
@@ -2955,6 +3266,22 @@
         0.0,
         -176.19,
         1007.62
+      ]
+    },
+    {
+      "name": "shoulder_yaw_cup_right_fix",
+      "type": "fixed",
+      "parent": "link_upper_right",
+      "child": "shoulder_yaw_cup_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.0,
+        -176.28,
+        1007.31
       ]
     },
     {
@@ -3038,13 +3365,13 @@
       "child": "actuator_wrist_roll_right",
       "axis": [
         0.0,
-        0.27564,
-        0.96126
+        -0.27564,
+        -0.96126
       ],
       "origin_mm": [
         0.0,
-        -231.56,
-        814.5
+        -237.79,
+        792.78
       ]
     },
     {
@@ -3075,13 +3402,13 @@
       "child": "actuator_wrist_pitch_right",
       "axis": [
         0.0,
-        0.96126,
-        -0.27564
+        -0.96126,
+        0.27564
       ],
       "origin_mm": [
-        0.0,
-        -245.65,
-        765.38
+        5.0,
+        -259.24,
+        776.04
       ]
     },
     {
@@ -3095,9 +3422,9 @@
         0.96126
       ],
       "origin_mm": [
-        0.0,
-        -245.65,
-        765.38
+        5.0,
+        -243.86,
+        771.63
       ]
     },
     {
@@ -3111,9 +3438,9 @@
         0.96126
       ],
       "origin_mm": [
-        0.0,
-        -245.65,
-        765.38
+        5.0,
+        -243.86,
+        771.63
       ]
     },
     {
@@ -3128,8 +3455,8 @@
       ],
       "origin_mm": [
         0.0,
-        -261.74,
-        709.26
+        -259.89,
+        715.71
       ],
       "limits_deg": [
         -90,
@@ -3148,9 +3475,41 @@
         0.0
       ],
       "origin_mm": [
+        14.0,
+        -259.89,
+        715.71
+      ]
+    },
+    {
+      "name": "wrist_pitch_pulley_right_fix",
+      "type": "fixed",
+      "parent": "wrist_link_right",
+      "child": "wrist_pitch_pulley_right",
+      "axis": [
         0.0,
-        -261.74,
-        709.26
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.0,
+        -283.49,
+        722.48
+      ]
+    },
+    {
+      "name": "wrist_pitch_pin_right_fix",
+      "type": "fixed",
+      "parent": "wrist_link_right",
+      "child": "wrist_pitch_pin_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.0,
+        -240.38,
+        710.11
       ]
     },
     {
@@ -3165,8 +3524,8 @@
       ],
       "origin_mm": [
         0.0,
-        -261.74,
-        709.26
+        -259.89,
+        715.71
       ]
     },
     {
@@ -3181,8 +3540,8 @@
       ],
       "origin_mm": [
         0.0,
-        -261.74,
-        709.26
+        -259.89,
+        715.71
       ]
     },
     {
@@ -3197,8 +3556,8 @@
       ],
       "origin_mm": [
         0.0,
-        -271.68,
-        674.62
+        -269.83,
+        681.07
       ],
       "limits_deg": [
         -90,
@@ -3218,8 +3577,8 @@
       ],
       "origin_mm": [
         27.75,
-        -296.04,
-        589.66
+        -293.27,
+        599.31
       ]
     },
     {
@@ -3234,8 +3593,8 @@
       ],
       "origin_mm": [
         27.75,
-        -303.24,
-        564.55
+        -301.39,
+        571.01
       ],
       "limits_deg": [
         -35,
@@ -3254,8 +3613,8 @@
       ],
       "origin_mm": [
         27.75,
-        -297.29,
-        527.02
+        -295.44,
+        533.47
       ],
       "limits_deg": [
         -30,
@@ -3279,8 +3638,8 @@
       ],
       "origin_mm": [
         27.75,
-        -282.82,
-        509.14
+        -280.97,
+        515.6
       ],
       "limits_deg": [
         -20,
@@ -3304,8 +3663,8 @@
       ],
       "origin_mm": [
         9.25,
-        -296.04,
-        589.66
+        -293.27,
+        599.31
       ]
     },
     {
@@ -3320,8 +3679,8 @@
       ],
       "origin_mm": [
         9.25,
-        -303.24,
-        564.55
+        -301.39,
+        571.01
       ],
       "limits_deg": [
         -35,
@@ -3340,8 +3699,8 @@
       ],
       "origin_mm": [
         9.25,
-        -296.82,
-        524.06
+        -294.97,
+        530.51
       ],
       "limits_deg": [
         -30,
@@ -3365,8 +3724,8 @@
       ],
       "origin_mm": [
         9.25,
-        -280.46,
-        503.85
+        -278.61,
+        510.3
       ],
       "limits_deg": [
         -20,
@@ -3390,8 +3749,8 @@
       ],
       "origin_mm": [
         -9.25,
-        -296.04,
-        589.66
+        -293.27,
+        599.31
       ]
     },
     {
@@ -3406,8 +3765,8 @@
       ],
       "origin_mm": [
         -9.25,
-        -303.24,
-        564.55
+        -301.39,
+        571.01
       ],
       "limits_deg": [
         -35,
@@ -3426,8 +3785,8 @@
       ],
       "origin_mm": [
         -9.25,
-        -297.29,
-        527.02
+        -295.44,
+        533.47
       ],
       "limits_deg": [
         -30,
@@ -3451,8 +3810,8 @@
       ],
       "origin_mm": [
         -9.25,
-        -282.19,
-        508.37
+        -280.34,
+        514.82
       ],
       "limits_deg": [
         -20,
@@ -3476,8 +3835,8 @@
       ],
       "origin_mm": [
         -27.75,
-        -296.04,
-        589.66
+        -293.27,
+        599.31
       ]
     },
     {
@@ -3492,8 +3851,8 @@
       ],
       "origin_mm": [
         -27.75,
-        -302.96,
-        565.51
+        -301.11,
+        571.97
       ],
       "limits_deg": [
         -35,
@@ -3512,8 +3871,8 @@
       ],
       "origin_mm": [
         -27.75,
-        -298.27,
-        535.88
+        -296.42,
+        542.34
       ],
       "limits_deg": [
         -30,
@@ -3537,8 +3896,8 @@
       ],
       "origin_mm": [
         -27.75,
-        -286.31,
-        521.12
+        -284.46,
+        527.57
       ],
       "limits_deg": [
         -20,
@@ -3562,8 +3921,8 @@
       ],
       "origin_mm": [
         27.75,
-        -287.97,
-        617.78
+        -283.37,
+        633.82
       ]
     },
     {
@@ -3578,8 +3937,8 @@
       ],
       "origin_mm": [
         9.25,
-        -287.97,
-        617.78
+        -283.37,
+        633.82
       ]
     },
     {
@@ -3594,8 +3953,8 @@
       ],
       "origin_mm": [
         48.5,
-        -281.9,
-        609.93
+        -278.61,
+        615.97
       ],
       "limits_deg": [
         -40,
@@ -3614,8 +3973,8 @@
       ],
       "origin_mm": [
         67.65,
-        -266.46,
-        605.5
+        -263.16,
+        611.54
       ],
       "limits_deg": [
         -20,
@@ -3634,8 +3993,8 @@
       ],
       "origin_mm": [
         60.18,
-        -266.7,
-        572.33
+        -263.41,
+        578.37
       ],
       "limits_deg": [
         -15,
@@ -3658,9 +4017,41 @@
         0.96126
       ],
       "origin_mm": [
-        14.85,
-        -273.4,
-        668.59
+        -12.95,
+        -273.56,
+        668.05
+      ]
+    },
+    {
+      "name": "hand_mount_front_right_fix",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "hand_mount_front_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        25.4,
+        -270.69,
+        678.07
+      ]
+    },
+    {
+      "name": "wrist_yaw_pin_right_fix",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "wrist_yaw_pin_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.9,
+        -269.83,
+        681.07
       ]
     },
     {
@@ -3697,7 +4088,7 @@
       "origin_mm": [
         0.0,
         0.0,
-        1103.4
+        1126.0
       ]
     },
     {
@@ -3733,8 +4124,8 @@
       ],
       "origin_mm": [
         0.0,
-        0.0,
-        1158.5
+        14.5,
+        1147.2
       ]
     },
     {
@@ -3750,7 +4141,7 @@
       "origin_mm": [
         0.0,
         0.0,
-        1158.5
+        1147.2
       ],
       "limits_deg": [
         -30,
@@ -3931,8 +4322,8 @@
     "glb": "portal/public/models/humanoid_streamlined.glb"
   },
   "estimates": {
-    "total_mass_kg": 44.4,
-    "actuator_mass_kg": 28.9,
-    "notes": "Modelled parts 38.54 kg (aluminium 6.27, actuators 28.90, carbon fibre 0.46, printed 0.88, electronics 2.03), +10% fasteners, bearings and wiring, +2 kg allowance for covers. CoM [2.6, -0.1, 638.5] mm."
+    "total_mass_kg": 45.3,
+    "actuator_mass_kg": 28.98,
+    "notes": "Modelled parts 39.35 kg (aluminium 6.98, actuators 28.98, carbon fibre 0.47, printed 0.89, electronics 2.03), +10% fasteners, bearings and wiring, +2 kg allowance for covers. CoM [2.3, -0.1, 636.5] mm."
   }
 }
