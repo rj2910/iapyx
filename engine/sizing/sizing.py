@@ -1058,6 +1058,11 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
             act = catalog.get(jt.actuator)
             if act is None:
                 raise ValueError(f"joint {jt.name}: unknown actuator {jt.actuator}")
+            red = ((opts.overrides or {}).get("reductions") or {}).get(jt.name)
+            if red:                                        # a belt or gear between the motor and the joint: torque at the joint
+                k = red["ratio"] * red.get("efficiency", 1.0)
+                act = act | {q: act[q] * k for q in ("rated_torque_nm", "peak_torque_nm") if act.get(q) is not None}
+                row["note"] = f"through a {red['ratio']:g}:1 reduction at {red.get('efficiency', 1.0):.0%} efficiency; torques are at the joint"
             cap, used = capacity(act, opts.basis)
             row["capacity"] = {"rated_nm": act.get("rated_torque_nm"), "peak_nm": act["peak_torque_nm"],
                                "basis": used, "value_nm": cap, "verified": bool(act.get("verified"))}
@@ -1069,7 +1074,8 @@ def size(model: Model, catalog: dict[str, dict], poses: list[dict] | None = None
             row["status"] = "no_actuator"
         if req < 1e-9:
             row["note"] = "no gravity load in any pose (axis parallel to gravity?): size it from a trajectory or MuJoCo"
-        rec = recommend(catalog, jt.actuator, req, target, opts.basis)
+        geared = catalog | {jt.actuator: act} if jt.actuator and ((opts.overrides or {}).get("reductions") or {}).get(jt.name) else catalog
+        rec = recommend(geared, jt.actuator, req, target, opts.basis)
         if rec["id"] and env > 1e-9:
             rc, _ = capacity(catalog[rec["id"]], opts.basis)
             rec["covers_envelope"] = rc >= env
