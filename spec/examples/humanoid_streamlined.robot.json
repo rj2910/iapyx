@@ -73,7 +73,7 @@
       "name": "Hip yaw cup left (aluminium 7075-T6)",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.1024
+      "mass_kg": 0.1317
     },
     {
       "label": "link_thigh_left",
@@ -225,7 +225,7 @@
       "name": "Hip yaw cup right (aluminium 7075-T6)",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.1024
+      "mass_kg": 0.1317
     },
     {
       "label": "link_thigh_right",
@@ -471,7 +471,7 @@
       "name": "Shoulder bracket left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.1218
+      "mass_kg": 0.145
     },
     {
       "label": "actuator_shoulder_roll_left",
@@ -510,7 +510,7 @@
       "name": "Elbow bracket left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.1654
+      "mass_kg": 0.1724
     },
     {
       "label": "actuator_elbow_left",
@@ -890,7 +890,7 @@
       "name": "Shoulder bracket right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.1218
+      "mass_kg": 0.145
     },
     {
       "label": "actuator_shoulder_roll_right",
@@ -929,7 +929,7 @@
       "name": "Elbow bracket right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.1654
+      "mass_kg": 0.1724
     },
     {
       "label": "actuator_elbow_right",
@@ -1443,9 +1443,9 @@
         1.0
       ],
       "origin_mm": [
-        1.05,
+        0.82,
         128.5,
-        547.41
+        544.51
       ]
     },
     {
@@ -1791,9 +1791,9 @@
         1.0
       ],
       "origin_mm": [
-        1.05,
+        0.82,
         -128.5,
-        547.41
+        544.51
       ]
     },
     {
@@ -4322,8 +4322,8 @@
     "glb": "portal/public/models/humanoid_streamlined.glb"
   },
   "estimates": {
-    "total_mass_kg": 45.3,
+    "total_mass_kg": 45.4,
     "actuator_mass_kg": 28.98,
-    "notes": "Modelled parts 39.35 kg (aluminium 6.98, actuators 28.98, carbon fibre 0.47, printed 0.89, electronics 2.03), +10% fasteners, bearings and wiring, +2 kg allowance for covers. CoM [2.3, -0.1, 636.5] mm."
+    "notes": "Modelled parts 39.47 kg (aluminium 7.10, actuators 28.98, carbon fibre 0.47, printed 0.89, electronics 2.03), +10% fasteners, bearings and wiring, +2 kg allowance for covers. CoM [2.4, -0.1, 636.9] mm."
   }
 }

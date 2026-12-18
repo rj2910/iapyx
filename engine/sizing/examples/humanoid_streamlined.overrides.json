@@ -59,11 +59,11 @@
    ]
   },
   "hip_yaw_cup_left": {
-   "mass_kg": 0.1127,
+   "mass_kg": 0.1449,
    "com_mm": [
-    1.1,
+    0.8,
     128.5,
-    547.6
+    544.5
    ]
   },
   "link_thigh_left": {
@@ -219,11 +219,11 @@
    ]
   },
   "hip_yaw_cup_right": {
-   "mass_kg": 0.1127,
+   "mass_kg": 0.1449,
    "com_mm": [
-    1.1,
+    0.8,
     -128.5,
-    547.6
+    544.5
    ]
   },
   "link_thigh_right": {
@@ -475,11 +475,11 @@
    ]
   },
   "shoulder_bracket_left": {
-   "mass_kg": 0.134,
+   "mass_kg": 0.1595,
    "com_mm": [
-    6.9,
+    8.8,
     118.3,
-    1086.6
+    1085.0
    ]
   },
   "actuator_shoulder_roll_left": {
@@ -515,11 +515,11 @@
    ]
   },
   "elbow_bracket_left": {
-   "mass_kg": 0.182,
+   "mass_kg": 0.1896,
    "com_mm": [
     0.0,
-    198.2,
-    937.4
+    199.8,
+    935.3
    ]
   },
   "actuator_elbow_left": {
@@ -851,11 +851,11 @@
    ]
   },
   "shoulder_bracket_right": {
-   "mass_kg": 0.134,
+   "mass_kg": 0.1595,
    "com_mm": [
-    6.9,
+    8.8,
     -118.3,
-    1086.6
+    1085.0
    ]
   },
   "actuator_shoulder_roll_right": {
@@ -891,11 +891,11 @@
    ]
   },
   "elbow_bracket_right": {
-   "mass_kg": 0.182,
+   "mass_kg": 0.1896,
    "com_mm": [
     0.0,
-    -198.2,
-    937.4
+    -199.8,
+    935.3
    ]
   },
   "actuator_elbow_right": {
