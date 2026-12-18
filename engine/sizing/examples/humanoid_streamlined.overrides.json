@@ -1107,6 +1107,24 @@
    ]
   }
  },
+ "reductions": {
+  "wrist_pitch_left": {
+   "ratio": 2.5,
+   "efficiency": 0.95
+  },
+  "wrist_pitch_right": {
+   "ratio": 2.5,
+   "efficiency": 0.95
+  },
+  "wrist_yaw_left": {
+   "ratio": 2.0,
+   "efficiency": 0.95
+  },
+  "wrist_yaw_right": {
+   "ratio": 2.0,
+   "efficiency": 0.95
+  }
+ },
  "feet": {
   "foot_left": {
    "size_mm": [
