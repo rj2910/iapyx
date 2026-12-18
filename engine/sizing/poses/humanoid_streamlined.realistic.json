@@ -1,0 +1,447 @@
+{
+  "_about": "humanoid.realistic.json plus leaning and wrist poses for humanoid_streamlined, which has waist roll/pitch and wrist pitch/yaw. Realistic contact poses for the Daedalus humanoid (spec 0.2 joint names). The biped set with the arms hanging, plus carrying, reaching and squat-pick poses with the payload (1 kg per hand from requirements.payload_kg) in the grippers, and the head tilted. Pelvis upright; signs from the spec: shoulder - raises the arm forward, elbow - flexes, roll + moves the hand to +Y, neck + looks down. Single-support poses are balanced automatically through the stance ankle and hip.",
+  "cop_excursion": 0.8,
+  "_cop_excursion": "Each single-support pose is also checked with the CoP moved to 80% of the half-sole towards the toe, heel and both edges (balance control).",
+  "poses": [
+    {
+      "name": "stand",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {},
+      "description": "Standing straight on both feet, arms hanging"
+    },
+    {
+      "name": "squat_knee60",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "hip_pitch_left": -30,
+        "knee_left": 60,
+        "ankle_pitch_left": -30,
+        "hip_pitch_right": -30,
+        "knee_right": 60,
+        "ankle_pitch_right": -30
+      },
+      "description": "Half squat, knees at 60 deg, arms hanging"
+    },
+    {
+      "name": "squat_knee90",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "hip_pitch_left": -50,
+        "knee_left": 90,
+        "ankle_pitch_left": -40,
+        "hip_pitch_right": -50,
+        "knee_right": 90,
+        "ankle_pitch_right": -40
+      },
+      "description": "Deep squat, knees at 90 deg (ankle at its -40 deg limit), arms hanging"
+    },
+    {
+      "name": "single_leg_left",
+      "contact": [
+        "foot_left"
+      ],
+      "balance": "auto",
+      "q_deg": {
+        "hip_pitch_right": -20,
+        "knee_right": 40,
+        "ankle_pitch_right": -20
+      },
+      "description": "Standing on the left leg, right foot lifted, arms hanging"
+    },
+    {
+      "name": "single_leg_right",
+      "contact": [
+        "foot_right"
+      ],
+      "balance": "auto",
+      "q_deg": {
+        "hip_pitch_left": -20,
+        "knee_left": 40,
+        "ankle_pitch_left": -20
+      },
+      "description": "Standing on the right leg, left foot lifted, arms hanging"
+    },
+    {
+      "name": "single_leg_knee30_left",
+      "contact": [
+        "foot_left"
+      ],
+      "balance": "auto",
+      "q_deg": {
+        "hip_pitch_left": -15,
+        "knee_left": 30,
+        "ankle_pitch_left": -15,
+        "hip_pitch_right": -20,
+        "knee_right": 40,
+        "ankle_pitch_right": -20
+      },
+      "description": "Standing on a bent left leg (knee 30 deg), arms hanging"
+    },
+    {
+      "name": "single_leg_knee30_right",
+      "contact": [
+        "foot_right"
+      ],
+      "balance": "auto",
+      "q_deg": {
+        "hip_pitch_right": -15,
+        "knee_right": 30,
+        "ankle_pitch_right": -15,
+        "hip_pitch_left": -20,
+        "knee_left": 40,
+        "ankle_pitch_left": -20
+      },
+      "description": "Standing on a bent right leg (knee 30 deg), arms hanging"
+    },
+    {
+      "name": "gait_heel_strike_left",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "hip_pitch_left": -10,
+        "ankle_pitch_left": 10,
+        "hip_pitch_right": 10,
+        "ankle_pitch_right": -10
+      },
+      "description": "Walking: double support, left foot ahead (step about 220 mm), arms hanging"
+    },
+    {
+      "name": "gait_mid_stance_left",
+      "contact": [
+        "foot_left"
+      ],
+      "balance": "auto",
+      "q_deg": {
+        "hip_pitch_left": -7.5,
+        "knee_left": 15,
+        "ankle_pitch_left": -7.5,
+        "hip_pitch_right": -20,
+        "knee_right": 50,
+        "ankle_pitch_right": -30
+      },
+      "description": "Walking: left mid-stance, knee 15 deg, right leg swinging, arms hanging"
+    },
+    {
+      "name": "gait_terminal_stance_left",
+      "contact": [
+        "foot_left"
+      ],
+      "balance": "auto",
+      "q_deg": {
+        "hip_pitch_left": 10,
+        "knee_left": 5,
+        "ankle_pitch_left": -15,
+        "hip_pitch_right": -20,
+        "knee_right": 10,
+        "ankle_pitch_right": 10
+      },
+      "description": "Walking: left leg trailing before push-off, right leg reaching forward, arms hanging"
+    },
+    {
+      "name": "gait_heel_strike_right",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "hip_pitch_right": -10,
+        "ankle_pitch_right": 10,
+        "hip_pitch_left": 10,
+        "ankle_pitch_left": -10
+      },
+      "description": "Walking: double support, right foot ahead, arms hanging"
+    },
+    {
+      "name": "gait_mid_stance_right",
+      "contact": [
+        "foot_right"
+      ],
+      "balance": "auto",
+      "q_deg": {
+        "hip_pitch_right": -7.5,
+        "knee_right": 15,
+        "ankle_pitch_right": -7.5,
+        "hip_pitch_left": -20,
+        "knee_left": 50,
+        "ankle_pitch_left": -30
+      },
+      "description": "Walking: right mid-stance, knee 15 deg, left leg swinging, arms hanging"
+    },
+    {
+      "name": "gait_terminal_stance_right",
+      "contact": [
+        "foot_right"
+      ],
+      "balance": "auto",
+      "q_deg": {
+        "hip_pitch_right": 10,
+        "knee_right": 5,
+        "ankle_pitch_right": -15,
+        "hip_pitch_left": -20,
+        "knee_left": 10,
+        "ankle_pitch_left": 10
+      },
+      "description": "Walking: right leg trailing before push-off, left leg reaching forward, arms hanging"
+    },
+    {
+      "name": "stand_carry",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "elbow_left": -90,
+        "elbow_right": -90
+      },
+      "description": "Standing, forearms forward (elbows 90 deg), 1 kg in each hand"
+    },
+    {
+      "name": "stand_arms_forward",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "shoulder_pitch_left": -90,
+        "shoulder_pitch_right": -90
+      },
+      "description": "Standing, both arms straight out in front, 1 kg in each hand (worst shoulder pitch)"
+    },
+    {
+      "name": "stand_arms_side",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "shoulder_roll_left": 90,
+        "shoulder_roll_right": -90
+      },
+      "description": "Standing, arms straight out to the sides, 1 kg in each hand (worst shoulder roll)"
+    },
+    {
+      "name": "squat_pick",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "hip_pitch_left": -50,
+        "knee_left": 90,
+        "ankle_pitch_left": -40,
+        "hip_pitch_right": -50,
+        "knee_right": 90,
+        "ankle_pitch_right": -40,
+        "shoulder_pitch_left": -45,
+        "shoulder_pitch_right": -45,
+        "elbow_left": -30,
+        "elbow_right": -30
+      },
+      "description": "Deep squat reaching forward and down to pick up 1 kg per hand"
+    },
+    {
+      "name": "squat60_carry",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "hip_pitch_left": -30,
+        "knee_left": 60,
+        "ankle_pitch_left": -30,
+        "hip_pitch_right": -30,
+        "knee_right": 60,
+        "ankle_pitch_right": -30,
+        "elbow_left": -90,
+        "elbow_right": -90
+      },
+      "description": "Half squat carrying 1 kg per hand"
+    },
+    {
+      "name": "gait_mid_stance_left_carry",
+      "contact": [
+        "foot_left"
+      ],
+      "balance": "auto",
+      "q_deg": {
+        "hip_pitch_left": -7.5,
+        "knee_left": 15,
+        "ankle_pitch_left": -7.5,
+        "hip_pitch_right": -20,
+        "knee_right": 50,
+        "ankle_pitch_right": -30,
+        "elbow_left": -90,
+        "elbow_right": -90
+      },
+      "description": "Walking while carrying: left mid-stance, right leg swinging"
+    },
+    {
+      "name": "gait_mid_stance_right_carry",
+      "contact": [
+        "foot_right"
+      ],
+      "balance": "auto",
+      "q_deg": {
+        "hip_pitch_right": -7.5,
+        "knee_right": 15,
+        "ankle_pitch_right": -7.5,
+        "hip_pitch_left": -20,
+        "knee_left": 50,
+        "ankle_pitch_left": -30,
+        "elbow_left": -90,
+        "elbow_right": -90
+      },
+      "description": "Walking while carrying: right mid-stance, left leg swinging"
+    },
+    {
+      "name": "look_down",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "neck_pitch": 30
+      },
+      "description": "Standing, head tilted fully down (worst neck pitch)"
+    },
+    {
+      "name": "lean_forward_30",
+      "description": "Torso 30 deg forward, arms hanging down",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "waist_pitch": 30,
+        "shoulder_pitch_left": -30,
+        "shoulder_pitch_right": -30
+      }
+    },
+    {
+      "name": "lean_forward_30_carry",
+      "description": "Torso 30 deg forward, forearms level with the payload",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "waist_pitch": 30,
+        "shoulder_pitch_left": -30,
+        "elbow_left": -60,
+        "shoulder_pitch_right": -30,
+        "elbow_right": -60
+      }
+    },
+    {
+      "name": "lean_forward_20_reach",
+      "description": "Torso 20 deg forward, both arms level in front with the payload",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "waist_pitch": 20,
+        "shoulder_pitch_left": -70,
+        "shoulder_pitch_right": -70
+      }
+    },
+    {
+      "name": "lean_side_20",
+      "description": "Torso 20 deg to the left, arms hanging",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "waist_roll": -20
+      }
+    },
+    {
+      "name": "lean_side_25_carry",
+      "description": "Torso 25 deg to the right, carrying",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "waist_roll": 25,
+        "elbow_left": -90,
+        "elbow_right": -90
+      }
+    },
+    {
+      "name": "side_reach_one_arm",
+      "description": "One arm level to the side with the payload, torso upright",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "shoulder_roll_left": 74
+      }
+    },
+    {
+      "name": "lean_back_15",
+      "description": "Torso 15 deg back",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "waist_pitch": -15
+      }
+    },
+    {
+      "name": "twist_lean",
+      "description": "Torso turned 45, leaning 20 forward and 15 sideways",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "waist_yaw": 45,
+        "waist_pitch": 20,
+        "waist_roll": 15
+      }
+    },
+    {
+      "name": "carry_palms_up",
+      "description": "Forearms level and turned 90 deg, so the wrist yaw holds the payload",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "elbow_left": -90,
+        "wrist_roll_left": 90,
+        "elbow_right": -90,
+        "wrist_roll_right": -90
+      }
+    },
+    {
+      "name": "carry_wrist_up",
+      "description": "Forearms level, wrists bent up 45",
+      "contact": [
+        "foot_left",
+        "foot_right"
+      ],
+      "q_deg": {
+        "elbow_left": -90,
+        "wrist_pitch_left": -45,
+        "elbow_right": -90,
+        "wrist_pitch_right": -45
+      }
+    }
+  ]
+}
