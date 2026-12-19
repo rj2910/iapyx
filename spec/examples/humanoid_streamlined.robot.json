@@ -101,14 +101,14 @@
       "name": "Link thigh left (aluminium 7075-T6)",
       "layer": "links",
       "side": "left",
-      "mass_kg": 0.2694
+      "mass_kg": 0.2691
     },
     {
       "label": "knee_strap_left",
       "name": "Knee strap left (aluminium 7075-T6)",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.0324
+      "mass_kg": 0.0323
     },
     {
       "label": "thigh_tube_left",
@@ -351,14 +351,14 @@
       "name": "Link thigh right (aluminium 7075-T6)",
       "layer": "links",
       "side": "right",
-      "mass_kg": 0.2694
+      "mass_kg": 0.2691
     },
     {
       "label": "knee_strap_right",
       "name": "Knee strap right (aluminium 7075-T6)",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.0324
+      "mass_kg": 0.0323
     },
     {
       "label": "thigh_tube_right",
@@ -673,8 +673,8 @@
       "side": "center",
       "printed": {
         "material": "PA12-CF",
-        "grams": 422,
-        "hours": 23.5
+        "grams": 442,
+        "hours": 24.6
       }
     },
     {
@@ -684,8 +684,8 @@
       "side": "center",
       "printed": {
         "material": "PA12-CF",
-        "grams": 106,
-        "hours": 5.9
+        "grams": 103,
+        "hours": 5.7
       }
     },
     {
@@ -1911,9 +1911,9 @@
         1.0
       ],
       "origin_mm": [
-        21.44,
+        21.53,
         94.34,
-        382.07
+        381.94
       ]
     },
     {
@@ -2483,9 +2483,9 @@
         1.0
       ],
       "origin_mm": [
-        21.44,
+        21.53,
         -94.34,
-        382.07
+        381.94
       ]
     },
     {
@@ -3218,9 +3218,9 @@
         1.0
       ],
       "origin_mm": [
-        14.26,
+        13.4,
         0.0,
-        1016.91
+        1017.24
       ]
     },
     {
@@ -3234,9 +3234,9 @@
         1.0
       ],
       "origin_mm": [
-        -71.35,
+        -71.61,
         0.0,
-        1007.18
+        1005.49
       ]
     },
     {
@@ -3252,7 +3252,7 @@
       "origin_mm": [
         0.0,
         -2.41,
-        1005.65
+        1006.05
       ]
     },
     {
@@ -3268,7 +3268,7 @@
       "origin_mm": [
         0.0,
         0.0,
-        985.8
+        986.2
       ]
     },
     {
@@ -3284,7 +3284,7 @@
       "origin_mm": [
         0.0,
         47.0,
-        1019.4
+        1019.8
       ]
     },
     {
@@ -3300,7 +3300,7 @@
       "origin_mm": [
         0.0,
         -42.0,
-        1024.4
+        1024.8
       ]
     },
     {
@@ -3316,7 +3316,7 @@
       "origin_mm": [
         0.0,
         15.0,
-        1047.4
+        1047.8
       ]
     },
     {
@@ -5622,8 +5622,8 @@
     "glb": "portal/public/models/humanoid_streamlined.glb"
   },
   "estimates": {
-    "total_mass_kg": 46.4,
+    "total_mass_kg": 46.5,
     "actuator_mass_kg": 28.98,
-    "notes": "Modelled parts 40.81 kg (aluminium 7.86, actuators 28.98, bearings 0.11, pins and bushings 0.31, carbon fibre 0.58, printed 0.94, electronics 2.03), +10% fasteners, bearings and wiring (the drawn bearings, pins and bushings are part of that), +2 kg allowance for covers. CoM [2.5, -0.1, 634.0] mm."
+    "notes": "Modelled parts 40.83 kg (aluminium 7.86, actuators 28.98, bearings 0.11, pins and bushings 0.31, carbon fibre 0.58, printed 0.96, electronics 2.03), +10% fasteners, bearings and wiring (the drawn bearings, pins and bushings are part of that), +2 kg allowance for covers. CoM [2.5, -0.1, 634.1] mm."
   }
 }
