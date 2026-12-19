@@ -3,7 +3,7 @@
   "id": "humanoid_streamlined",
   "name": "Daedalus streamlined humanoid",
   "morphology": "humanoid",
-  "summary": "A slim 1.32 m, 44 kg humanoid with 31 body joints. A design checked in simulation, not built yet; covers not shown.",
+  "summary": "A slim 1.32 m, 46 kg humanoid with 31 body joints. A design checked in simulation, not built yet.",
   "description": "A slim humanoid with the proportions of current 1.3 m machines (docs/plans/STREAMLINED_HUMANOID_PLAN.md). What differs from humanoid.py: the hip runs pitch -> roll -> yaw, so the hip pitch motors lie inside a narrow pelvis and the yaw motor sits in the thigh; the shoulder pitch motors lie inside the torso; the two ankle motors of the RSU parallel ankle drive rods behind the ankle. The waist has yaw, then roll and pitch on the same kind of linkage; the wrist has roll, pitch and yaw. biped.py and humanoid.py are not edited: the five-finger hand, the rig and the geometry helpers are imported from humanoid.py. Built arms lean 16 deg out; shoulder_roll is measured from there. The ankle cranks and rods are recorded as fixed joints (a closed loop is not a tree).",
   "requirements": {
     "task": "Stand, walk, squat and pick up light objects with two five-finger hands",
@@ -41,7 +41,7 @@
       "name": "Hip pitch bracket left (aluminium 7075-T6)",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.2135
+      "mass_kg": 0.2842
     },
     {
       "label": "actuator_hip_roll_left",
@@ -57,7 +57,14 @@
       "name": "Hip roll bracket left (aluminium 7075-T6)",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.2287
+      "mass_kg": 0.2306
+    },
+    {
+      "label": "bearing_hip_roll_left",
+      "name": "Bearing hip roll left (6902-2RS)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.016
     },
     {
       "label": "actuator_hip_yaw_left",
@@ -80,7 +87,7 @@
       "name": "Link thigh left (aluminium 7075-T6)",
       "layer": "links",
       "side": "left",
-      "mass_kg": 0.2362
+      "mass_kg": 0.2704
     },
     {
       "label": "thigh_tube_left",
@@ -103,7 +110,14 @@
       "name": "Link shank left (aluminium 7075-T6)",
       "layer": "links",
       "side": "left",
-      "mass_kg": 0.4614
+      "mass_kg": 0.4665
+    },
+    {
+      "label": "bearing_knee_left",
+      "name": "Bearing knee left (6902-2RS)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.016
     },
     {
       "label": "shank_plate_left",
@@ -193,7 +207,7 @@
       "name": "Hip pitch bracket right (aluminium 7075-T6)",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.2135
+      "mass_kg": 0.2842
     },
     {
       "label": "actuator_hip_roll_right",
@@ -209,7 +223,14 @@
       "name": "Hip roll bracket right (aluminium 7075-T6)",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.2287
+      "mass_kg": 0.2306
+    },
+    {
+      "label": "bearing_hip_roll_right",
+      "name": "Bearing hip roll right (6902-2RS)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.016
     },
     {
       "label": "actuator_hip_yaw_right",
@@ -232,7 +253,7 @@
       "name": "Link thigh right (aluminium 7075-T6)",
       "layer": "links",
       "side": "right",
-      "mass_kg": 0.2362
+      "mass_kg": 0.2704
     },
     {
       "label": "thigh_tube_right",
@@ -255,7 +276,14 @@
       "name": "Link shank right (aluminium 7075-T6)",
       "layer": "links",
       "side": "right",
-      "mass_kg": 0.4614
+      "mass_kg": 0.4665
+    },
+    {
+      "label": "bearing_knee_right",
+      "name": "Bearing knee right (6902-2RS)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.016
     },
     {
       "label": "shank_plate_right",
@@ -471,7 +499,7 @@
       "name": "Shoulder bracket left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.145
+      "mass_kg": 0.1751
     },
     {
       "label": "actuator_shoulder_roll_left",
@@ -487,7 +515,14 @@
       "name": "Link upper left",
       "layer": "links",
       "side": "left",
-      "mass_kg": 0.1318
+      "mass_kg": 0.1319
+    },
+    {
+      "label": "bearing_shoulder_roll_left",
+      "name": "Bearing shoulder roll left (6901-2RS)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.011
     },
     {
       "label": "actuator_shoulder_yaw_left",
@@ -510,7 +545,7 @@
       "name": "Elbow bracket left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.1724
+      "mass_kg": 0.1888
     },
     {
       "label": "actuator_elbow_left",
@@ -526,14 +561,21 @@
       "name": "Link forearm left",
       "layer": "links",
       "side": "left",
-      "mass_kg": 0.1095
+      "mass_kg": 0.1129
     },
     {
       "label": "forearm_tube_left",
       "name": "Forearm tube left (carbon fibre)",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.0373
+      "mass_kg": 0.0387
+    },
+    {
+      "label": "bearing_elbow_left",
+      "name": "Bearing elbow left (6901-2RS)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.011
     },
     {
       "label": "actuator_wrist_roll_left",
@@ -890,7 +932,7 @@
       "name": "Shoulder bracket right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.145
+      "mass_kg": 0.1751
     },
     {
       "label": "actuator_shoulder_roll_right",
@@ -906,7 +948,14 @@
       "name": "Link upper right",
       "layer": "links",
       "side": "right",
-      "mass_kg": 0.1318
+      "mass_kg": 0.1319
+    },
+    {
+      "label": "bearing_shoulder_roll_right",
+      "name": "Bearing shoulder roll right (6901-2RS)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.011
     },
     {
       "label": "actuator_shoulder_yaw_right",
@@ -929,7 +978,7 @@
       "name": "Elbow bracket right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.1724
+      "mass_kg": 0.1888
     },
     {
       "label": "actuator_elbow_right",
@@ -945,14 +994,21 @@
       "name": "Link forearm right",
       "layer": "links",
       "side": "right",
-      "mass_kg": 0.1095
+      "mass_kg": 0.1129
     },
     {
       "label": "forearm_tube_right",
       "name": "Forearm tube right (carbon fibre)",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.0373
+      "mass_kg": 0.0387
+    },
+    {
+      "label": "bearing_elbow_right",
+      "name": "Bearing elbow right (6901-2RS)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.011
     },
     {
       "label": "actuator_wrist_roll_right",
@@ -1417,6 +1473,22 @@
       "actuator": "myactuator-rh-25"
     },
     {
+      "name": "bearing_hip_roll_left_fit",
+      "type": "fixed",
+      "parent": "hip_roll_bracket_left",
+      "child": "bearing_hip_roll_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -61.25,
+        128.5,
+        682.0
+      ]
+    },
+    {
       "name": "hip_yaw_left_mount",
       "type": "fixed",
       "parent": "hip_roll_bracket_left",
@@ -1521,6 +1593,22 @@
         150
       ],
       "actuator": "myactuator-x10-200"
+    },
+    {
+      "name": "bearing_knee_left_fit",
+      "type": "fixed",
+      "parent": "link_shank_left",
+      "child": "bearing_knee_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        88.25,
+        352.0
+      ]
     },
     {
       "name": "shank_plate_left_mount",
@@ -1765,6 +1853,22 @@
       "actuator": "myactuator-rh-25"
     },
     {
+      "name": "bearing_hip_roll_right_fit",
+      "type": "fixed",
+      "parent": "hip_roll_bracket_right",
+      "child": "bearing_hip_roll_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -61.25,
+        -128.5,
+        682.0
+      ]
+    },
+    {
       "name": "hip_yaw_right_mount",
       "type": "fixed",
       "parent": "hip_roll_bracket_right",
@@ -1869,6 +1973,22 @@
         150
       ],
       "actuator": "myactuator-x10-200"
+    },
+    {
+      "name": "bearing_knee_right_fit",
+      "type": "fixed",
+      "parent": "link_shank_right",
+      "child": "bearing_knee_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -88.25,
+        352.0
+      ]
     },
     {
       "name": "shank_plate_right_mount",
@@ -2361,6 +2481,22 @@
       ]
     },
     {
+      "name": "bearing_shoulder_roll_left_fit",
+      "type": "fixed",
+      "parent": "link_upper_left",
+      "child": "bearing_shoulder_roll_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        -41.75,
+        154.0,
+        1085.0
+      ]
+    },
+    {
       "name": "shoulder_yaw_left_mount",
       "type": "fixed",
       "parent": "link_upper_left",
@@ -2441,8 +2577,8 @@
       ],
       "origin_mm": [
         0.0,
-        231.45,
-        814.89
+        229.53,
+        814.33
       ]
     },
     {
@@ -2465,6 +2601,22 @@
         0
       ],
       "actuator": "myactuator-x4-36-l"
+    },
+    {
+      "name": "bearing_elbow_left_fit",
+      "type": "fixed",
+      "parent": "link_forearm_left",
+      "child": "bearing_elbow_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.0,
+        172.12,
+        882.14
+      ]
     },
     {
       "name": "wrist_roll_left_mount",
@@ -3253,6 +3405,22 @@
       ]
     },
     {
+      "name": "bearing_shoulder_roll_right_fit",
+      "type": "fixed",
+      "parent": "link_upper_right",
+      "child": "bearing_shoulder_roll_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        -41.75,
+        -154.0,
+        1085.0
+      ]
+    },
+    {
       "name": "shoulder_yaw_right_mount",
       "type": "fixed",
       "parent": "link_upper_right",
@@ -3333,8 +3501,8 @@
       ],
       "origin_mm": [
         0.0,
-        -231.45,
-        814.89
+        -229.53,
+        814.33
       ]
     },
     {
@@ -3357,6 +3525,22 @@
         0
       ],
       "actuator": "myactuator-x4-36-l"
+    },
+    {
+      "name": "bearing_elbow_right_fit",
+      "type": "fixed",
+      "parent": "link_forearm_right",
+      "child": "bearing_elbow_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.0,
+        -172.12,
+        882.14
+      ]
     },
     {
       "name": "wrist_roll_right_mount",
@@ -4322,8 +4506,8 @@
     "glb": "portal/public/models/humanoid_streamlined.glb"
   },
   "estimates": {
-    "total_mass_kg": 45.4,
+    "total_mass_kg": 45.9,
     "actuator_mass_kg": 28.98,
-    "notes": "Modelled parts 39.47 kg (aluminium 7.10, actuators 28.98, carbon fibre 0.47, printed 0.89, electronics 2.03), +10% fasteners, bearings and wiring, +2 kg allowance for covers. CoM [2.4, -0.1, 636.9] mm."
+    "notes": "Modelled parts 39.91 kg (aluminium 7.42, actuators 28.98, bearings 0.11, carbon fibre 0.47, printed 0.89, electronics 2.03), +10% fasteners, bearings and wiring, +2 kg allowance for covers. CoM [2.0, -0.1, 637.7] mm."
   }
 }
