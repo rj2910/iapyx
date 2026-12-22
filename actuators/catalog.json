@@ -117,7 +117,7 @@
       "model": "RMD-X4-P36-36-E-L (V4.1)",
       "kind": "planetary",
       "gear_ratio": 36,
-      "peak_torque_nm": 34,
+      "peak_torque_nm": 30,
       "rated_torque_nm": 10.5,
       "rated_speed_rpm": 83,
       "mass_kg": 0.36,
@@ -146,7 +146,7 @@
         "https://www.robotshop.com/products/myactuator-rmd-x4-p36-36-e-bldc-actuator-361-planetary-reduction-ethercat (34 N·m peak, reseller)"
       ],
       "verified": true,
-      "notes": "MyActuator's sheet gives no peak-torque row. peak_torque_nm = 34 N·m as listed by resellers, lower than Kt x stall current from the official sheet (1.8 N·m/A rms x 21.2 A rms = 38 N·m). Size against rated_torque_nm for anything held continuously. Voltage range 20-55 V, no-load 111 rpm, backlash 15 arcmin, 17/18-bit dual encoder. Output flange 6 x M3 on PCD 26; housing PCD 48. The non-L X4-36 (V4) is marked discontinued."
+      "notes": "Peak torque 30 N·m from MyActuator's 2026 Product Catalog 261103 p.3 (read 22 Dec, kokalos 66474e5); no parameter sheet exists for this model (the zip under its name holds the X4-10-L's). Was 34, a reseller figure. Size against rated_torque_nm for anything held continuously. Voltage range 20-55 V, no-load 111 rpm, backlash 15 arcmin, 17/18-bit dual encoder. Output flange 6 x M3 on PCD 26; housing PCD 48. The non-L X4-36 (V4) is marked discontinued."
     },
     {
       "id": "myactuator-x6-60",
@@ -190,7 +190,7 @@
       "model": "RMD-X8-P20-120-E (V4)",
       "kind": "planetary",
       "gear_ratio": 19.61,
-      "peak_torque_nm": 105,
+      "peak_torque_nm": 120,
       "rated_torque_nm": 43,
       "rated_speed_rpm": 127,
       "mass_kg": 1.4,
@@ -218,7 +218,7 @@
         "Spec sheet image on that page: https://static.wixstatic.com/media/cab28a_8a8aa59c39eb4ca3bc17a7ae2be9b9e4~mv2.jpg"
       ],
       "verified": true,
-      "notes": "MyActuator's sheet gives no peak-torque row. peak_torque_nm = Kt x peak phase current from the official sheet (2.4 N·m/A x 43.8 A rms = 105 N·m); the model name and resellers say 120 N·m, the old catalog said 110. Size against rated_torque_nm for anything held continuously. 20-55 V, no-load 158 rpm, backlash <=15 arcmin. Output flange 12 x M4 on PCD 55; housing 10 x M3 on PCD 88."
+      "notes": "Peak torque 120 N·m at 43.8 A rms from MyActuator's X8-120 Motor Parameter sheet 260903 p.1 and the X-series manual V1.1 Table 3-3 p.14 (read 22 Dec, kokalos 66474e5). Was 105, Kt x peak current (2.4 x 43.8); the sheet's figure is higher than that product. Size against rated_torque_nm for anything held continuously. 20-55 V, no-load 158 rpm, backlash <=15 arcmin. Output flange 12 x M4 on PCD 55; housing 10 x M3 on PCD 88."
     },
     {
       "id": "myactuator-x10-200",
@@ -226,7 +226,7 @@
       "model": "RMD-X10-P20-200-E (V4.1)",
       "kind": "planetary",
       "gear_ratio": 20,
-      "peak_torque_nm": 200,
+      "peak_torque_nm": 170,
       "rated_torque_nm": 60,
       "rated_speed_rpm": 74,
       "mass_kg": 1.64,
@@ -254,7 +254,7 @@
         "Spec sheet image on that page: https://static.wixstatic.com/media/cab28a_072b482dd3b04e75ad2693ed222c82f2~mv2.jpg"
       ],
       "verified": true,
-      "notes": "MyActuator's sheet gives no peak-torque row. peak_torque_nm = 200 N·m, the model designation (Kt x stall current, 5.1 x 56.6 A rms, would give 289 N·m, which saturation will not reach). Size against rated_torque_nm for anything held continuously. 20-55 V, no-load 80 rpm, backlash 15 arcmin, 12 mm hollow shaft. Output flange 12 x M5 on PCD 72; front mounting 16 x M4 on PCD 116.5."
+      "notes": "Peak torque 170 N·m and stall 200 N·m (56.6 A rms) from MyActuator's X10-200 Motor Parameter sheet 260820 p.1 (read 22 Dec by the kokalos session; docs/myactuator_mit_limits.md at rj2910/kokalos 66474e5). Was 200, the model designation, which is the stall torque. Size against rated_torque_nm for anything held continuously. 20-55 V, no-load 80 rpm, backlash 15 arcmin, 12 mm hollow shaft. Output flange 12 x M5 on PCD 72; front mounting 16 x M4 on PCD 116.5."
     },
     {
       "id": "myactuator-x12-320",
@@ -292,7 +292,7 @@
       "model": "EPS-RH-25-100-E-N-D (harmonic, no brake)",
       "kind": "harmonic",
       "gear_ratio": 100,
-      "peak_torque_nm": 142,
+      "peak_torque_nm": 157,
       "rated_torque_nm": 108,
       "rated_speed_rpm": 25,
       "mass_kg": 2.42,
@@ -320,7 +320,7 @@
         "Spec sheet image on that page: https://static.wixstatic.com/media/cab28a_f2c07ace2dcc47a0ab9d87460e6f4856~mv2.jpg"
       ],
       "verified": true,
-      "notes": "MyActuator's sheet gives no peak-torque row. peak_torque_nm = Kt x peak current from the official sheet (10.1 N·m/A x 14.1 A rms = 142 N·m); the old catalog's 157 came from a listing. Size against rated_torque_nm for anything held continuously. 20-55 V, no-load 30 rpm, backlash <=40 arcsec. Brake variant (-B-D) is 2.74 kg and 105.2 mm long. Output 16 x M4 on PCD 77; housing 8 x 4.5 mm through on PCD 102. 50:1 ratio on request."
+      "notes": "Peak torque 157 N·m at 14.1 A from MyActuator's RH-25 product manual 260805 p.1 (read 22 Dec, kokalos 66474e5). Was 142, Kt x peak current (10.1 x 14.1); the manual's figure is higher than that product. Size against rated_torque_nm for anything held continuously. 20-55 V, no-load 30 rpm, backlash <=40 arcsec. Brake variant (-B-D) is 2.74 kg and 105.2 mm long. Output 16 x M4 on PCD 77; housing 8 x 4.5 mm through on PCD 102. 50:1 ratio on request."
     },
     {
       "id": "myactuator-rh-32",

@@ -10,7 +10,7 @@ are deleted here too). Nothing outside SYNCED is touched: README.md, LICENSE, to
 belong to iapyx. Git-ignored files (actuators/step/) are left alone.
 
 Usage:  uv run tools/sync_from_daedalus.py /path/to/Daedalus [REV]
-        REV defaults to claude/streamlined-strength-pages-256158, the branch the portal deploys.
+        REV defaults to main (Daedalus PRs target main since 2026-12-22).
 
 Then:   git diff --stat && uv run tools/check_margins.py
 If the sizing poses or masses changed in Daedalus, the recorded report changes with them and the check compares
@@ -28,7 +28,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
 PROVENANCE = HERE / "PROVENANCE.json"
-DEFAULT_REV = "claude/streamlined-strength-pages-256158"
+DEFAULT_REV = "main"
 
 # Same paths in both repos. Directories end in "/".
 SYNCED = [

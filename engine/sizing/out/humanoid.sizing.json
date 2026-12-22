@@ -3974,13 +3974,13 @@
       "bound_nm": 147.7581,
       "capacity": {
         "rated_nm": 60,
-        "peak_nm": 200,
+        "peak_nm": 170,
         "basis": "rated",
         "value_nm": 60,
         "verified": true
       },
       "margin": 8.004,
-      "peak_margin": 26.681,
+      "peak_margin": 22.679,
       "status": "pass",
       "recommended": {
         "id": "myactuator-x10-200",
@@ -4035,13 +4035,13 @@
       "bound_nm": 147.7581,
       "capacity": {
         "rated_nm": 60,
-        "peak_nm": 200,
+        "peak_nm": 170,
         "basis": "rated",
         "value_nm": 60,
         "verified": true
       },
       "margin": 8.004,
-      "peak_margin": 26.681,
+      "peak_margin": 22.679,
       "status": "pass",
       "recommended": {
         "id": "myactuator-x10-200",
@@ -4093,13 +4093,13 @@
       "bound_nm": 185.34,
       "capacity": {
         "rated_nm": 60,
-        "peak_nm": 200,
+        "peak_nm": 170,
         "basis": "rated",
         "value_nm": 60,
         "verified": true
       },
       "margin": 1.433,
-      "peak_margin": 4.775,
+      "peak_margin": 4.059,
       "status": "fail",
       "recommended": {
         "id": "myactuator-rh-25",
@@ -4152,13 +4152,13 @@
       "bound_nm": 220.5892,
       "capacity": {
         "rated_nm": 60,
-        "peak_nm": 200,
+        "peak_nm": 170,
         "basis": "rated",
         "value_nm": 60,
         "verified": true
       },
       "margin": 3.332,
-      "peak_margin": 11.107,
+      "peak_margin": 9.441,
       "status": "pass",
       "recommended": {
         "id": "myactuator-x10-200",
@@ -4211,13 +4211,13 @@
       "bound_nm": 285.0357,
       "capacity": {
         "rated_nm": 60,
-        "peak_nm": 200,
+        "peak_nm": 170,
         "basis": "rated",
         "value_nm": 60,
         "verified": true
       },
       "margin": 1.562,
-      "peak_margin": 5.207,
+      "peak_margin": 4.426,
       "status": "pass",
       "recommended": {
         "id": "myactuator-x10-200",
@@ -4270,13 +4270,13 @@
       "bound_nm": 353.7693,
       "capacity": {
         "rated_nm": 43,
-        "peak_nm": 105,
+        "peak_nm": 120,
         "basis": "rated",
         "value_nm": 43,
         "verified": true
       },
       "margin": 1.341,
-      "peak_margin": 3.275,
+      "peak_margin": 3.742,
       "status": "fail",
       "recommended": {
         "id": "myactuator-x10-200",
@@ -4388,13 +4388,13 @@
       "bound_nm": 185.34,
       "capacity": {
         "rated_nm": 60,
-        "peak_nm": 200,
+        "peak_nm": 170,
         "basis": "rated",
         "value_nm": 60,
         "verified": true
       },
       "margin": 1.433,
-      "peak_margin": 4.775,
+      "peak_margin": 4.059,
       "status": "fail",
       "recommended": {
         "id": "myactuator-rh-25",
@@ -4444,13 +4444,13 @@
       "bound_nm": 220.5892,
       "capacity": {
         "rated_nm": 60,
-        "peak_nm": 200,
+        "peak_nm": 170,
         "basis": "rated",
         "value_nm": 60,
         "verified": true
       },
       "margin": 3.332,
-      "peak_margin": 11.107,
+      "peak_margin": 9.441,
       "status": "pass",
       "recommended": {
         "id": "myactuator-x10-200",
@@ -4505,13 +4505,13 @@
       "bound_nm": 285.0357,
       "capacity": {
         "rated_nm": 60,
-        "peak_nm": 200,
+        "peak_nm": 170,
         "basis": "rated",
         "value_nm": 60,
         "verified": true
       },
       "margin": 1.562,
-      "peak_margin": 5.207,
+      "peak_margin": 4.426,
       "status": "pass",
       "recommended": {
         "id": "myactuator-x10-200",
@@ -4561,13 +4561,13 @@
       "bound_nm": 353.7693,
       "capacity": {
         "rated_nm": 43,
-        "peak_nm": 105,
+        "peak_nm": 120,
         "basis": "rated",
         "value_nm": 43,
         "verified": true
       },
       "margin": 1.341,
-      "peak_margin": 3.275,
+      "peak_margin": 3.742,
       "status": "fail",
       "recommended": {
         "id": "myactuator-x10-200",
@@ -4854,13 +4854,13 @@
       "bound_nm": 4.0887,
       "capacity": {
         "rated_nm": 10.5,
-        "peak_nm": 34,
+        "peak_nm": 30,
         "basis": "rated",
         "value_nm": 10.5,
         "verified": true
       },
       "margin": 410.156,
-      "peak_margin": 1328.125,
+      "peak_margin": 1171.875,
       "status": "pass",
       "recommended": {
         "id": "myactuator-x4-36-l",
@@ -4911,13 +4911,13 @@
       "bound_nm": 3.2286,
       "capacity": {
         "rated_nm": 10.5,
-        "peak_nm": 34,
+        "peak_nm": 30,
         "basis": "rated",
         "value_nm": 10.5,
         "verified": true
       },
       "margin": 3.269,
-      "peak_margin": 10.586,
+      "peak_margin": 9.341,
       "status": "pass",
       "recommended": {
         "id": "myactuator-x4-36-l",
@@ -5232,13 +5232,13 @@
       "bound_nm": 4.0887,
       "capacity": {
         "rated_nm": 10.5,
-        "peak_nm": 34,
+        "peak_nm": 30,
         "basis": "rated",
         "value_nm": 10.5,
         "verified": true
       },
       "margin": 410.156,
-      "peak_margin": 1328.125,
+      "peak_margin": 1171.875,
       "status": "pass",
       "recommended": {
         "id": "myactuator-x4-36-l",
@@ -5292,13 +5292,13 @@
       "bound_nm": 3.2286,
       "capacity": {
         "rated_nm": 10.5,
-        "peak_nm": 34,
+        "peak_nm": 30,
         "basis": "rated",
         "value_nm": 10.5,
         "verified": true
       },
       "margin": 3.269,
-      "peak_margin": 10.586,
+      "peak_margin": 9.341,
       "status": "pass",
       "recommended": {
         "id": "myactuator-x4-36-l",
