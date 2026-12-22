@@ -35,14 +35,14 @@
         "foot_right"
       ],
       "q_deg": {
-        "hip_pitch_left": -50,
+        "hip_pitch_left": -55,
         "knee_left": 90,
         "ankle_pitch_left": -40,
-        "hip_pitch_right": -50,
+        "hip_pitch_right": -55,
         "knee_right": 90,
         "ankle_pitch_right": -40
       },
-      "description": "Deep squat, knees at 90 deg (ankle at its -40 deg limit), arms hanging"
+      "description": "Deep squat, knees at 90 deg (ankle at its -40 deg limit), arms hanging; hips at -55 so the body leans over the knees (22 Dec 2026, handoff/streamlined/CAD_OPEN_ITEMS.md)"
     },
     {
       "name": "single_leg_left",

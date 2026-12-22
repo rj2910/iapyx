@@ -41,7 +41,14 @@
       "name": "Hip pitch bracket left (aluminium 7075-T6)",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.2842
+      "mass_kg": 0.2482
+    },
+    {
+      "label": "hip_strap_left",
+      "name": "Hip strap left (aluminium 7075-T6)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0456
     },
     {
       "label": "actuator_hip_roll_left",
@@ -57,7 +64,7 @@
       "name": "Hip roll bracket left (aluminium 7075-T6)",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.2306
+      "mass_kg": 0.2352
     },
     {
       "label": "bearing_hip_roll_left",
@@ -65,6 +72,13 @@
       "layer": "structure",
       "side": "left",
       "mass_kg": 0.016
+    },
+    {
+      "label": "pin_hip_roll_left",
+      "name": "Pin hip roll left (hardened steel)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0185
     },
     {
       "label": "actuator_hip_yaw_left",
@@ -87,7 +101,14 @@
       "name": "Link thigh left (aluminium 7075-T6)",
       "layer": "links",
       "side": "left",
-      "mass_kg": 0.2958
+      "mass_kg": 0.2691
+    },
+    {
+      "label": "knee_strap_left",
+      "name": "Knee strap left (aluminium 7075-T6)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0323
     },
     {
       "label": "thigh_tube_left",
@@ -110,7 +131,7 @@
       "name": "Link shank left (aluminium 7075-T6)",
       "layer": "links",
       "side": "left",
-      "mass_kg": 0.5849
+      "mass_kg": 0.5883
     },
     {
       "label": "bearing_knee_left",
@@ -118,6 +139,13 @@
       "layer": "structure",
       "side": "left",
       "mass_kg": 0.016
+    },
+    {
+      "label": "pin_knee_left",
+      "name": "Pin knee left (hardened steel)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0167
     },
     {
       "label": "shank_plate_left",
@@ -145,25 +173,81 @@
       "actuator": "myactuator-x8-120"
     },
     {
-      "label": "ankle_cross_left",
-      "name": "Ankle cross left (aluminium 7075-T6)",
-      "layer": "structure",
-      "side": "left",
-      "mass_kg": 0.0538
-    },
-    {
       "label": "foot_left",
       "name": "Foot left (aluminium 7075-T6)",
       "layer": "links",
       "side": "left",
-      "mass_kg": 0.4373
+      "mass_kg": 0.4344
+    },
+    {
+      "label": "ankle_cross_left",
+      "name": "Ankle cross left (aluminium 7075-T6)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0528
+    },
+    {
+      "label": "pin_ankle_shaft_left",
+      "name": "Pin ankle shaft left (hardened steel)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0337
+    },
+    {
+      "label": "clip_ankle_left",
+      "name": "Clip ankle left (hardened steel)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0011
+    },
+    {
+      "label": "pin_ankle_a_left",
+      "name": "Pin ankle a left (hardened steel)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0193
+    },
+    {
+      "label": "bushing_ankle_front_left",
+      "name": "Bushing ankle front left (plain bushing)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0008
+    },
+    {
+      "label": "bushing_ankle_a_left",
+      "name": "Bushing ankle a left (plain bushing)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0008
+    },
+    {
+      "label": "pin_ankle_b_left",
+      "name": "Pin ankle b left (hardened steel)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0193
+    },
+    {
+      "label": "bushing_ankle_rear_left",
+      "name": "Bushing ankle rear left (plain bushing)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0008
+    },
+    {
+      "label": "bushing_ankle_b_left",
+      "name": "Bushing ankle b left (plain bushing)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0008
     },
     {
       "label": "ankle_crank_a_left",
       "name": "Ankle crank a left (aluminium 7075-T6)",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.072
+      "mass_kg": 0.0725
     },
     {
       "label": "ankle_rod_a_left",
@@ -177,7 +261,7 @@
       "name": "Ankle crank b left (aluminium 7075-T6)",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.072
+      "mass_kg": 0.0725
     },
     {
       "label": "ankle_rod_b_left",
@@ -207,7 +291,14 @@
       "name": "Hip pitch bracket right (aluminium 7075-T6)",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.2842
+      "mass_kg": 0.2482
+    },
+    {
+      "label": "hip_strap_right",
+      "name": "Hip strap right (aluminium 7075-T6)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0456
     },
     {
       "label": "actuator_hip_roll_right",
@@ -223,7 +314,7 @@
       "name": "Hip roll bracket right (aluminium 7075-T6)",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.2306
+      "mass_kg": 0.2352
     },
     {
       "label": "bearing_hip_roll_right",
@@ -231,6 +322,13 @@
       "layer": "structure",
       "side": "right",
       "mass_kg": 0.016
+    },
+    {
+      "label": "pin_hip_roll_right",
+      "name": "Pin hip roll right (hardened steel)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0185
     },
     {
       "label": "actuator_hip_yaw_right",
@@ -253,7 +351,14 @@
       "name": "Link thigh right (aluminium 7075-T6)",
       "layer": "links",
       "side": "right",
-      "mass_kg": 0.2958
+      "mass_kg": 0.2691
+    },
+    {
+      "label": "knee_strap_right",
+      "name": "Knee strap right (aluminium 7075-T6)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0323
     },
     {
       "label": "thigh_tube_right",
@@ -276,7 +381,7 @@
       "name": "Link shank right (aluminium 7075-T6)",
       "layer": "links",
       "side": "right",
-      "mass_kg": 0.5849
+      "mass_kg": 0.5883
     },
     {
       "label": "bearing_knee_right",
@@ -284,6 +389,13 @@
       "layer": "structure",
       "side": "right",
       "mass_kg": 0.016
+    },
+    {
+      "label": "pin_knee_right",
+      "name": "Pin knee right (hardened steel)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0167
     },
     {
       "label": "shank_plate_right",
@@ -311,25 +423,81 @@
       "actuator": "myactuator-x8-120"
     },
     {
-      "label": "ankle_cross_right",
-      "name": "Ankle cross right (aluminium 7075-T6)",
-      "layer": "structure",
-      "side": "right",
-      "mass_kg": 0.0538
-    },
-    {
       "label": "foot_right",
       "name": "Foot right (aluminium 7075-T6)",
       "layer": "links",
       "side": "right",
-      "mass_kg": 0.4373
+      "mass_kg": 0.4344
+    },
+    {
+      "label": "ankle_cross_right",
+      "name": "Ankle cross right (aluminium 7075-T6)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0528
+    },
+    {
+      "label": "pin_ankle_shaft_right",
+      "name": "Pin ankle shaft right (hardened steel)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0337
+    },
+    {
+      "label": "clip_ankle_right",
+      "name": "Clip ankle right (hardened steel)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0011
+    },
+    {
+      "label": "pin_ankle_b_right",
+      "name": "Pin ankle b right (hardened steel)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0193
+    },
+    {
+      "label": "bushing_ankle_front_right",
+      "name": "Bushing ankle front right (plain bushing)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0008
+    },
+    {
+      "label": "bushing_ankle_b_right",
+      "name": "Bushing ankle b right (plain bushing)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0008
+    },
+    {
+      "label": "pin_ankle_a_right",
+      "name": "Pin ankle a right (hardened steel)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0193
+    },
+    {
+      "label": "bushing_ankle_rear_right",
+      "name": "Bushing ankle rear right (plain bushing)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0008
+    },
+    {
+      "label": "bushing_ankle_a_right",
+      "name": "Bushing ankle a right (plain bushing)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0008
     },
     {
       "label": "ankle_crank_a_right",
       "name": "Ankle crank a right (aluminium 7075-T6)",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.072
+      "mass_kg": 0.0725
     },
     {
       "label": "ankle_rod_a_right",
@@ -343,7 +511,7 @@
       "name": "Ankle crank b right (aluminium 7075-T6)",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.072
+      "mass_kg": 0.0725
     },
     {
       "label": "ankle_rod_b_right",
@@ -373,21 +541,84 @@
       "name": "Waist bracket (aluminium 7075-T6)",
       "layer": "structure",
       "side": "center",
-      "mass_kg": 0.1816
-    },
-    {
-      "label": "waist_cross",
-      "name": "Waist cross (aluminium 7075-T6)",
-      "layer": "structure",
-      "side": "center",
-      "mass_kg": 0.0352
+      "mass_kg": 0.1853
     },
     {
       "label": "waist_frame",
       "name": "Waist frame (aluminium 7075-T6)",
       "layer": "structure",
       "side": "center",
-      "mass_kg": 0.3956
+      "mass_kg": 0.3357
+    },
+    {
+      "label": "waist_cross",
+      "name": "Waist cross (aluminium 7075-T6)",
+      "layer": "structure",
+      "side": "center",
+      "mass_kg": 0.0381
+    },
+    {
+      "label": "pin_waist_shaft",
+      "name": "Pin waist shaft (hardened steel)",
+      "layer": "structure",
+      "side": "center",
+      "mass_kg": 0.0233
+    },
+    {
+      "label": "clip_waist",
+      "name": "Clip waist (hardened steel)",
+      "layer": "structure",
+      "side": "center",
+      "mass_kg": 0.001
+    },
+    {
+      "label": "pin_waist_a",
+      "name": "Pin waist a (hardened steel)",
+      "layer": "structure",
+      "side": "center",
+      "mass_kg": 0.0108
+    },
+    {
+      "label": "bushing_waist_front",
+      "name": "Bushing waist front (plain bushing)",
+      "layer": "structure",
+      "side": "center",
+      "mass_kg": 0.0006
+    },
+    {
+      "label": "bushing_waist_a",
+      "name": "Bushing waist a (plain bushing)",
+      "layer": "structure",
+      "side": "center",
+      "mass_kg": 0.0005
+    },
+    {
+      "label": "pin_waist_b",
+      "name": "Pin waist b (hardened steel)",
+      "layer": "structure",
+      "side": "center",
+      "mass_kg": 0.0108
+    },
+    {
+      "label": "bushing_waist_rear",
+      "name": "Bushing waist rear (plain bushing)",
+      "layer": "structure",
+      "side": "center",
+      "mass_kg": 0.0006
+    },
+    {
+      "label": "bushing_waist_b",
+      "name": "Bushing waist b (plain bushing)",
+      "layer": "structure",
+      "side": "center",
+      "mass_kg": 0.0005
+    },
+    {
+      "label": "waist_ring_b",
+      "name": "Waist ring b (aluminium 7075-T6)",
+      "layer": "structure",
+      "side": "center",
+      "mass_kg": 0.0998
     },
     {
       "label": "actuator_waist_a",
@@ -403,14 +634,14 @@
       "name": "Waist crank a (aluminium 7075-T6)",
       "layer": "structure",
       "side": "center",
-      "mass_kg": 0.0616
+      "mass_kg": 0.0622
     },
     {
       "label": "waist_rod_a",
       "name": "Waist rod a (aluminium 7075-T6)",
       "layer": "structure",
       "side": "center",
-      "mass_kg": 0.0092
+      "mass_kg": 0.0091
     },
     {
       "label": "actuator_waist_b",
@@ -426,14 +657,14 @@
       "name": "Waist crank b (aluminium 7075-T6)",
       "layer": "structure",
       "side": "center",
-      "mass_kg": 0.0616
+      "mass_kg": 0.0622
     },
     {
       "label": "waist_rod_b",
       "name": "Waist rod b (aluminium 7075-T6)",
       "layer": "structure",
       "side": "center",
-      "mass_kg": 0.0092
+      "mass_kg": 0.0091
     },
     {
       "label": "torso",
@@ -442,9 +673,27 @@
       "side": "center",
       "printed": {
         "material": "PA12-CF",
-        "grams": 485,
-        "hours": 26.9
+        "grams": 442,
+        "hours": 24.6
       }
+    },
+    {
+      "label": "torso_back",
+      "name": "Torso back",
+      "layer": "structure",
+      "side": "center",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 103,
+        "hours": 5.7
+      }
+    },
+    {
+      "label": "electronics_tray",
+      "name": "Electronics tray (carbon fibre)",
+      "layer": "structure",
+      "side": "center",
+      "mass_kg": 0.0398
     },
     {
       "label": "battery",
@@ -479,6 +728,51 @@
       "mass_kg": 0.02
     },
     {
+      "label": "converter_bracket",
+      "name": "Converter bracket",
+      "layer": "structure",
+      "side": "center",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 6,
+        "hours": 0.3
+      }
+    },
+    {
+      "label": "converter_rail",
+      "name": "Converter rail (steel DIN rail)",
+      "layer": "structure",
+      "side": "center",
+      "mass_kg": 0.0067
+    },
+    {
+      "label": "converter_12v",
+      "name": "Relay coil supply (Mean Well DDR-15L-12)",
+      "layer": "electronics",
+      "side": "center",
+      "cad_fidelity": "proxy",
+      "mass_kg": 0.068
+    },
+    {
+      "label": "relay_mount",
+      "name": "Relay mount",
+      "layer": "structure",
+      "side": "center",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 18,
+        "hours": 1.0
+      }
+    },
+    {
+      "label": "contactor",
+      "name": "Motor relay (TE Kilovac LEV100A4ANG)",
+      "layer": "electronics",
+      "side": "center",
+      "cad_fidelity": "proxy",
+      "mass_kg": 0.19
+    },
+    {
       "label": "actuator_shoulder_pitch_left",
       "name": "Actuator shoulder pitch left",
       "layer": "actuators",
@@ -499,7 +793,14 @@
       "name": "Shoulder bracket left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.1748
+      "mass_kg": 0.1502
+    },
+    {
+      "label": "shoulder_strap_left",
+      "name": "Shoulder strap left",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0233
     },
     {
       "label": "actuator_shoulder_roll_left",
@@ -515,7 +816,7 @@
       "name": "Link upper left",
       "layer": "links",
       "side": "left",
-      "mass_kg": 0.1307
+      "mass_kg": 0.1334
     },
     {
       "label": "bearing_shoulder_roll_left",
@@ -523,6 +824,13 @@
       "layer": "structure",
       "side": "left",
       "mass_kg": 0.011
+    },
+    {
+      "label": "pin_shoulder_roll_left",
+      "name": "Pin shoulder roll left (hardened steel)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0098
     },
     {
       "label": "actuator_shoulder_yaw_left",
@@ -545,7 +853,14 @@
       "name": "Elbow bracket left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.1888
+      "mass_kg": 0.1831
+    },
+    {
+      "label": "elbow_strap_left",
+      "name": "Elbow strap left",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0153
     },
     {
       "label": "actuator_elbow_left",
@@ -561,14 +876,21 @@
       "name": "Link forearm left",
       "layer": "links",
       "side": "left",
-      "mass_kg": 0.1135
+      "mass_kg": 0.0925
     },
     {
       "label": "forearm_tube_left",
       "name": "Forearm tube left (carbon fibre)",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.0387
+      "mass_kg": 0.0386
+    },
+    {
+      "label": "forearm_end_left",
+      "name": "Forearm end left",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0266
     },
     {
       "label": "bearing_elbow_left",
@@ -576,6 +898,13 @@
       "layer": "structure",
       "side": "left",
       "mass_kg": 0.011
+    },
+    {
+      "label": "pin_elbow_left",
+      "name": "Pin elbow left (hardened steel)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0098
     },
     {
       "label": "actuator_wrist_roll_left",
@@ -591,7 +920,7 @@
       "name": "Wrist bracket left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.043
+      "mass_kg": 0.0436
     },
     {
       "label": "actuator_wrist_pitch_left",
@@ -607,7 +936,7 @@
       "name": "Wrist pulley pitch left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.0043
+      "mass_kg": 0.0039
     },
     {
       "label": "wrist_belt_pitch_left",
@@ -644,14 +973,14 @@
       "name": "Wrist pitch pin left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.0021
+      "mass_kg": 0.0026
     },
     {
       "label": "wrist_pulley_yaw_left",
       "name": "Wrist pulley yaw left",
       "layer": "structure",
       "side": "left",
-      "mass_kg": 0.0046
+      "mass_kg": 0.0043
     },
     {
       "label": "wrist_belt_yaw_left",
@@ -667,8 +996,8 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 39,
-        "hours": 2.1
+        "grams": 25,
+        "hours": 1.4
       }
     },
     {
@@ -699,7 +1028,7 @@
       "printed": {
         "material": "PA12-CF",
         "grams": 3,
-        "hours": 0.2
+        "hours": 0.1
       }
     },
     {
@@ -729,7 +1058,7 @@
       "side": "left",
       "printed": {
         "material": "PA12-CF",
-        "grams": 6,
+        "grams": 5,
         "hours": 0.3
       }
     },
@@ -891,6 +1220,101 @@
       }
     },
     {
+      "label": "spool_finger_index_left",
+      "name": "Spool finger index left",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0005
+    },
+    {
+      "label": "pin_finger_idler_index_a_left",
+      "name": "Pin finger idler index a left (hardened steel)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0004
+    },
+    {
+      "label": "pin_finger_idler_index_b_left",
+      "name": "Pin finger idler index b left (hardened steel)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0004
+    },
+    {
+      "label": "spool_finger_middle_left",
+      "name": "Spool finger middle left",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0005
+    },
+    {
+      "label": "pin_finger_idler_middle_a_left",
+      "name": "Pin finger idler middle a left (hardened steel)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0004
+    },
+    {
+      "label": "pin_finger_idler_middle_b_left",
+      "name": "Pin finger idler middle b left (hardened steel)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0004
+    },
+    {
+      "label": "spool_finger_ring_left",
+      "name": "Spool finger ring left",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0005
+    },
+    {
+      "label": "pin_finger_idler_ring_a_left",
+      "name": "Pin finger idler ring a left (hardened steel)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0004
+    },
+    {
+      "label": "pin_finger_idler_ring_b_left",
+      "name": "Pin finger idler ring b left (hardened steel)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0004
+    },
+    {
+      "label": "spool_finger_little_left",
+      "name": "Spool finger little left",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0005
+    },
+    {
+      "label": "pin_finger_idler_little_a_left",
+      "name": "Pin finger idler little a left (hardened steel)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0004
+    },
+    {
+      "label": "pin_finger_idler_little_b_left",
+      "name": "Pin finger idler little b left (hardened steel)",
+      "layer": "structure",
+      "side": "left",
+      "mass_kg": 0.0004
+    },
+    {
+      "label": "palm_back_left",
+      "name": "Palm back left",
+      "layer": "gripper",
+      "side": "left",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 17,
+        "hours": 1.0
+      }
+    },
+    {
       "label": "hand_mount_left",
       "name": "Hand mount left",
       "layer": "structure",
@@ -932,7 +1356,14 @@
       "name": "Shoulder bracket right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.1748
+      "mass_kg": 0.1502
+    },
+    {
+      "label": "shoulder_strap_right",
+      "name": "Shoulder strap right",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0233
     },
     {
       "label": "actuator_shoulder_roll_right",
@@ -948,7 +1379,7 @@
       "name": "Link upper right",
       "layer": "links",
       "side": "right",
-      "mass_kg": 0.1307
+      "mass_kg": 0.1334
     },
     {
       "label": "bearing_shoulder_roll_right",
@@ -956,6 +1387,13 @@
       "layer": "structure",
       "side": "right",
       "mass_kg": 0.011
+    },
+    {
+      "label": "pin_shoulder_roll_right",
+      "name": "Pin shoulder roll right (hardened steel)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0098
     },
     {
       "label": "actuator_shoulder_yaw_right",
@@ -978,7 +1416,14 @@
       "name": "Elbow bracket right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.1888
+      "mass_kg": 0.1831
+    },
+    {
+      "label": "elbow_strap_right",
+      "name": "Elbow strap right",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0153
     },
     {
       "label": "actuator_elbow_right",
@@ -994,14 +1439,21 @@
       "name": "Link forearm right",
       "layer": "links",
       "side": "right",
-      "mass_kg": 0.1135
+      "mass_kg": 0.0925
     },
     {
       "label": "forearm_tube_right",
       "name": "Forearm tube right (carbon fibre)",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.0387
+      "mass_kg": 0.0386
+    },
+    {
+      "label": "forearm_end_right",
+      "name": "Forearm end right",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0266
     },
     {
       "label": "bearing_elbow_right",
@@ -1009,6 +1461,13 @@
       "layer": "structure",
       "side": "right",
       "mass_kg": 0.011
+    },
+    {
+      "label": "pin_elbow_right",
+      "name": "Pin elbow right (hardened steel)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0098
     },
     {
       "label": "actuator_wrist_roll_right",
@@ -1024,7 +1483,7 @@
       "name": "Wrist bracket right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.043
+      "mass_kg": 0.0436
     },
     {
       "label": "actuator_wrist_pitch_right",
@@ -1040,7 +1499,7 @@
       "name": "Wrist pulley pitch right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.0043
+      "mass_kg": 0.0039
     },
     {
       "label": "wrist_belt_pitch_right",
@@ -1077,14 +1536,14 @@
       "name": "Wrist pitch pin right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.0021
+      "mass_kg": 0.0026
     },
     {
       "label": "wrist_pulley_yaw_right",
       "name": "Wrist pulley yaw right",
       "layer": "structure",
       "side": "right",
-      "mass_kg": 0.0046
+      "mass_kg": 0.0043
     },
     {
       "label": "wrist_belt_yaw_right",
@@ -1100,8 +1559,8 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 39,
-        "hours": 2.1
+        "grams": 25,
+        "hours": 1.4
       }
     },
     {
@@ -1132,7 +1591,7 @@
       "printed": {
         "material": "PA12-CF",
         "grams": 3,
-        "hours": 0.2
+        "hours": 0.1
       }
     },
     {
@@ -1162,7 +1621,7 @@
       "side": "right",
       "printed": {
         "material": "PA12-CF",
-        "grams": 6,
+        "grams": 5,
         "hours": 0.3
       }
     },
@@ -1324,6 +1783,101 @@
       }
     },
     {
+      "label": "spool_finger_index_right",
+      "name": "Spool finger index right",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0005
+    },
+    {
+      "label": "pin_finger_idler_index_a_right",
+      "name": "Pin finger idler index a right (hardened steel)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0004
+    },
+    {
+      "label": "pin_finger_idler_index_b_right",
+      "name": "Pin finger idler index b right (hardened steel)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0004
+    },
+    {
+      "label": "spool_finger_middle_right",
+      "name": "Spool finger middle right",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0005
+    },
+    {
+      "label": "pin_finger_idler_middle_a_right",
+      "name": "Pin finger idler middle a right (hardened steel)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0004
+    },
+    {
+      "label": "pin_finger_idler_middle_b_right",
+      "name": "Pin finger idler middle b right (hardened steel)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0004
+    },
+    {
+      "label": "spool_finger_ring_right",
+      "name": "Spool finger ring right",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0005
+    },
+    {
+      "label": "pin_finger_idler_ring_a_right",
+      "name": "Pin finger idler ring a right (hardened steel)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0004
+    },
+    {
+      "label": "pin_finger_idler_ring_b_right",
+      "name": "Pin finger idler ring b right (hardened steel)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0004
+    },
+    {
+      "label": "spool_finger_little_right",
+      "name": "Spool finger little right",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0005
+    },
+    {
+      "label": "pin_finger_idler_little_a_right",
+      "name": "Pin finger idler little a right (hardened steel)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0004
+    },
+    {
+      "label": "pin_finger_idler_little_b_right",
+      "name": "Pin finger idler little b right (hardened steel)",
+      "layer": "structure",
+      "side": "right",
+      "mass_kg": 0.0004
+    },
+    {
+      "label": "palm_back_right",
+      "name": "Palm back right",
+      "layer": "gripper",
+      "side": "right",
+      "printed": {
+        "material": "PA12-CF",
+        "grams": 17,
+        "hours": 1.0
+      }
+    },
+    {
       "label": "hand_mount_right",
       "name": "Hand mount right",
       "layer": "structure",
@@ -1358,7 +1912,7 @@
       "name": "Neck bracket",
       "layer": "structure",
       "side": "center",
-      "mass_kg": 0.0377
+      "mass_kg": 0.0374
     },
     {
       "label": "actuator_neck_pitch",
@@ -1379,6 +1933,13 @@
         "grams": 210,
         "hours": 11.7
       }
+    },
+    {
+      "label": "horn_neck_pitch",
+      "name": "Horn neck pitch",
+      "layer": "structure",
+      "side": "center",
+      "mass_kg": 0.0007
     }
   ],
   "joints": [
@@ -1415,6 +1976,22 @@
       ]
     },
     {
+      "name": "hip_strap_left_fix",
+      "type": "fixed",
+      "parent": "hip_pitch_bracket_left",
+      "child": "hip_strap_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -54.16,
+        96.74,
+        682.0
+      ]
+    },
+    {
       "name": "hip_pitch_left",
       "type": "revolute",
       "parent": "pelvis",
@@ -1434,7 +2011,7 @@
         40
       ],
       "actuator": "myactuator-x10-200",
-      "required_torque_nm": 20.258
+      "required_torque_nm": 19.814
     },
     {
       "name": "hip_roll_left_mount",
@@ -1472,7 +2049,7 @@
         45
       ],
       "actuator": "myactuator-rh-25",
-      "required_torque_nm": 62.614
+      "required_torque_nm": 61.354
     },
     {
       "name": "bearing_hip_roll_left_fit",
@@ -1485,7 +2062,23 @@
         1.0
       ],
       "origin_mm": [
-        -61.25,
+        -57.15,
+        128.5,
+        682.0
+      ]
+    },
+    {
+      "name": "pin_hip_roll_left_fix",
+      "type": "fixed",
+      "parent": "hip_strap_left",
+      "child": "pin_hip_roll_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -57.15,
         128.5,
         682.0
       ]
@@ -1523,6 +2116,22 @@
       ]
     },
     {
+      "name": "knee_strap_left_fix",
+      "type": "fixed",
+      "parent": "link_thigh_left",
+      "child": "knee_strap_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        21.53,
+        94.34,
+        381.94
+      ]
+    },
+    {
       "name": "hip_yaw_left",
       "type": "revolute",
       "parent": "hip_roll_bracket_left",
@@ -1542,7 +2151,7 @@
         45
       ],
       "actuator": "myactuator-x8-120",
-      "required_torque_nm": 21.923
+      "required_torque_nm": 21.43
     },
     {
       "name": "thigh_tube_left_bond",
@@ -1596,7 +2205,7 @@
         150
       ],
       "actuator": "myactuator-x10-200",
-      "required_torque_nm": 39.933
+      "required_torque_nm": 38.408
     },
     {
       "name": "bearing_knee_left_fit",
@@ -1610,7 +2219,23 @@
       ],
       "origin_mm": [
         0.0,
-        88.25,
+        92.35,
+        352.0
+      ]
+    },
+    {
+      "name": "pin_knee_left_fix",
+      "type": "fixed",
+      "parent": "knee_strap_left",
+      "child": "pin_knee_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        92.35,
         352.0
       ]
     },
@@ -1681,7 +2306,7 @@
         -40,
         40
       ],
-      "required_torque_nm": 46.92
+      "required_torque_nm": 45.887
     },
     {
       "name": "ankle_roll_left",
@@ -1702,7 +2327,135 @@
         -20,
         20
       ],
-      "required_torque_nm": 20.318
+      "required_torque_nm": 19.869
+    },
+    {
+      "name": "pin_ankle_shaft_left_fix",
+      "type": "fixed",
+      "parent": "ankle_cross_left",
+      "child": "pin_ankle_shaft_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        128.5,
+        52.0
+      ]
+    },
+    {
+      "name": "clip_ankle_left_fix",
+      "type": "fixed",
+      "parent": "ankle_cross_left",
+      "child": "clip_ankle_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        128.5,
+        52.0
+      ]
+    },
+    {
+      "name": "pin_ankle_a_left_fix",
+      "type": "fixed",
+      "parent": "ankle_cross_left",
+      "child": "pin_ankle_a_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        128.5,
+        52.0
+      ]
+    },
+    {
+      "name": "bushing_ankle_front_left_fit",
+      "type": "fixed",
+      "parent": "foot_left",
+      "child": "bushing_ankle_front_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        128.5,
+        52.0
+      ]
+    },
+    {
+      "name": "bushing_ankle_a_left_fit",
+      "type": "fixed",
+      "parent": "link_shank_left",
+      "child": "bushing_ankle_a_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        128.5,
+        52.0
+      ]
+    },
+    {
+      "name": "pin_ankle_b_left_fix",
+      "type": "fixed",
+      "parent": "ankle_cross_left",
+      "child": "pin_ankle_b_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        128.5,
+        52.0
+      ]
+    },
+    {
+      "name": "bushing_ankle_rear_left_fit",
+      "type": "fixed",
+      "parent": "foot_left",
+      "child": "bushing_ankle_rear_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        128.5,
+        52.0
+      ]
+    },
+    {
+      "name": "bushing_ankle_b_left_fit",
+      "type": "fixed",
+      "parent": "link_shank_left",
+      "child": "bushing_ankle_b_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        128.5,
+        52.0
+      ]
     },
     {
       "name": "ankle_a_left",
@@ -1719,7 +2472,7 @@
         128.5,
         231.0
       ],
-      "required_torque_nm": 24.158
+      "required_torque_nm": 23.629
     },
     {
       "name": "ankle_rod_a_left",
@@ -1752,7 +2505,7 @@
         128.5,
         134.0
       ],
-      "required_torque_nm": 23.788
+      "required_torque_nm": 23.263
     },
     {
       "name": "ankle_rod_b_left",
@@ -1803,6 +2556,22 @@
       ]
     },
     {
+      "name": "hip_strap_right_fix",
+      "type": "fixed",
+      "parent": "hip_pitch_bracket_right",
+      "child": "hip_strap_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -54.16,
+        -96.74,
+        682.0
+      ]
+    },
+    {
       "name": "hip_pitch_right",
       "type": "revolute",
       "parent": "pelvis",
@@ -1822,7 +2591,7 @@
         40
       ],
       "actuator": "myactuator-x10-200",
-      "required_torque_nm": 20.26
+      "required_torque_nm": 19.817
     },
     {
       "name": "hip_roll_right_mount",
@@ -1860,7 +2629,7 @@
         20
       ],
       "actuator": "myactuator-rh-25",
-      "required_torque_nm": 62.555
+      "required_torque_nm": 61.279
     },
     {
       "name": "bearing_hip_roll_right_fit",
@@ -1873,7 +2642,23 @@
         1.0
       ],
       "origin_mm": [
-        -61.25,
+        -57.15,
+        -128.5,
+        682.0
+      ]
+    },
+    {
+      "name": "pin_hip_roll_right_fix",
+      "type": "fixed",
+      "parent": "hip_strap_right",
+      "child": "pin_hip_roll_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -57.15,
         -128.5,
         682.0
       ]
@@ -1911,6 +2696,22 @@
       ]
     },
     {
+      "name": "knee_strap_right_fix",
+      "type": "fixed",
+      "parent": "link_thigh_right",
+      "child": "knee_strap_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        21.53,
+        -94.34,
+        381.94
+      ]
+    },
+    {
       "name": "hip_yaw_right",
       "type": "revolute",
       "parent": "hip_roll_bracket_right",
@@ -1930,7 +2731,7 @@
         45
       ],
       "actuator": "myactuator-x8-120",
-      "required_torque_nm": 21.902
+      "required_torque_nm": 21.403
     },
     {
       "name": "thigh_tube_right_bond",
@@ -1984,7 +2785,7 @@
         150
       ],
       "actuator": "myactuator-x10-200",
-      "required_torque_nm": 39.976
+      "required_torque_nm": 38.419
     },
     {
       "name": "bearing_knee_right_fit",
@@ -1998,7 +2799,23 @@
       ],
       "origin_mm": [
         0.0,
-        -88.25,
+        -92.35,
+        352.0
+      ]
+    },
+    {
+      "name": "pin_knee_right_fix",
+      "type": "fixed",
+      "parent": "knee_strap_right",
+      "child": "pin_knee_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -92.35,
         352.0
       ]
     },
@@ -2069,7 +2886,7 @@
         -40,
         40
       ],
-      "required_torque_nm": 46.922
+      "required_torque_nm": 45.89
     },
     {
       "name": "ankle_roll_right",
@@ -2090,7 +2907,135 @@
         -20,
         20
       ],
-      "required_torque_nm": 20.318
+      "required_torque_nm": 19.868
+    },
+    {
+      "name": "pin_ankle_shaft_right_fix",
+      "type": "fixed",
+      "parent": "ankle_cross_right",
+      "child": "pin_ankle_shaft_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -128.5,
+        52.0
+      ]
+    },
+    {
+      "name": "clip_ankle_right_fix",
+      "type": "fixed",
+      "parent": "ankle_cross_right",
+      "child": "clip_ankle_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -128.5,
+        52.0
+      ]
+    },
+    {
+      "name": "pin_ankle_b_right_fix",
+      "type": "fixed",
+      "parent": "ankle_cross_right",
+      "child": "pin_ankle_b_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -128.5,
+        52.0
+      ]
+    },
+    {
+      "name": "bushing_ankle_front_right_fit",
+      "type": "fixed",
+      "parent": "foot_right",
+      "child": "bushing_ankle_front_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -128.5,
+        52.0
+      ]
+    },
+    {
+      "name": "bushing_ankle_b_right_fit",
+      "type": "fixed",
+      "parent": "link_shank_right",
+      "child": "bushing_ankle_b_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -128.5,
+        52.0
+      ]
+    },
+    {
+      "name": "pin_ankle_a_right_fix",
+      "type": "fixed",
+      "parent": "ankle_cross_right",
+      "child": "pin_ankle_a_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -128.5,
+        52.0
+      ]
+    },
+    {
+      "name": "bushing_ankle_rear_right_fit",
+      "type": "fixed",
+      "parent": "foot_right",
+      "child": "bushing_ankle_rear_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -128.5,
+        52.0
+      ]
+    },
+    {
+      "name": "bushing_ankle_a_right_fit",
+      "type": "fixed",
+      "parent": "link_shank_right",
+      "child": "bushing_ankle_a_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -128.5,
+        52.0
+      ]
     },
     {
       "name": "ankle_a_right",
@@ -2107,7 +3052,7 @@
         -128.5,
         231.0
       ],
-      "required_torque_nm": 24.16
+      "required_torque_nm": 23.631
     },
     {
       "name": "ankle_rod_a_right",
@@ -2140,7 +3085,7 @@
         -128.5,
         134.0
       ],
-      "required_torque_nm": 23.79
+      "required_torque_nm": 23.266
     },
     {
       "name": "ankle_rod_b_right",
@@ -2231,7 +3176,7 @@
         -30,
         30
       ],
-      "required_torque_nm": 10.03
+      "required_torque_nm": 9.708
     },
     {
       "name": "waist_pitch",
@@ -2252,7 +3197,151 @@
         -30,
         40
       ],
-      "required_torque_nm": 27.678
+      "required_torque_nm": 27.299
+    },
+    {
+      "name": "pin_waist_shaft_fix",
+      "type": "fixed",
+      "parent": "waist_cross",
+      "child": "pin_waist_shaft",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        847.5
+      ]
+    },
+    {
+      "name": "clip_waist_fix",
+      "type": "fixed",
+      "parent": "waist_cross",
+      "child": "clip_waist",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        847.5
+      ]
+    },
+    {
+      "name": "pin_waist_a_fix",
+      "type": "fixed",
+      "parent": "waist_cross",
+      "child": "pin_waist_a",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        847.5
+      ]
+    },
+    {
+      "name": "bushing_waist_front_fit",
+      "type": "fixed",
+      "parent": "waist_bracket",
+      "child": "bushing_waist_front",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        847.5
+      ]
+    },
+    {
+      "name": "bushing_waist_a_fit",
+      "type": "fixed",
+      "parent": "waist_frame",
+      "child": "bushing_waist_a",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        847.5
+      ]
+    },
+    {
+      "name": "pin_waist_b_fix",
+      "type": "fixed",
+      "parent": "waist_cross",
+      "child": "pin_waist_b",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        847.5
+      ]
+    },
+    {
+      "name": "bushing_waist_rear_fit",
+      "type": "fixed",
+      "parent": "waist_bracket",
+      "child": "bushing_waist_rear",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        847.5
+      ]
+    },
+    {
+      "name": "bushing_waist_b_fit",
+      "type": "fixed",
+      "parent": "waist_frame",
+      "child": "bushing_waist_b",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        847.5
+      ]
+    },
+    {
+      "name": "waist_ring_b_fix",
+      "type": "fixed",
+      "parent": "waist_frame",
+      "child": "waist_ring_b",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        30.24,
+        -68.1,
+        905.97
+      ]
     },
     {
       "name": "waist_a_mount",
@@ -2285,7 +3374,7 @@
         0.0,
         916.3
       ],
-      "required_torque_nm": 21.353
+      "required_torque_nm": 21.022
     },
     {
       "name": "waist_rod_a",
@@ -2306,7 +3395,7 @@
     {
       "name": "waist_b_mount",
       "type": "fixed",
-      "parent": "waist_frame",
+      "parent": "waist_ring_b",
       "child": "actuator_waist_b",
       "axis": [
         0.0,
@@ -2334,7 +3423,7 @@
         0.0,
         916.3
       ],
-      "required_torque_nm": 21.32
+      "required_torque_nm": 20.98
     },
     {
       "name": "waist_rod_b",
@@ -2363,15 +3452,47 @@
         1.0
       ],
       "origin_mm": [
-        0.05,
+        13.4,
         0.0,
-        1015.64
+        1017.23
+      ]
+    },
+    {
+      "name": "torso_back_fix",
+      "type": "fixed",
+      "parent": "torso",
+      "child": "torso_back",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -71.61,
+        0.0,
+        1005.49
+      ]
+    },
+    {
+      "name": "electronics_tray_fix",
+      "type": "fixed",
+      "parent": "torso",
+      "child": "electronics_tray",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        -2.41,
+        1006.05
       ]
     },
     {
       "name": "battery_mount",
       "type": "fixed",
-      "parent": "torso",
+      "parent": "electronics_tray",
       "child": "battery",
       "axis": [
         0.0,
@@ -2381,13 +3502,13 @@
       "origin_mm": [
         0.0,
         0.0,
-        986.1
+        986.2
       ]
     },
     {
       "name": "driver_board_mount",
       "type": "fixed",
-      "parent": "torso",
+      "parent": "electronics_tray",
       "child": "driver_board",
       "axis": [
         0.0,
@@ -2397,13 +3518,13 @@
       "origin_mm": [
         0.0,
         47.0,
-        1018.0
+        1019.8
       ]
     },
     {
       "name": "compute_mount",
       "type": "fixed",
-      "parent": "torso",
+      "parent": "electronics_tray",
       "child": "compute",
       "axis": [
         0.0,
@@ -2413,13 +3534,13 @@
       "origin_mm": [
         0.0,
         -42.0,
-        1023.0
+        1024.8
       ]
     },
     {
       "name": "imu_mount",
       "type": "fixed",
-      "parent": "torso",
+      "parent": "electronics_tray",
       "child": "imu",
       "axis": [
         0.0,
@@ -2429,7 +3550,87 @@
       "origin_mm": [
         0.0,
         15.0,
-        1046.0
+        1047.8
+      ]
+    },
+    {
+      "name": "converter_bracket_fix",
+      "type": "fixed",
+      "parent": "torso",
+      "child": "converter_bracket",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        62.23,
+        24.0,
+        1038.15
+      ]
+    },
+    {
+      "name": "converter_rail_fix",
+      "type": "fixed",
+      "parent": "converter_bracket",
+      "child": "converter_rail",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        62.04,
+        24.0,
+        1046.91
+      ]
+    },
+    {
+      "name": "converter_12v_mount",
+      "type": "fixed",
+      "parent": "converter_bracket",
+      "child": "converter_12v",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        61.75,
+        24.0,
+        1075.89
+      ]
+    },
+    {
+      "name": "relay_mount_fix",
+      "type": "fixed",
+      "parent": "torso",
+      "child": "relay_mount",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        30.15,
+        -18.58,
+        1095.73
+      ]
+    },
+    {
+      "name": "contactor_mount",
+      "type": "fixed",
+      "parent": "relay_mount",
+      "child": "contactor",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        30.15,
+        -2.17,
+        1078.0
       ]
     },
     {
@@ -2465,6 +3666,22 @@
       ]
     },
     {
+      "name": "shoulder_strap_left_fix",
+      "type": "fixed",
+      "parent": "shoulder_bracket_left",
+      "child": "shoulder_strap_left",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -36.16,
+        136.11,
+        1085.0
+      ]
+    },
+    {
       "name": "shoulder_pitch_left",
       "type": "revolute",
       "parent": "torso",
@@ -2484,7 +3701,7 @@
         60
       ],
       "actuator": "myactuator-x6-60",
-      "required_torque_nm": 10.057
+      "required_torque_nm": 9.964
     },
     {
       "name": "shoulder_roll_left_mount",
@@ -2513,7 +3730,23 @@
         0.96126
       ],
       "origin_mm": [
-        -41.75,
+        -38.15,
+        154.0,
+        1085.0
+      ]
+    },
+    {
+      "name": "pin_shoulder_roll_left_fix",
+      "type": "fixed",
+      "parent": "shoulder_strap_left",
+      "child": "pin_shoulder_roll_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        -38.15,
         154.0,
         1085.0
       ]
@@ -2551,6 +3784,22 @@
       ]
     },
     {
+      "name": "elbow_strap_left_fix",
+      "type": "fixed",
+      "parent": "elbow_bracket_left",
+      "child": "elbow_strap_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.0,
+        172.32,
+        901.7
+      ]
+    },
+    {
       "name": "shoulder_yaw_left",
       "type": "revolute",
       "parent": "link_upper_left",
@@ -2570,7 +3819,7 @@
         90
       ],
       "actuator": "myactuator-x4-36-l",
-      "required_torque_nm": 3.378
+      "required_torque_nm": 3.371
     },
     {
       "name": "elbow_left_mount",
@@ -2605,6 +3854,22 @@
       ]
     },
     {
+      "name": "forearm_end_left_fix",
+      "type": "fixed",
+      "parent": "link_forearm_left",
+      "child": "forearm_end_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.0,
+        231.81,
+        789.86
+      ]
+    },
+    {
       "name": "elbow_left",
       "type": "revolute",
       "parent": "elbow_bracket_left",
@@ -2624,7 +3889,7 @@
         0
       ],
       "actuator": "myactuator-x4-36-l",
-      "required_torque_nm": 5.15
+      "required_torque_nm": 5.138
     },
     {
       "name": "bearing_elbow_left_fit",
@@ -2638,14 +3903,30 @@
       ],
       "origin_mm": [
         0.0,
-        172.12,
-        882.14
+        175.58,
+        883.13
+      ]
+    },
+    {
+      "name": "pin_elbow_left_fix",
+      "type": "fixed",
+      "parent": "elbow_strap_left",
+      "child": "pin_elbow_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.0,
+        175.58,
+        883.13
       ]
     },
     {
       "name": "wrist_roll_left_mount",
       "type": "fixed",
-      "parent": "link_forearm_left",
+      "parent": "forearm_end_left",
       "child": "actuator_wrist_roll_left",
       "axis": [
         0.0,
@@ -2661,7 +3942,7 @@
     {
       "name": "wrist_roll_left",
       "type": "revolute",
-      "parent": "link_forearm_left",
+      "parent": "forearm_end_left",
       "child": "wrist_bracket_left",
       "axis": [
         0.0,
@@ -2678,7 +3959,7 @@
         150
       ],
       "actuator": "feetech-sts3250",
-      "required_torque_nm": 0.653
+      "required_torque_nm": 0.656
     },
     {
       "name": "wrist_pitch_left_mount",
@@ -2748,7 +4029,7 @@
         90
       ],
       "actuator": "feetech-sts3250",
-      "required_torque_nm": 2.17
+      "required_torque_nm": 2.175
     },
     {
       "name": "wrist_yaw_left_mount",
@@ -2794,8 +4075,8 @@
       ],
       "origin_mm": [
         0.0,
-        240.38,
-        710.11
+        239.09,
+        709.74
       ]
     },
     {
@@ -2850,7 +4131,7 @@
         90
       ],
       "actuator": "feetech-sts3250",
-      "required_torque_nm": 1.718
+      "required_torque_nm": 1.722
     },
     {
       "name": "finger_index_mcp_left_mount",
@@ -2913,7 +4194,7 @@
         "ratio": 1.0,
         "offset": 0
       },
-      "required_torque_nm": 0.002
+      "required_torque_nm": 0.001
     },
     {
       "name": "finger_index_dip_left",
@@ -2976,7 +4257,7 @@
         -35,
         60
       ],
-      "required_torque_nm": 0.006
+      "required_torque_nm": 0.005
     },
     {
       "name": "finger_middle_pip_left",
@@ -3309,6 +4590,214 @@
       "required_torque_nm": 0.001
     },
     {
+      "name": "spool_finger_index_left_fix",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "spool_finger_index_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        27.75,
+        301.24,
+        592.54
+      ]
+    },
+    {
+      "name": "pin_finger_idler_index_a_left_fix",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "pin_finger_idler_index_a_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        30.75,
+        296.23,
+        588.25
+      ]
+    },
+    {
+      "name": "pin_finger_idler_index_b_left_fix",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "pin_finger_idler_index_b_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        24.75,
+        296.92,
+        585.85
+      ]
+    },
+    {
+      "name": "spool_finger_middle_left_fix",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "spool_finger_middle_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        9.25,
+        301.24,
+        592.54
+      ]
+    },
+    {
+      "name": "pin_finger_idler_middle_a_left_fix",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "pin_finger_idler_middle_a_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        12.25,
+        296.23,
+        588.25
+      ]
+    },
+    {
+      "name": "pin_finger_idler_middle_b_left_fix",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "pin_finger_idler_middle_b_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        6.25,
+        296.92,
+        585.85
+      ]
+    },
+    {
+      "name": "spool_finger_ring_left_fix",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "spool_finger_ring_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        -9.25,
+        301.24,
+        592.54
+      ]
+    },
+    {
+      "name": "pin_finger_idler_ring_a_left_fix",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "pin_finger_idler_ring_a_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        -6.25,
+        296.23,
+        588.25
+      ]
+    },
+    {
+      "name": "pin_finger_idler_ring_b_left_fix",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "pin_finger_idler_ring_b_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        -12.25,
+        296.92,
+        585.85
+      ]
+    },
+    {
+      "name": "spool_finger_little_left_fix",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "spool_finger_little_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        -27.75,
+        301.24,
+        592.54
+      ]
+    },
+    {
+      "name": "pin_finger_idler_little_a_left_fix",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "pin_finger_idler_little_a_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        -24.75,
+        296.23,
+        588.25
+      ]
+    },
+    {
+      "name": "pin_finger_idler_little_b_left_fix",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "pin_finger_idler_little_b_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        -30.75,
+        296.92,
+        585.85
+      ]
+    },
+    {
+      "name": "palm_back_left_fix",
+      "type": "fixed",
+      "parent": "palm_left",
+      "child": "palm_back_left",
+      "axis": [
+        0.0,
+        -0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.3,
+        300.1,
+        625.97
+      ]
+    },
+    {
       "name": "hand_mount_left_fix",
       "type": "fixed",
       "parent": "palm_left",
@@ -3376,7 +4865,7 @@
         90
       ],
       "actuator": "myactuator-x6-60",
-      "required_torque_nm": 10.401
+      "required_torque_nm": 10.302
     },
     {
       "name": "shoulder_pitch_right_mount",
@@ -3411,6 +4900,22 @@
       ]
     },
     {
+      "name": "shoulder_strap_right_fix",
+      "type": "fixed",
+      "parent": "shoulder_bracket_right",
+      "child": "shoulder_strap_right",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        -36.16,
+        -136.11,
+        1085.0
+      ]
+    },
+    {
       "name": "shoulder_pitch_right",
       "type": "revolute",
       "parent": "torso",
@@ -3430,7 +4935,7 @@
         60
       ],
       "actuator": "myactuator-x6-60",
-      "required_torque_nm": 10.057
+      "required_torque_nm": 9.964
     },
     {
       "name": "shoulder_roll_right_mount",
@@ -3459,7 +4964,23 @@
         0.96126
       ],
       "origin_mm": [
-        -41.75,
+        -38.15,
+        -154.0,
+        1085.0
+      ]
+    },
+    {
+      "name": "pin_shoulder_roll_right_fix",
+      "type": "fixed",
+      "parent": "shoulder_strap_right",
+      "child": "pin_shoulder_roll_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        -38.15,
         -154.0,
         1085.0
       ]
@@ -3497,6 +5018,22 @@
       ]
     },
     {
+      "name": "elbow_strap_right_fix",
+      "type": "fixed",
+      "parent": "elbow_bracket_right",
+      "child": "elbow_strap_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.0,
+        -172.32,
+        901.7
+      ]
+    },
+    {
       "name": "shoulder_yaw_right",
       "type": "revolute",
       "parent": "link_upper_right",
@@ -3516,7 +5053,7 @@
         90
       ],
       "actuator": "myactuator-x4-36-l",
-      "required_torque_nm": 1.419
+      "required_torque_nm": 1.416
     },
     {
       "name": "elbow_right_mount",
@@ -3551,6 +5088,22 @@
       ]
     },
     {
+      "name": "forearm_end_right_fix",
+      "type": "fixed",
+      "parent": "link_forearm_right",
+      "child": "forearm_end_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.0,
+        -231.81,
+        789.86
+      ]
+    },
+    {
       "name": "elbow_right",
       "type": "revolute",
       "parent": "elbow_bracket_right",
@@ -3570,7 +5123,7 @@
         0
       ],
       "actuator": "myactuator-x4-36-l",
-      "required_torque_nm": 5.15
+      "required_torque_nm": 5.138
     },
     {
       "name": "bearing_elbow_right_fit",
@@ -3584,14 +5137,30 @@
       ],
       "origin_mm": [
         0.0,
-        -172.12,
-        882.14
+        -175.58,
+        883.13
+      ]
+    },
+    {
+      "name": "pin_elbow_right_fix",
+      "type": "fixed",
+      "parent": "elbow_strap_right",
+      "child": "pin_elbow_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.0,
+        -175.58,
+        883.13
       ]
     },
     {
       "name": "wrist_roll_right_mount",
       "type": "fixed",
-      "parent": "link_forearm_right",
+      "parent": "forearm_end_right",
       "child": "actuator_wrist_roll_right",
       "axis": [
         0.0,
@@ -3607,7 +5176,7 @@
     {
       "name": "wrist_roll_right",
       "type": "revolute",
-      "parent": "link_forearm_right",
+      "parent": "forearm_end_right",
       "child": "wrist_bracket_right",
       "axis": [
         0.0,
@@ -3624,7 +5193,7 @@
         150
       ],
       "actuator": "feetech-sts3250",
-      "required_torque_nm": 0.653
+      "required_torque_nm": 0.656
     },
     {
       "name": "wrist_pitch_right_mount",
@@ -3694,7 +5263,7 @@
         90
       ],
       "actuator": "feetech-sts3250",
-      "required_torque_nm": 2.17
+      "required_torque_nm": 2.175
     },
     {
       "name": "wrist_yaw_right_mount",
@@ -3740,8 +5309,8 @@
       ],
       "origin_mm": [
         0.0,
-        -240.38,
-        710.11
+        -239.09,
+        709.74
       ]
     },
     {
@@ -3796,7 +5365,7 @@
         90
       ],
       "actuator": "feetech-sts3250",
-      "required_torque_nm": 1.714
+      "required_torque_nm": 1.718
     },
     {
       "name": "finger_index_mcp_right_mount",
@@ -3922,7 +5491,7 @@
         -35,
         60
       ],
-      "required_torque_nm": 0.006
+      "required_torque_nm": 0.005
     },
     {
       "name": "finger_middle_pip_right",
@@ -4255,6 +5824,214 @@
       "required_torque_nm": 0.001
     },
     {
+      "name": "spool_finger_index_right_fix",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "spool_finger_index_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        27.75,
+        -301.24,
+        592.54
+      ]
+    },
+    {
+      "name": "pin_finger_idler_index_a_right_fix",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "pin_finger_idler_index_a_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        30.75,
+        -296.23,
+        588.25
+      ]
+    },
+    {
+      "name": "pin_finger_idler_index_b_right_fix",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "pin_finger_idler_index_b_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        24.75,
+        -296.92,
+        585.85
+      ]
+    },
+    {
+      "name": "spool_finger_middle_right_fix",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "spool_finger_middle_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        9.25,
+        -301.24,
+        592.54
+      ]
+    },
+    {
+      "name": "pin_finger_idler_middle_a_right_fix",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "pin_finger_idler_middle_a_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        12.25,
+        -296.23,
+        588.25
+      ]
+    },
+    {
+      "name": "pin_finger_idler_middle_b_right_fix",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "pin_finger_idler_middle_b_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        6.25,
+        -296.92,
+        585.85
+      ]
+    },
+    {
+      "name": "spool_finger_ring_right_fix",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "spool_finger_ring_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        -9.25,
+        -301.24,
+        592.54
+      ]
+    },
+    {
+      "name": "pin_finger_idler_ring_a_right_fix",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "pin_finger_idler_ring_a_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        -6.25,
+        -296.23,
+        588.25
+      ]
+    },
+    {
+      "name": "pin_finger_idler_ring_b_right_fix",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "pin_finger_idler_ring_b_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        -12.25,
+        -296.92,
+        585.85
+      ]
+    },
+    {
+      "name": "spool_finger_little_right_fix",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "spool_finger_little_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        -27.75,
+        -301.24,
+        592.54
+      ]
+    },
+    {
+      "name": "pin_finger_idler_little_a_right_fix",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "pin_finger_idler_little_a_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        -24.75,
+        -296.23,
+        588.25
+      ]
+    },
+    {
+      "name": "pin_finger_idler_little_b_right_fix",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "pin_finger_idler_little_b_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        -30.75,
+        -296.92,
+        585.85
+      ]
+    },
+    {
+      "name": "palm_back_right_fix",
+      "type": "fixed",
+      "parent": "palm_right",
+      "child": "palm_back_right",
+      "axis": [
+        0.0,
+        0.27564,
+        0.96126
+      ],
+      "origin_mm": [
+        0.3,
+        -300.1,
+        625.97
+      ]
+    },
+    {
       "name": "hand_mount_right_fix",
       "type": "fixed",
       "parent": "palm_right",
@@ -4322,7 +6099,7 @@
         0
       ],
       "actuator": "myactuator-x6-60",
-      "required_torque_nm": 10.057
+      "required_torque_nm": 9.964
     },
     {
       "name": "neck_yaw_mount",
@@ -4360,7 +6137,7 @@
         80
       ],
       "actuator": "feetech-sts3250",
-      "required_torque_nm": 0.006
+      "required_torque_nm": 0.005
     },
     {
       "name": "neck_pitch_mount",
@@ -4398,7 +6175,23 @@
         30
       ],
       "actuator": "feetech-sts3250",
-      "required_torque_nm": 0.163
+      "required_torque_nm": 0.128
+    },
+    {
+      "name": "horn_neck_pitch_fix",
+      "type": "fixed",
+      "parent": "head",
+      "child": "horn_neck_pitch",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        17.55,
+        1147.2
+      ]
     }
   ],
   "transmissions": [
@@ -4573,8 +6366,8 @@
     "glb": "portal/public/models/humanoid_streamlined.glb"
   },
   "estimates": {
-    "total_mass_kg": 46.4,
+    "total_mass_kg": 45.3,
     "actuator_mass_kg": 28.98,
-    "notes": "Modelled parts 40.34 kg (aluminium 7.79, actuators 28.98, bearings 0.11, carbon fibre 0.54, printed 0.89, electronics 2.03), +10% fasteners, bearings and wiring, +2 kg allowance for covers. CoM [2.5, -0.1, 634.6] mm."
+    "notes": "Modelled parts 41.18 kg (aluminium 7.92, actuators 28.98, bearings 0.11, pins and bushings 0.32, carbon fibre 0.58, printed 0.98, electronics 2.29, steel 0.01), +10% fasteners, bearings and wiring (the drawn bearings, pins and bushings are part of that), +0.5 kg allowance for covers. CoM [2.8, -0.1, 637.4] mm."
   }
 }

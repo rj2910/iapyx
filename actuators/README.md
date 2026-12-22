@@ -5,7 +5,7 @@
 ## How the numbers were read
 
 - **MyActuator:** the specs on myactuator.com sit in one tall image under each product page's "Technical Parameters" tab. Values were read from that image; its URL is in `sources`.
-- **Peak torque:** MyActuator's sheets have no peak-torque row. Each `notes` field says how `peak_torque_nm` was set: the torque in the model name where there is one, or the module torque constant times the peak/stall phase current, whichever is lower. **Size anything held continuously (gravity, standing) against `rated_torque_nm`;** the sizing engine does that by default.
+- **Peak torque:** where MyActuator's parameter sheet or product manual prints a peak torque, `peak_torque_nm` is that figure (X10-200, X8-120, RH-25; X4-36-L from the 2026 product catalog), read 22 Dec 2026 from the files listed in rj2910/kokalos `docs/myactuator_mit_limits.md` (66474e5). Two of them (X8-120, RH-25) are higher than the torque constant times peak current, and the X10-200's 200 N·m model figure is its stall torque, not its peak. Elsewhere each `notes` field says how `peak_torque_nm` was set: the torque in the model name, or the torque constant times the peak current, whichever is lower.
 - **Serial-bus servos:** Feetech quotes stall and rated torque in kg·cm (×0.0980665 for N·m) and speed in s/60° (rpm = 10 / (s/60°)). ROBOTIS publishes stall torque only, so the XL330 has no `rated_torque_nm`.
 - **Box servos** have no diameter: `size_mm` is a cylinder that encloses the servo for proxy CAD. `notes` give the real box.
 - **Prices:** none recorded yet. A price goes in only with a source URL and date.
