@@ -1,0 +1,65 @@
+name: check
+
+# iapyx's engine tests, then the humanoid_streamlined sizing re-run two ways:
+#   own   - iapyx's inputs against iapyx's recorded report (what this commit claims)
+#   live  - Daedalus's inputs and recorded report, sized with this commit's engine (catches drift: run the sync)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      daedalus_ref:
+        description: Daedalus branch, tag or commit to compare against
+        default: claude/streamlined-strength-pages-256158
+  schedule:
+    - cron: "23 6 * * 1"  # weekly: Daedalus may change poses or masses without telling iapyx
+
+env:
+  DAEDALUS_REPO: rj2910/Daedalus
+  DAEDALUS_REF: ${{ inputs.daedalus_ref || 'claude/streamlined-strength-pages-256158' }}
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Engine and ankle tests (MuJoCo included)
+        run: uv run --python 3.12 --with pytest --with jsonschema --with mujoco --with numpy pytest -q engine
+
+  margins-own:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Re-run humanoid_streamlined sizing; every joint >= 1.5x, knee at 1.503x, margins match the record
+        run: uv run --python 3.12 tools/check_margins.py --expect knee_left=1.503
+
+  margins-live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.DAEDALUS_REPO }}
+          ref: ${{ env.DAEDALUS_REF }}
+          path: daedalus
+          sparse-checkout: |
+            spec/examples
+            actuators
+            engine/sizing
+            engine/ankle
+      - uses: astral-sh/setup-uv@v6
+      - name: Daedalus's inputs and recorded margins, sized with iapyx's engine
+        # The knee is not pinned here: when Daedalus changes the sizing poses on purpose (PR #18), its record moves
+        # with them, and this job checks only that iapyx's engine reproduces it and every joint still holds 1.5x.
+        run: uv run --python 3.12 tools/check_margins.py --root daedalus --expect knee_left=$(python3 -c "import json;print(next(j['margin'] for j in json.load(open('daedalus/engine/sizing/out/humanoid_streamlined.sizing.json'))['joints'] if j['joint']=='knee_left'))")
+      - name: In step with Daedalus?
+        run: |
+          for p in engine/sizing engine/ankle actuators/catalog.json spec/examples/humanoid_streamlined.robot.json; do
+            [ -e "daedalus/$p" ] || continue
+            diff -rq "$p" "daedalus/$p" -x __pycache__ || echo "::warning::$p differs from Daedalus $DAEDALUS_REF: run tools/sync_from_daedalus.py"
+          done
