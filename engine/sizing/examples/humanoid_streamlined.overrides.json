@@ -43,7 +43,7 @@
    ]
   },
   "actuator_hip_roll_left": {
-   "mass_kg": 2.637,
+   "mass_kg": 2.6371,
    "com_mm": [
     -3.1,
     128.5,
@@ -323,7 +323,7 @@
    ]
   },
   "actuator_hip_roll_right": {
-   "mass_kg": 2.637,
+   "mass_kg": 2.6371,
    "com_mm": [
     -3.1,
     -128.5,
@@ -571,7 +571,7 @@
    ]
   },
   "actuator_waist_yaw": {
-   "mass_kg": 0.8935,
+   "mass_kg": 0.8936,
    "com_mm": [
     0.0,
     0.0,
@@ -755,31 +755,31 @@
    ]
   },
   "torso": {
-   "mass_kg": 0.4773,
+   "mass_kg": 0.5061,
    "com_mm": [
-    13.1,
+    9.1,
     -0.0,
-    1018.6
+    1016.0
    ]
   },
   "torso_back": {
-   "mass_kg": 0.1135,
+   "mass_kg": 0.1123,
    "com_mm": [
-    -71.6,
+    -71.7,
     0.0,
-    1005.5
+    1005.7
    ]
   },
   "power_board": {
    "mass_kg": 0.2833,
    "com_mm": [
     -58.9,
-    3.3,
+    3.8,
     1060.0
    ]
   },
   "brake_plate": {
-   "mass_kg": 0.1821,
+   "mass_kg": 0.1818,
    "com_mm": [
     -82.4,
     0.1,
@@ -787,10 +787,18 @@
    ]
   },
   "brake_resistor": {
-   "mass_kg": 0.109,
+   "mass_kg": 0.1253,
    "com_mm": [
-    -94.9,
+    -95.0,
     0.0,
+    1050.0
+   ]
+  },
+  "brake_guard": {
+   "mass_kg": 0.0243,
+   "com_mm": [
+    -103.2,
+    -0.0,
     1050.0
    ]
   },
@@ -979,7 +987,7 @@
    ]
   },
   "actuator_shoulder_pitch_left": {
-   "mass_kg": 0.8935,
+   "mass_kg": 0.8936,
    "com_mm": [
     0.0,
     70.4,
@@ -1011,7 +1019,7 @@
    ]
   },
   "actuator_shoulder_roll_left": {
-   "mass_kg": 0.8935,
+   "mass_kg": 0.8936,
    "com_mm": [
     -0.8,
     154.0,
@@ -1515,7 +1523,7 @@
    ]
   },
   "actuator_shoulder_pitch_right": {
-   "mass_kg": 0.8935,
+   "mass_kg": 0.8936,
    "com_mm": [
     0.0,
     -70.4,
@@ -1547,7 +1555,7 @@
    ]
   },
   "actuator_shoulder_roll_right": {
-   "mass_kg": 0.8935,
+   "mass_kg": 0.8936,
    "com_mm": [
     -0.8,
     -154.0,
@@ -2088,6 +2096,366 @@
     -0.0,
     17.6,
     1147.2
+   ]
+  },
+  "pclip_waist_pitch_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    -49.6,
+    15.1,
+    901.5
+   ]
+  },
+  "pclip_waist_roll_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    27.7,
+    31.4,
+    832.0
+   ]
+  },
+  "pclip_waist_yaw_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    34.6,
+    59.2,
+    749.0
+   ]
+  },
+  "pclip_hip_pitch_left_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    -63.0,
+    32.8,
+    632.0
+   ]
+  },
+  "pclip_hip_pitch_left_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    -36.2,
+    77.6,
+    632.0
+   ]
+  },
+  "pclip_hip_roll_left_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    20.0,
+    163.1,
+    626.0
+   ]
+  },
+  "pclip_hip_roll_left_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    27.7,
+    144.5,
+    611.0
+   ]
+  },
+  "pclip_hip_yaw_left_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    12.0,
+    128.5,
+    599.0
+   ]
+  },
+  "pclip_hip_yaw_left_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    5.2,
+    131.5,
+    489.0
+   ]
+  },
+  "pclip_knee_left_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    70.0,
+    128.5,
+    324.0
+   ]
+  },
+  "pclip_knee_left_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    40.0,
+    128.5,
+    274.0
+   ]
+  },
+  "pclip_hip_pitch_right_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    -63.0,
+    -32.8,
+    632.0
+   ]
+  },
+  "pclip_hip_pitch_right_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    -36.2,
+    -77.6,
+    632.0
+   ]
+  },
+  "pclip_hip_roll_right_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    20.0,
+    -163.1,
+    626.0
+   ]
+  },
+  "pclip_hip_roll_right_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    27.7,
+    -144.5,
+    611.0
+   ]
+  },
+  "pclip_hip_yaw_right_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    12.0,
+    -128.5,
+    599.0
+   ]
+  },
+  "pclip_hip_yaw_right_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    5.2,
+    -125.5,
+    489.0
+   ]
+  },
+  "pclip_knee_right_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    -50.0,
+    -128.5,
+    299.0
+   ]
+  },
+  "pclip_knee_right_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    40.0,
+    -128.5,
+    274.0
+   ]
+  },
+  "pclip_shoulder_pitch_left_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    -41.0,
+    71.2,
+    1053.0
+   ]
+  },
+  "pclip_shoulder_pitch_left_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    -21.7,
+    114.9,
+    1045.0
+   ]
+  },
+  "pclip_shoulder_roll_left_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    20.0,
+    130.6,
+    1040.8
+   ]
+  },
+  "pclip_shoulder_roll_left_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    50.0,
+    169.4,
+    1031.2
+   ]
+  },
+  "pclip_shoulder_yaw_left_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    -25.0,
+    137.0,
+    1028.2
+   ]
+  },
+  "pclip_shoulder_yaw_left_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    0.0,
+    161.7,
+    943.9
+   ]
+  },
+  "pclip_shoulder_pitch_right_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    -41.0,
+    -71.2,
+    1053.0
+   ]
+  },
+  "pclip_shoulder_pitch_right_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    -21.7,
+    -114.9,
+    1045.0
+   ]
+  },
+  "pclip_shoulder_roll_right_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    20.0,
+    -130.6,
+    1040.8
+   ]
+  },
+  "pclip_shoulder_roll_right_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    -50.0,
+    -169.4,
+    1031.2
+   ]
+  },
+  "pclip_shoulder_yaw_right_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    25.0,
+    -137.0,
+    1028.2
+   ]
+  },
+  "pclip_shoulder_yaw_right_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    0.0,
+    -161.7,
+    943.9
+   ]
+  },
+  "pclip_elbow_left_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    27.7,
+    227.7,
+    873.2
+   ]
+  },
+  "pclip_elbow_left_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    0.0,
+    228.1,
+    848.2
+   ]
+  },
+  "pclip_wrist_roll_left_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    29.7,
+    251.5,
+    798.9
+   ]
+  },
+  "pclip_wrist_roll_left_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    23.5,
+    256.3,
+    785.3
+   ]
+  },
+  "pclip_wrist_pitch_left_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    5.4,
+    280.0,
+    749.4
+   ]
+  },
+  "pclip_wrist_pitch_left_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    23.0,
+    275.9,
+    743.4
+   ]
+  },
+  "pclip_elbow_right_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    -27.7,
+    -227.7,
+    873.2
+   ]
+  },
+  "pclip_elbow_right_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    0.0,
+    -228.1,
+    848.2
+   ]
+  },
+  "pclip_wrist_roll_right_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    29.7,
+    -251.5,
+    798.9
+   ]
+  },
+  "pclip_wrist_roll_right_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    23.5,
+    -256.3,
+    785.3
+   ]
+  },
+  "pclip_wrist_pitch_right_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    5.4,
+    -280.0,
+    749.4
+   ]
+  },
+  "pclip_wrist_pitch_right_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    23.0,
+    -275.9,
+    743.4
+   ]
+  },
+  "pclip_neck_yaw_a": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    -6.0,
+    19.2,
+    1117.6
+   ]
+  },
+  "pclip_neck_yaw_b": {
+   "mass_kg": 0.0,
+   "com_mm": [
+    5.2,
+    31.7,
+    1138.3
    ]
   }
  },

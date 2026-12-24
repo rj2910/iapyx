@@ -15,14 +15,14 @@ on every joint.**
 
 ## Where things stand (`humanoid_streamlined`)
 
-All 31 sized joints pass. The knee is the tightest: **1.533× (left), 1.532× (right)** of a 1.5× target, with a
-MyActuator RMD-X10-P20-200-E (60 N·m rated). Mass used 47.34 kg (sum of parts with allowances); the spec's estimate is
-45.3 kg (41.64 kg drawn, +10% fasteners and wiring). Any mass added to the robot has to come out somewhere else.
+All 31 sized joints pass. The knee is the tightest: **1.528× (both sides)** of a 1.5× target, with a MyActuator
+RMD-X10-P20-200-E (60 N·m rated). Mass used 47.41 kg (sum of parts with allowances); the spec's estimate is 45.4 kg
+(41.71 kg drawn, +10% fasteners and wiring). Any mass added to the robot has to come out somewhere else.
 
 How the knee got here (Daedalus main): 1.503× in the first split; 1.578× when the deep squat leaned to −55° and the cover
 allowance above the knee was dropped (PR #18); 1.577× with the hip-bracket gussets; 1.562× with PR #27's converter bracket
 and relay mount (#30); 1.532× with the shin covers, battery straps, board screws (#42), the power board and the knee
-recount with the drawn screws (#51). PR #33 corrected motor peak torques only, which the margins (on rated torque) don't use.
+recount with the drawn screws (#51); 1.528× with build round 3 (#64: wiring, torso option A, brake guard). PR #33 corrected motor peak torques only, which the margins (on rated torque) don't use.
 
 ## What is in it
 
@@ -59,7 +59,7 @@ uv run tools/check_margins.py --root ../Daedalus     # Daedalus's inputs and rec
 ```
 
 `check_margins.py` fails if a joint is below 1.5×, a joint's motor or status changed, a margin under 3× moved by more
-than 0.02, or the knees aren't at 1.533× / 1.532×. CI (`.github/workflows/check.yml`) runs the tests and both checks on every push,
+than 0.02, or the knees aren't at 1.528×. CI (`.github/workflows/check.yml`) runs the tests and both checks on every push,
 weekly, and on demand against any Daedalus ref, and warns when iapyx's files differ from Daedalus's.
 
 ## Keeping in step with Daedalus
@@ -86,9 +86,8 @@ uv run engine/sizing/size.py spec/examples/humanoid_streamlined.robot.json \
 CI's `margins-live` job checks that Daedalus's current inputs give iapyx's record, and warns when Daedalus's own record
 is stale.
 
-Last sync: Daedalus `main` at `79812a6` (see `PROVENANCE.json`). Daedalus's recorded report there is stale (knee
-1.562×), so iapyx's record was regenerated from the synced inputs: knee 1.532×, which matches Daedalus's
-`tools/streamlined_checks/knee_margin.py` and HANDOFF.
+Last sync: Daedalus `main` at `9506555` (build round 3, see `PROVENANCE.json`). Daedalus regenerates its own record
+now, so it is copied unchanged, and iapyx's re-run gives the same report (knee 1.528×, 47.41 kg).
 
 ## Licence
 

@@ -1,14 +1,14 @@
 {
   "source_repo": "https://github.com/rj2910/Daedalus",
-  "source_branch": "79812a6",
-  "source_commit": "79812a61448f6c98018461b430f72d5a45db082d",
-  "source_commit_date": "2026-12-23T21:49:27-05:00",
+  "source_branch": "9506555",
+  "source_commit": "9506555f49a5b7463334a731323ac7cf8c7a96f6",
+  "source_commit_date": "2026-12-24T03:15:41-05:00",
   "last_commit_touching_synced_paths": {
-    "sha": "1ba3c6683d8b9d5fc73558c81f3e57a446400802",
-    "date": "2026-12-23",
-    "subject": "Streamlined: power board placed, waist coil checked, cables and clips list, knee recount; sim rebuilt (#51)"
+    "sha": "9506555f49a5b7463334a731323ac7cf8c7a96f6",
+    "date": "2026-12-24",
+    "subject": "Build round 3: wiring chapter, torso option A (1.85x sideways), brake guard, torques, priced electronics (#64)"
   },
-  "synced_on": "2026-12-23",
+  "synced_on": "2026-12-24",
   "paths": [
     "engine/sizing/",
     "engine/ankle/",
@@ -18,15 +18,13 @@
     "docs/progress/wave1-actuators.md"
   ],
   "files": 45,
-  "rewrites": [
-    "engine/sizing/out/humanoid_streamlined.sizing.json and .sized.robot.json regenerated in iapyx from the synced inputs (Daedalus's copies at 79812a6 are stale: knee 1.562x, from #33, not regenerated after #42 and #51). Command in README, Keeping in step."
-  ],
+  "rewrites": [],
   "recorded_sizing": {
     "robot": "humanoid_streamlined",
     "report": "engine/sizing/out/humanoid_streamlined.sizing.json",
-    "mass_used_kg": 47.3399,
-    "knee_left_margin": 1.533,
-    "knee_right_margin": 1.532,
+    "mass_used_kg": 47.4085,
+    "knee_left_margin": 1.528,
+    "knee_right_margin": 1.528,
     "target": 1.5
   },
   "notes": [
