@@ -15,7 +15,7 @@ Fails (exit 1) when:
   * any joint fails, or a sized joint's margin is below the target (1.5x);
   * a joint, its actuator or its status differs from the recorded report;
   * a margin under 3x moved more than --tol from the recorded one (default 0.02);
-  * an --expect JOINT=MARGIN is off by more than 0.0015 (default: knee_left=1.562, the tightest joint).
+  * an --expect JOINT=MARGIN is off by more than 0.0015 (default: knee_left=1.533 and knee_right=1.532, the tightest joints).
 """
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--reference", type=Path, help="recorded report (default <root>/engine/sizing/out/<robot>.sizing.json)")
     ap.add_argument("--tol", type=float, default=0.02, help="largest allowed change of a margin")
     ap.add_argument("--expect", action="append", metavar="JOINT=MARGIN",
-                    help="exact margin a joint must keep (repeatable; default knee_left=1.562)")
+                    help="exact margin a joint must keep (repeatable; default knee_left=1.533 and knee_right=1.532)")
     ap.add_argument("--keep", type=Path, help="write the new report here too")
     a = ap.parse_args(argv)
 
@@ -101,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{name:22} {str(n['actuator']):20} {o['margin']!s:>9} {n['margin']:>9} "
                   f"{'' if d is None else f'{d:+.3f}':>8}{flag}")
 
-    for e in a.expect or ["knee_left=1.562"]:
+    for e in a.expect or ["knee_left=1.533", "knee_right=1.532"]:
         joint, want = e.split("=")
         got = new_j.get(joint, {}).get("margin")
         if got is None or abs(got - float(want)) > EXPECT_TOL:
